@@ -151,13 +151,14 @@ pub fn is_dev() -> bool {
 /// Resolve the data directory path without creating it.
 fn resolve_data_dir() -> Result<PathBuf> {
     // 1. Environment variable override. `HELMOR_DATA_DIR` is the pre-Vexwing
-    // name and stays honoured so existing dev scripts keep working; the
-    // Vexwing one wins when both are set.
-    if let Ok(dir) = std::env::var("VEXWING_DATA_DIR") {
-        return Ok(PathBuf::from(dir));
-    }
-    if let Ok(dir) = std::env::var("HELMOR_DATA_DIR") {
-        return Ok(PathBuf::from(dir));
+    // name and still works; the Vexwing one wins when both are set. An override
+    // points outside the home default, so only the database file name is
+    // migrated in place.
+    if let Ok(dir) = std::env::var("VEXWING_DATA_DIR").or_else(|_| std::env::var("HELMOR_DATA_DIR"))
+    {
+        let dir = PathBuf::from(dir);
+        migrate_db_filename(&dir);
+        return Ok(dir);
     }
 
     // Fuse: a unit test reaching this fallback would operate on the REAL
@@ -176,42 +177,63 @@ fn resolve_data_dir() -> Result<PathBuf> {
 
     // 2. Build profile based
     let home = dirs_home().context("Could not determine home directory")?;
-    let dir = home.join(default_data_dir_name());
-    migrate_legacy_data_dir(&home, &dir);
+    let dir = migrate_legacy_data_dir(&home);
+    migrate_db_filename(&dir);
 
     Ok(dir)
 }
 
-/// Moves a pre-Vexwing install (`~/helmor` or `~/helmor-dev`) to its new path
-/// and renames the database inside it, so an existing user keeps the
-/// configuration, workspaces and chats they already have. Best effort: if the
-/// move fails both directories stay in place and the app starts empty instead
-/// of guessing.
-fn migrate_legacy_data_dir(home: &std::path::Path, target: &std::path::Path) {
+/// First start after the rename: `~/helmor` (or `~/helmor-dev`) becomes
+/// `~/vexwing`, carrying the whole data directory (database, workspaces,
+/// chats). Returns the directory to use: the new path when it exists or the
+/// move succeeds, the legacy one when the move fails or when a previous launch
+/// already created the new path and the legacy one is the one holding the
+/// database. Never starts empty while the user's data is somewhere else.
+fn migrate_legacy_data_dir(home: &std::path::Path) -> PathBuf {
+    let target = home.join(default_data_dir_name());
     let legacy = home.join(if cfg!(debug_assertions) {
         "helmor-dev"
     } else {
         "helmor"
     });
-    if !target.exists() && legacy.is_dir() {
-        if let Err(error) = fs::rename(&legacy, target) {
+
+    if target.exists() {
+        if !has_database(&target) && has_database(&legacy) {
+            return legacy;
+        }
+        return target;
+    }
+    if !legacy.is_dir() {
+        return target;
+    }
+    match fs::rename(&legacy, &target) {
+        Ok(()) => target,
+        Err(error) => {
             eprintln!(
                 "[vexwing] could not move {} to {}: {error}",
                 legacy.display(),
                 target.display()
             );
-            return;
+            legacy
         }
     }
+}
 
-    let legacy_db = target.join("helmor.db");
-    let db = target.join(DB_FILENAME);
-    if !db.exists() && legacy_db.exists() {
-        if let Err(error) = fs::rename(&legacy_db, &db) {
+/// A data directory is worth keeping when it has either database name.
+fn has_database(dir: &std::path::Path) -> bool {
+    dir.join(DB_FILENAME).exists() || dir.join("helmor.db").exists()
+}
+
+/// Pre-Vexwing installs named the database `helmor.db`; rename it in place.
+fn migrate_db_filename(dir: &std::path::Path) {
+    let legacy = dir.join("helmor.db");
+    let current = dir.join(DB_FILENAME);
+    if !current.exists() && legacy.exists() {
+        if let Err(error) = fs::rename(&legacy, &current) {
             eprintln!(
                 "[vexwing] could not rename {} to {}: {error}",
-                legacy_db.display(),
-                db.display()
+                legacy.display(),
+                current.display()
             );
         }
     }

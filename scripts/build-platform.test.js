@@ -102,6 +102,8 @@ describe("build platform boundary", () => {
 		]);
 		expect(config.bundle.resources).toEqual({
 			"../sidecar/dist/vendor/": "vendor",
+			"../NOTICE": "NOTICE",
+			"../LICENSE": "LICENSE",
 		});
 		expect(config.bundle.createUpdaterArtifacts).toBe(true);
 		expect(config.bundle.targets).toBe("all");
@@ -112,7 +114,7 @@ describe("build platform boundary", () => {
 			pubkey:
 				"dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDM5QkE5MEUwRjc5N0EzQ0QKUldUTm81ZjM0SkM2T2RweXFnOTYvanRkSENTRW9Zc25sMXRmeFlxazN1MFNZdjZPb2crVWNISzMK",
 			endpoints: [
-				"https://github.com/dohooo/helmor/releases/latest/download/latest.json",
+				"https://github.com/DR-Vexhive-SG/helmor/releases/latest/download/latest.json",
 			],
 		});
 	});

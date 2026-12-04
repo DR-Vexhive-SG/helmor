@@ -23,7 +23,7 @@ const ONBOARDING_WINDOW_HEIGHT: f64 = 810.0;
 const MINI_WINDOW_WIDTH: f64 = 430.0;
 const MINI_WINDOW_HEIGHT: f64 = 760.0;
 const VEXWING_SKILL_NAME: &str = "vexwing-cli";
-const VEXWING_SKILL_SOURCE: &str = "dohooo/helmor/.agents/skills/vexwing-cli";
+const VEXWING_SKILL_SOURCE: &str = "DR-Vexhive-SG/helmor/.agents/skills/vexwing-cli";
 
 // --- Per-version startup update check (CLI + Skills) -----------------------
 //
@@ -692,7 +692,7 @@ pub async fn install_vexwing_skills() -> CmdResult<VexwingSkillsStatus> {
 //      that path, and brand-new users who skipped the "Power up Vexwing"
 //      onboarding step have nothing at all there.
 //
-//   2. The "vexwing-cli" skill, copied from the dohooo/helmor repo into
+//   2. The "vexwing-cli" skill, copied from this fork's repo into
 //      ~/.claude/skills/ and ~/.agents/skills/ via `npx skills add`.
 //      The `--copy` install snapshots the source files locally, so
 //      app upgrades **never** refresh the skill content.

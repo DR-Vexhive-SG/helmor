@@ -368,7 +368,7 @@ pub fn list_inbox_items(
     let draft_filter = filters.as_ref().and_then(|filters| filters.draft);
 
     tracing::debug!(
-        target: "helmor::inbox",
+        target: "vexwing::inbox",
         login,
         ?toggles,
         ?state,
@@ -405,7 +405,7 @@ pub fn list_inbox_items(
             );
             match fetch_search(login, &q, &cursor_entry.cursor, sort_qual, limit)? {
                 FetchOutcome::Auth => {
-                    tracing::warn!(target: "helmor::inbox", login, "issues search: auth required");
+                    tracing::warn!(target: "vexwing::inbox", login, "issues search: auth required");
                     return Ok(InboxPage {
                         items: Vec::new(),
                         next_cursor: None,
@@ -413,7 +413,7 @@ pub fn list_inbox_items(
                 }
                 FetchOutcome::Ok(page) => {
                     tracing::debug!(
-                        target: "helmor::inbox",
+                        target: "vexwing::inbox",
                         login,
                         fetched = page.nodes.len(),
                         has_next = page.has_next_page,
@@ -458,7 +458,7 @@ pub fn list_inbox_items(
             );
             match fetch_search(login, &q, &cursor_entry.cursor, sort_qual, limit)? {
                 FetchOutcome::Auth => {
-                    tracing::warn!(target: "helmor::inbox", login, "prs search: auth required");
+                    tracing::warn!(target: "vexwing::inbox", login, "prs search: auth required");
                     return Ok(InboxPage {
                         items: Vec::new(),
                         next_cursor: None,
@@ -466,7 +466,7 @@ pub fn list_inbox_items(
                 }
                 FetchOutcome::Ok(page) => {
                     tracing::debug!(
-                        target: "helmor::inbox",
+                        target: "vexwing::inbox",
                         login,
                         fetched = page.nodes.len(),
                         has_next = page.has_next_page,
@@ -503,11 +503,11 @@ pub fn list_inbox_items(
             limit,
         )? {
             FetchOutcome::Auth => {
-                tracing::warn!(target: "helmor::inbox", login, "discussions search: auth required");
+                tracing::warn!(target: "vexwing::inbox", login, "discussions search: auth required");
             }
             FetchOutcome::Ok(page) => {
                 tracing::debug!(
-                    target: "helmor::inbox",
+                    target: "vexwing::inbox",
                     login,
                     fetched = page.nodes.len(),
                     has_next = page.has_next_page,
@@ -542,7 +542,7 @@ pub fn list_inbox_items(
     };
 
     tracing::debug!(
-        target: "helmor::inbox",
+        target: "vexwing::inbox",
         login,
         returned = items.len(),
         has_next_cursor = next_cursor.is_some(),
@@ -583,7 +583,7 @@ pub fn list_repo_labels(login: &str, repos: &[String]) -> Result<Vec<ForgeLabelO
             Ok(None) => continue,
             Err(error) => {
                 tracing::warn!(
-                    target: "helmor::inbox",
+                    target: "vexwing::inbox",
                     login,
                     repo,
                     error = %error,
@@ -596,7 +596,7 @@ pub fn list_repo_labels(login: &str, repos: &[String]) -> Result<Vec<ForgeLabelO
             Ok(labels) => labels,
             Err(error) => {
                 tracing::warn!(
-                    target: "helmor::inbox",
+                    target: "vexwing::inbox",
                     login,
                     repo,
                     error = %error,

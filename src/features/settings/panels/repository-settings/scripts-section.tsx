@@ -2,7 +2,7 @@
 // follow the same `ScriptField` rhythm: a left-aligned label + tooltip
 // description above the editor, with optional right-side controls in the
 // header slot. The Run section is a list of editable rows (DB-owned) or
-// read-only rows mirroring helmor.json. The "Add script" button lives in
+// read-only rows mirroring vexwing.json. The "Add script" button lives in
 // the section header's right slot so the list itself stays a clean
 // vertical stack of name+command pairs aligned with setup/archive.
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -774,7 +774,7 @@ function RunScriptRow({
 						    to the expanded state so a misclick on a collapsed
 						    row can't trash anything. For project-owned actions
 						    we swap the buttons out for a small "Managed by
-						    helmor.json" hint in the same slot (same align,
+						    vexwing.json" hint in the same slot (same align,
 						    same vertical rhythm) so the user knows why the
 						    controls aren't there. */}
 					{!isProjectOwned ? (

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useStreamingStore } from "@/features/conversation/state/streaming-store";
 import type { RepoScripts, TaskState } from "@/lib/api";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { shellEventName } from "@/shell/event-bus";
 import { TaskProgressPanel } from "./index";
 
@@ -41,7 +41,7 @@ function renderPanel(tasks: TaskState[]) {
 		defaultOptions: { queries: { retry: false, enabled: false } },
 	});
 	queryClient.setQueryData(
-		[...helmorQueryKeys.sessionMessages(SESSION_ID), "thread"],
+		[...vexwingQueryKeys.sessionMessages(SESSION_ID), "thread"],
 		[],
 	);
 	const wrapper = ({ children }: { children: ReactNode }) => (
@@ -55,11 +55,11 @@ function renderPanelWithScripts(repoScripts: RepoScripts) {
 		defaultOptions: { queries: { retry: false, enabled: false } },
 	});
 	queryClient.setQueryData(
-		[...helmorQueryKeys.sessionMessages(SESSION_ID), "thread"],
+		[...vexwingQueryKeys.sessionMessages(SESSION_ID), "thread"],
 		[],
 	);
 	queryClient.setQueryData(
-		helmorQueryKeys.repoScripts(REPO_ID, WORKSPACE_ID),
+		vexwingQueryKeys.repoScripts(REPO_ID, WORKSPACE_ID),
 		repoScripts,
 	);
 	return render(
@@ -100,7 +100,7 @@ describe("TaskProgressPanel", () => {
 			defaultOptions: { queries: { retry: false, enabled: false } },
 		});
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages(SESSION_ID), "thread"],
+			[...vexwingQueryKeys.sessionMessages(SESSION_ID), "thread"],
 			[
 				{
 					role: "assistant",

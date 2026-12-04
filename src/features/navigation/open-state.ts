@@ -3,8 +3,8 @@ import type { SidebarGrouping } from "@/lib/settings";
 import { ARCHIVED_SECTION_ID } from "./shared";
 
 const SECTION_OPEN_STATE_STORAGE_KEYS: Record<SidebarGrouping, string> = {
-	status: "helmor:workspaces-sidebar:section-open-state",
-	repo: "helmor:workspaces-sidebar:section-open-state:repo",
+	status: "vexwing:workspaces-sidebar:section-open-state",
+	repo: "vexwing:workspaces-sidebar:section-open-state:repo",
 };
 
 function storageKeyFor(grouping: SidebarGrouping): string {
@@ -53,7 +53,7 @@ export function writeStoredSectionOpenState(
 		window.localStorage.setItem(key, JSON.stringify(state));
 	} catch (error) {
 		console.error(
-			`[helmor] sidebar section state save failed for "${key}"`,
+			`[vexwing] sidebar section state save failed for "${key}"`,
 			error,
 		);
 	}

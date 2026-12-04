@@ -435,7 +435,7 @@ mod tests {
 
     #[test]
     fn rejects_missing_files() {
-        let path = std::path::PathBuf::from("/tmp/helmor-does-not-exist-xyzzy.gguf");
+        let path = std::path::PathBuf::from("/tmp/vexwing-does-not-exist-xyzzy.gguf");
         let err = read_metadata(&path).unwrap_err();
         assert!(
             err.to_string().contains("File not found"),

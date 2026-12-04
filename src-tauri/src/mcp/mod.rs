@@ -83,7 +83,7 @@ fn handle_initialize(request: &Value) -> Value {
             "protocolVersion": "2025-06-18",
             "capabilities": { "tools": {} },
             "serverInfo": {
-                "name": "helmor",
+                "name": "vexwing",
                 "version": "0.1.0"
             }
         }

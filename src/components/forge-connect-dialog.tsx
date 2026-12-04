@@ -43,7 +43,7 @@ import {
 	writeForgeCliAuthTerminalStdin,
 } from "@/lib/api";
 import { I18nText } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { cn } from "@/lib/utils";
 
 export type ForgeConnectDialogProps = {
@@ -216,7 +216,7 @@ export function ForgeConnectDialog({
 			let resolvedRepoId = repoId ?? null;
 			if (!resolvedRepoId && workspaceId) {
 				const detail = queryClient.getQueryData<WorkspaceDetail | null>(
-					helmorQueryKeys.workspaceDetail(workspaceId),
+					vexwingQueryKeys.workspaceDetail(workspaceId),
 				);
 				resolvedRepoId = detail?.repoId ?? null;
 			}
@@ -239,7 +239,7 @@ export function ForgeConnectDialog({
 			}
 
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.forgeAccountsAll,
+				queryKey: vexwingQueryKeys.forgeAccountsAll,
 			});
 			// Refresh the workspace-scoped identity views: `workspaceForge`
 			// (detection), `workspaceForgeActionStatus` (remote-state), and
@@ -261,22 +261,22 @@ export function ForgeConnectDialog({
 			});
 			if (workspaceId) {
 				void queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+					queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 				});
 				void queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceChangeRequest(workspaceId),
+					queryKey: vexwingQueryKeys.workspaceChangeRequest(workspaceId),
 				});
 			}
 			// Always invalidate — per-repo retry above may have changed
 			// this repo's row, and the async backfill below may bind more.
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.repositories,
+				queryKey: vexwingQueryKeys.repositories,
 			});
 			void backfillForgeRepoBindings()
 				.then((bound) => {
 					if (bound > 0) {
 						void queryClient.invalidateQueries({
-							queryKey: helmorQueryKeys.repositories,
+							queryKey: vexwingQueryKeys.repositories,
 						});
 					}
 				})

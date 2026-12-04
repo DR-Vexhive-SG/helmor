@@ -3,8 +3,8 @@
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
-pub const GH_PATH_ENV: &str = "HELMOR_GH_BIN_PATH";
-pub const GLAB_PATH_ENV: &str = "HELMOR_GLAB_BIN_PATH";
+pub const GH_PATH_ENV: &str = "VEXWING_GH_BIN_PATH";
+pub const GLAB_PATH_ENV: &str = "VEXWING_GLAB_BIN_PATH";
 
 #[derive(Debug, Default, Clone)]
 pub struct BundledForgeCliPaths {
@@ -174,7 +174,7 @@ mod tests {
     fn resolve_finds_binaries_next_to_exe() {
         // Windows (NSIS/MSI) layout: resources installed beside the exe.
         let root = tempfile::tempdir().unwrap();
-        let exe = root.path().join("Vexwing/helmor.exe");
+        let exe = root.path().join("Vexwing/vexwing.exe");
         let vendor = root.path().join("Vexwing/vendor");
         write_vendor_binaries(&vendor);
 

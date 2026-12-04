@@ -24,7 +24,7 @@ dependency chain.
 - **Inspect it** — right-click → stack view in the app, or:
 
   ```bash
-  helmor workspace stack myapp/new-api
+  vexwing workspace stack myapp/new-api
   ```
 
   which prints the chain from root to tip.

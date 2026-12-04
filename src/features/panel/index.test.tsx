@@ -10,7 +10,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { WorkspaceDetail, WorkspaceSessionSummary } from "@/lib/api";
-import { createVexwingQueryClient, helmorQueryKeys } from "@/lib/query-client";
+import { createVexwingQueryClient, vexwingQueryKeys } from "@/lib/query-client";
 
 const apiMocks = vi.hoisted(() => ({
 	createSession: vi.fn(),
@@ -31,11 +31,11 @@ vi.mock("@/components/icons", () => ({
 	),
 }));
 
-vi.mock("@/components/helmor-thinking-indicator", () => ({
+vi.mock("@/components/vexwing-thinking-indicator", () => ({
 	VexwingThinkingIndicator: () => (
 		<span
 			aria-hidden="true"
-			data-slot="helmor-thinking-indicator"
+			data-slot="vexwing-thinking-indicator"
 			data-testid="thinking-indicator"
 		/>
 	),
@@ -58,8 +58,8 @@ const WORKSPACE: WorkspaceDetail = {
 	id: "workspace-1",
 	title: "Workspace 1",
 	repoId: "repo-1",
-	repoName: "helmor",
-	directoryName: "helmor",
+	repoName: "vexwing",
+	directoryName: "vexwing",
 	state: "ready",
 	hasUnread: false,
 	workspaceUnread: 0,
@@ -78,7 +78,7 @@ const WORKSPACE: WorkspaceDetail = {
 	archiveCommit: null,
 	sessionCount: 1,
 	messageCount: 0,
-	rootPath: "/tmp/helmor",
+	rootPath: "/tmp/vexwing",
 };
 
 const SESSIONS: WorkspaceSessionSummary[] = [
@@ -197,7 +197,7 @@ describe("WorkspacePanel", () => {
 
 		expect(
 			queryClient.getQueryData<WorkspaceDetail>(
-				helmorQueryKeys.workspaceDetail("workspace-1"),
+				vexwingQueryKeys.workspaceDetail("workspace-1"),
 			),
 		).toMatchObject({
 			activeSessionId: "session-new",
@@ -206,7 +206,7 @@ describe("WorkspacePanel", () => {
 		});
 		expect(
 			queryClient.getQueryData<WorkspaceSessionSummary[]>(
-				helmorQueryKeys.workspaceSessions("workspace-1"),
+				vexwingQueryKeys.workspaceSessions("workspace-1"),
 			),
 		).toEqual(
 			expect.arrayContaining([
@@ -219,7 +219,7 @@ describe("WorkspacePanel", () => {
 		);
 		expect(
 			queryClient.getQueryData([
-				...helmorQueryKeys.sessionMessages("session-new"),
+				...vexwingQueryKeys.sessionMessages("session-new"),
 				"thread",
 			]),
 		).toEqual([]);
@@ -268,7 +268,7 @@ describe("WorkspacePanel", () => {
 		expect(onSessionsChanged).toHaveBeenCalled();
 		expect(
 			queryClient.getQueryData<WorkspaceDetail>(
-				helmorQueryKeys.workspaceDetail("workspace-1"),
+				vexwingQueryKeys.workspaceDetail("workspace-1"),
 			),
 		).toMatchObject({
 			activeSessionId: "session-replacement",
@@ -276,7 +276,7 @@ describe("WorkspacePanel", () => {
 		});
 		expect(
 			queryClient.getQueryData<WorkspaceSessionSummary[]>(
-				helmorQueryKeys.workspaceSessions("workspace-1"),
+				vexwingQueryKeys.workspaceSessions("workspace-1"),
 			),
 		).toEqual([
 			expect.objectContaining({
@@ -535,7 +535,7 @@ describe("WorkspacePanel", () => {
 		expect(
 			activeSessions.some(
 				(tab) =>
-					tab.querySelector('[data-slot="helmor-thinking-indicator"]') !== null,
+					tab.querySelector('[data-slot="vexwing-thinking-indicator"]') !== null,
 			),
 		).toBe(true);
 	});

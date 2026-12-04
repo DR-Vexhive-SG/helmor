@@ -17,7 +17,7 @@ import {
 	signInCloudflare,
 } from "@/lib/api";
 import { formatSource, I18nText, useI18n } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { SettingsGroup, SettingsRow } from "../components/settings-row";
 
 const COMPANION_STATUS_KEY = ["companionStatus"] as const;
@@ -70,7 +70,7 @@ export function MobileCompanionPanel() {
 		staleTime: 0,
 	});
 	const devicesQuery = useQuery({
-		queryKey: helmorQueryKeys.pairedDevices,
+		queryKey: vexwingQueryKeys.pairedDevices,
 		queryFn: listPairedDevices,
 		staleTime: 0,
 	});
@@ -118,7 +118,7 @@ export function MobileCompanionPanel() {
 		onSuccess: (payload) => {
 			setPairing(payload);
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.pairedDevices,
+				queryKey: vexwingQueryKeys.pairedDevices,
 			});
 		},
 	});
@@ -126,7 +126,7 @@ export function MobileCompanionPanel() {
 		mutationFn: (id: string) => revokePairedDevice(id),
 		onSuccess: () => {
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.pairedDevices,
+				queryKey: vexwingQueryKeys.pairedDevices,
 			});
 		},
 	});

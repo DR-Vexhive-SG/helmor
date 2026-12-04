@@ -92,7 +92,7 @@ export type ScriptEntry = {
 	 */
 	userStopped: boolean;
 	/**
-	 * URLs the script explicitly declared via `helmor:url=<URL>` lines. When
+	 * URLs the script explicitly declared via `vexwing:url=<URL>` lines. When
 	 * non-empty these fully replace {@link urls} in the Open menu — a script
 	 * that declares its address is telling us the sniffed localhost ports are
 	 * wrong (typically ephemeral ports behind a reverse proxy), not that they
@@ -272,7 +272,7 @@ function runScriptInternal(
 				// The probe must be case-INsensitive to match the parsers it
 				// guards: both URL regexes carry the `i` flag, so a bare
 				// `includes("http")` would silently drop a script printing
-				// `helmor:url=HTTPS://…`. A no-flag regex `test` stays cheap
+				// `vexwing:url=HTTPS://…`. A no-flag regex `test` stays cheap
 				// (no allocation, unlike `toLowerCase()`) while keeping the
 				// fast path and the parsers in agreement.
 				//
@@ -296,7 +296,7 @@ function runScriptInternal(
 
 				// Consider only the newline-terminated portion of the rejoined
 				// text. A marker split across a PTY chunk boundary would
-				// otherwise be committed truncated — `helmor:url=https://ach`
+				// otherwise be committed truncated — `vexwing:url=https://ach`
 				// is a perfectly well-formed URL as far as the regex is
 				// concerned, so waiting for the terminating newline is the
 				// only safe signal that we have the whole thing.
@@ -305,7 +305,7 @@ function runScriptInternal(
 					lastNewline === -1 ? "" : scan.slice(0, lastNewline + 1);
 				entry.tail = trailingPartialLine(scan);
 
-				// Explicit `helmor:url=` declarations win outright: once a script
+				// Explicit `vexwing:url=` declarations win outright: once a script
 				// has told us its address, sniffed localhost banners are noise
 				// (ephemeral ports behind a reverse proxy) and we stop collecting
 				// them entirely.

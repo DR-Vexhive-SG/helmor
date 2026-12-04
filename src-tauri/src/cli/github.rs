@@ -1,4 +1,4 @@
-//! `helmor github pr` — workspace-scoped PR operations. Auth lives in the
+//! `vexwing github pr` — workspace-scoped PR operations. Auth lives in the
 //! bundled `gh` CLI auth state; Vexwing binds the right account
 //! per-repo automatically.
 

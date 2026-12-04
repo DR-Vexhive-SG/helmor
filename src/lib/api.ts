@@ -245,7 +245,7 @@ export type AgentSendRequest = {
 	 *  the chat bubble. */
 	promptPrefix?: string | null;
 	sessionId?: string | null;
-	helmorSessionId?: string | null;
+	vexwingSessionId?: string | null;
 	workingDirectory?: string | null;
 	effortLevel?: string | null;
 	permissionMode?: string | null;
@@ -836,7 +836,7 @@ export type VexwingSkillsStatus = {
 
 export async function getVexwingSkillsStatus(): Promise<VexwingSkillsStatus> {
 	try {
-		return await invoke<VexwingSkillsStatus>("get_helmor_skills_status");
+		return await invoke<VexwingSkillsStatus>("get_vexwing_skills_status");
 	} catch (error) {
 		throw new Error(
 			describeInvokeError(error, "Unable to load Vexwing skills status."),
@@ -903,7 +903,7 @@ export async function installCli(): Promise<CliStatus> {
 
 export async function installVexwingSkills(): Promise<VexwingSkillsStatus> {
 	try {
-		return await invoke<VexwingSkillsStatus>("install_helmor_skills");
+		return await invoke<VexwingSkillsStatus>("install_vexwing_skills");
 	} catch (error) {
 		throw new Error(
 			describeInvokeError(error, "Unable to install Vexwing skills."),
@@ -929,13 +929,13 @@ export type VexwingComponentsUpdateCheck = {
 
 export async function getVexwingComponentsUpdateCheck(): Promise<VexwingComponentsUpdateCheck> {
 	return await invoke<VexwingComponentsUpdateCheck>(
-		"get_helmor_components_update_check",
+		"get_vexwing_components_update_check",
 	);
 }
 
 export async function recheckVexwingComponents(): Promise<VexwingComponentsUpdateCheck> {
 	return await invoke<VexwingComponentsUpdateCheck>(
-		"recheck_helmor_components",
+		"recheck_vexwing_components",
 	);
 }
 
@@ -1825,7 +1825,7 @@ export async function listRemoteBranches(opts: {
 	try {
 		return await invoke<string[]>("list_remote_branches", opts);
 	} catch (error) {
-		console.warn("[helmor] listRemoteBranches failed:", error);
+		console.warn("[vexwing] listRemoteBranches failed:", error);
 		return [];
 	}
 }
@@ -1844,7 +1844,7 @@ export async function getRepoCurrentBranch(
 			repoId,
 		});
 	} catch (error) {
-		console.warn("[helmor] getRepoCurrentBranch failed:", error);
+		console.warn("[vexwing] getRepoCurrentBranch failed:", error);
 		return null;
 	}
 }
@@ -1862,7 +1862,7 @@ export async function listBranchesForLocalPicker(
 			repoId,
 		});
 	} catch (error) {
-		console.warn("[helmor] listBranchesForLocalPicker failed:", error);
+		console.warn("[vexwing] listBranchesForLocalPicker failed:", error);
 		return [];
 	}
 }
@@ -1888,7 +1888,7 @@ export async function listBranchesForWorkspacePicker(
 			{ repoId },
 		);
 	} catch (error) {
-		console.warn("[helmor] listBranchesForWorkspacePicker failed:", error);
+		console.warn("[vexwing] listBranchesForWorkspacePicker failed:", error);
 		return [];
 	}
 }
@@ -2997,7 +2997,7 @@ export type PendingCliSend = {
 
 /**
  * Atomically read and delete all pending CLI sends. Called on window focus
- * so the App can stream prompts that `helmor send` queued while the CLI
+ * so the App can stream prompts that `vexwing send` queued while the CLI
  * detected the App was running.
  */
 export async function drainPendingCliSends(): Promise<PendingCliSend[]> {
@@ -3147,7 +3147,7 @@ export async function prepareWorkspaceFromRepo(
 
 /**
  * Phase 2 of workspace creation. Slow (~200ms-2s): creates the git
- * worktree, probes `helmor.json`, and flips the
+ * worktree, probes `vexwing.json`, and flips the
  * workspace row from `initializing` to `ready` / `setup_pending`. On
  * failure, the workspace row is cleaned up automatically.
  */
@@ -4307,10 +4307,10 @@ export type RunScriptMode = "concurrent" | "non-concurrent";
  * One named run script for a repository. Multiple actions can be defined
  * per repo (e.g. "Dev server", "Tests"); each gets its own dropdown entry
  * and PTY lifecycle. `fromProject` is true when the entry comes from a
- * `helmor.json` declaration — the settings UI renders it read-only.
+ * `vexwing.json` declaration — the settings UI renders it read-only.
  *
  * `stopCommand`: optional cleanup shell snippet. When set, clicking Stop
- * runs this to completion (same env + cwd as `command`) before helmor
+ * runs this to completion (same env + cwd as `command`) before vexwing
  * signals the main process. Second Stop click short-circuits to SIGKILL.
  */
 export type RunAction = {
@@ -4326,7 +4326,7 @@ export type RepoScripts = {
 	setupScript?: string | null;
 	archiveScript?: string | null;
 	setupFromProject: boolean;
-	/** True when ANY run action was declared in `helmor.json`. */
+	/** True when ANY run action was declared in `vexwing.json`. */
 	runFromProject: boolean;
 	archiveFromProject: boolean;
 	/** Auto-run the setup script on workspace creation. Defaults to true. */
@@ -4356,9 +4356,9 @@ export type ScriptEvent =
 
 /**
  * Resolve repo scripts using a fixed priority (enforced in Rust):
- *   1. Workspace worktree `helmor.json` (when `workspaceId` is given AND
+ *   1. Workspace worktree `vexwing.json` (when `workspaceId` is given AND
  *      the worktree exists on disk)
- *   2. Source repo root `helmor.json` (fallback for any missing workspace
+ *   2. Source repo root `vexwing.json` (fallback for any missing workspace
  *      / worktree — archived, broken, or caller with no workspace context)
  *   3. DB-level override (Settings UI edit)
  *
@@ -4701,7 +4701,7 @@ export type ExistingVexwingRepo = {
 };
 
 export async function forkVexwingUpstream(): Promise<ForkResult> {
-	return invoke<ForkResult>("fork_helmor_upstream");
+	return invoke<ForkResult>("fork_vexwing_upstream");
 }
 
 export type IssueResult = {
@@ -4713,11 +4713,11 @@ export async function createVexwingIssue(
 	title: string,
 	body: string,
 ): Promise<IssueResult> {
-	return invoke<IssueResult>("create_helmor_issue", { title, body });
+	return invoke<IssueResult>("create_vexwing_issue", { title, body });
 }
 
 export async function findExistingVexwingRepo(): Promise<ExistingVexwingRepo | null> {
-	return invoke<ExistingVexwingRepo | null>("find_existing_helmor_repo");
+	return invoke<ExistingVexwingRepo | null>("find_existing_vexwing_repo");
 }
 
 function describeInvokeError(error: unknown, fallback: string): string {

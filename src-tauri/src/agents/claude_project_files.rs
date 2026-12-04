@@ -148,10 +148,10 @@ mod tests {
             "-Users-me-old-app-workspaces-repo-ws"
         );
 
-        let path2 = PathBuf::from("/Users/me/helmor-dev/workspaces/repo/ws");
+        let path2 = PathBuf::from("/Users/me/vexwing-dev/workspaces/repo/ws");
         assert_eq!(
             encode_project_dir(&path2),
-            "-Users-me-helmor-dev-workspaces-repo-ws"
+            "-Users-me-vexwing-dev-workspaces-repo-ws"
         );
     }
 

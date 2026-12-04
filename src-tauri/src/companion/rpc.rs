@@ -101,8 +101,8 @@ async fn dispatch(
         "get_cli_status" => to_value(crate::commands::system_commands::get_cli_status()?),
         "get_codex_rate_limits" => to_value(crate::commands::settings_commands::get_codex_rate_limits().await?),
         "get_data_info" => to_value(crate::commands::system_commands::get_data_info()?),
-        "get_helmor_components_update_check" => to_value(crate::commands::system_commands::get_helmor_components_update_check().await?),
-        "get_helmor_skills_status" => to_value(crate::commands::system_commands::get_helmor_skills_status().await?),
+        "get_vexwing_components_update_check" => to_value(crate::commands::system_commands::get_vexwing_components_update_check().await?),
+        "get_vexwing_skills_status" => to_value(crate::commands::system_commands::get_vexwing_skills_status().await?),
         "get_inbox_item_detail" => to_value(crate::commands::forge_commands::get_inbox_item_detail(arg_json(&args, "provider")?, arg_string(&args, "login")?, arg_opt_string(&args, "host"), arg_json(&args, "source")?, arg_string(&args, "externalId")?).await?),
         "get_kimi_provider_config" => to_value(crate::commands::kimi_provider_commands::get_kimi_provider_config().await?),
         "get_live_context_usage" => to_value(crate::commands::session_commands::get_live_context_usage(app.state::<crate::sidecar::ManagedSidecar>(), arg_json(&args, "request")?).await?),
@@ -239,7 +239,7 @@ async fn dispatch(
         "read_editor_file" => to_value(crate::commands::editor_commands::read_editor_file(arg_string(&args, "path")?).await?),
         "read_file_at_ref" => to_value(crate::commands::editor_commands::read_file_at_ref(arg_string(&args, "workspaceRootPath")?, arg_string(&args, "filePath")?, arg_string(&args, "gitRef")?).await?),
         "read_query_cache" => to_value(crate::commands::system_commands::read_query_cache(arg_string(&args, "key")?).await?),
-        "recheck_helmor_components" => to_value(crate::commands::system_commands::recheck_helmor_components().await?),
+        "recheck_vexwing_components" => to_value(crate::commands::system_commands::recheck_vexwing_components().await?),
         "refresh_workspace_change_request" => to_value(crate::commands::forge_commands::refresh_workspace_change_request(arg_string(&args, "workspaceId")?, app.clone()).await?),
         "rename_session" => {
             crate::commands::session_commands::rename_session(arg_string(&args, "sessionId")?, arg_string(&args, "title")?).await?;
@@ -406,10 +406,10 @@ async fn dispatch(
             crate::commands::local_llm_commands::cancel_local_llm_download(app.state::<crate::downloads::DownloadsManager>(), arg_string(&args, "entryId")?).await?;
             Ok(Value::Null)
         }
-        "create_helmor_issue" => to_value(crate::commands::feedback_commands::create_helmor_issue(arg_string(&args, "title")?, arg_string(&args, "body")?).await?),
+        "create_vexwing_issue" => to_value(crate::commands::feedback_commands::create_vexwing_issue(arg_string(&args, "title")?, arg_string(&args, "body")?).await?),
         "detect_local_llm_hardware" => to_value(crate::commands::local_llm_commands::detect_local_llm_hardware().await?),
-        "find_existing_helmor_repo" => to_value(crate::commands::feedback_commands::find_existing_helmor_repo().await?),
-        "fork_helmor_upstream" => to_value(crate::commands::feedback_commands::fork_helmor_upstream().await?),
+        "find_existing_vexwing_repo" => to_value(crate::commands::feedback_commands::find_existing_vexwing_repo().await?),
+        "fork_vexwing_upstream" => to_value(crate::commands::feedback_commands::fork_vexwing_upstream().await?),
         "get_local_llm_endpoint" => to_value(crate::commands::local_llm_commands::get_local_llm_endpoint(app.state::<crate::local_llm::Manager>()).await?),
         "get_local_llm_status" => to_value(crate::commands::local_llm_commands::get_local_llm_status(app.state::<crate::local_llm::Manager>()).await?),
         "inspect_local_llm_catalog_entry" => to_value(crate::commands::local_llm_commands::inspect_local_llm_catalog_entry(arg_string(&args, "entryId")?).await?),
@@ -467,7 +467,7 @@ async fn dispatch(
         |         "exit_mini_window_mode"
         |         "exit_onboarding_window_mode"
         |         "install_cli"
-        |         "install_helmor_skills"
+        |         "install_vexwing_skills"
         |         "open_agent_login_terminal"
         |         "open_file_in_editor"
         |         "open_workspace_in_editor"

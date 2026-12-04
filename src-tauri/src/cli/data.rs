@@ -1,4 +1,4 @@
-//! `helmor data` — data directory / database info.
+//! `vexwing data` — data directory / database info.
 
 use anyhow::Result;
 

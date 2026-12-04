@@ -7,7 +7,7 @@ if [[ $# -ne 1 ]]; then
 fi
 
 APP_BUNDLE="$1"
-CLI_PATH="${APP_BUNDLE}/Contents/MacOS/helmor-cli"
+CLI_PATH="${APP_BUNDLE}/Contents/MacOS/vexwing-cli"
 
 if [[ ! -d "${APP_BUNDLE}" ]]; then
   echo "App bundle not found: ${APP_BUNDLE}"
@@ -36,12 +36,12 @@ fi
 echo "Bundled CLI smoke check passed."
 
 # ----- Bundled binary architecture check -----------------------------------
-# helmor-cli is built per-arch via cargo --target, so its lipo arch is the
+# vexwing-cli is built per-arch via cargo --target, so its lipo arch is the
 # source of truth for what this bundle is targeting. Every other bundled
 # executable must match — otherwise an x64 .dmg ends up shipping an arm64
 # binary and Intel users see "bad CPU type in executable" (#293).
 #
-# This includes helmor-sidecar: it's a Bun `--compile` artifact built in
+# This includes vexwing-sidecar: it's a Bun `--compile` artifact built in
 # sidecar/scripts/build.ts, which historically ignored the target triple and
 # emitted a host-arch binary. The CLI/vendor checks below did NOT cover it, so
 # an arm64 sidecar shipped in the x86_64 release. Keep it first in the list.
@@ -49,7 +49,7 @@ EXPECTED_ARCH="$(lipo -archs "${CLI_PATH}")"
 case "${EXPECTED_ARCH}" in
   arm64|x86_64) ;;
   *)
-    echo "Unexpected helmor-cli arch '${EXPECTED_ARCH}' (want arm64 or x86_64)"
+    echo "Unexpected vexwing-cli arch '${EXPECTED_ARCH}' (want arm64 or x86_64)"
     exit 1
     ;;
 esac
@@ -59,7 +59,7 @@ esac
 # under their sub-paths anymore.
 VENDOR_ROOT="${APP_BUNDLE}/Contents/Resources/vendor"
 VENDOR_BINARIES=(
-  "${APP_BUNDLE}/Contents/MacOS/helmor-sidecar"
+  "${APP_BUNDLE}/Contents/MacOS/vexwing-sidecar"
   "${VENDOR_ROOT}/gh/gh"
   "${VENDOR_ROOT}/glab/glab"
   "${VENDOR_ROOT}/codex/codex"

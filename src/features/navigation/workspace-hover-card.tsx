@@ -17,7 +17,7 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { VexwingThinkingIndicator } from "@/components/helmor-thinking-indicator";
+import { VexwingThinkingIndicator } from "@/components/vexwing-thinking-indicator";
 import {
 	LazyStreamdown,
 	preloadStreamdown,
@@ -605,7 +605,7 @@ export function WorkspaceHoverCard({
 			);
 			if (!rowEl) return;
 			const sidebarEl = rowEl.closest<HTMLElement>(
-				"[data-helmor-sidebar-root]",
+				"[data-vexwing-sidebar-root]",
 			);
 			if (!sidebarEl) return;
 			const rowRight = rowEl.getBoundingClientRect().right;

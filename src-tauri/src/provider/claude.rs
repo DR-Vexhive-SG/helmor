@@ -13,10 +13,10 @@ const MODEL_ID_PREFIX: &str = "claude-custom|";
 pub const VERTEX_API_STYLE: &str = "vertex";
 pub const VERTEX_AUTH_KEYCHAIN: &str = "keychain";
 /// Fixed Keychain item names — not user-configurable. Namespaced under
-/// `helmor-` so `security … -U` can never clobber a user's own
+/// `vexwing-` so `security … -U` can never clobber a user's own
 /// `anthropic-auth-token` item; the account is the provider id so multiple
 /// Vertex providers keep separate tokens.
-pub const VERTEX_KEYCHAIN_SERVICE: &str = "helmor-anthropic-auth-token";
+pub const VERTEX_KEYCHAIN_SERVICE: &str = "vexwing-anthropic-auth-token";
 
 /// How Claude Code authenticates to the Vertex gateway once
 /// `CLAUDE_CODE_SKIP_VERTEX_AUTH` disables GCP request signing.

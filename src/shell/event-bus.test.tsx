@@ -23,12 +23,12 @@ describe("shell event bus", () => {
 		document.body.innerHTML = "";
 	});
 
-	it("publishShellEvent dispatches a CustomEvent with `helmor:` prefix", () => {
+	it("publishShellEvent dispatches a CustomEvent with `vexwing:` prefix", () => {
 		const listener = vi.fn();
-		window.addEventListener("helmor:focus-composer", listener);
+		window.addEventListener("vexwing:focus-composer", listener);
 		publishShellEvent({ type: "focus-composer" });
 		expect(listener).toHaveBeenCalledTimes(1);
-		window.removeEventListener("helmor:focus-composer", listener);
+		window.removeEventListener("vexwing:focus-composer", listener);
 	});
 
 	it("useShellEvent receives the typed event when published", () => {
@@ -55,12 +55,12 @@ describe("shell event bus", () => {
 		expect(onEvent).not.toHaveBeenCalled();
 	});
 
-	it("legacy listeners using the raw `helmor:foo` name still receive events", () => {
+	it("legacy listeners using the raw `vexwing:foo` name still receive events", () => {
 		const listener = vi.fn();
-		window.addEventListener("helmor:open-model-picker", listener);
+		window.addEventListener("vexwing:open-model-picker", listener);
 		publishShellEvent({ type: "open-model-picker" });
 		expect(listener).toHaveBeenCalledTimes(1);
-		window.removeEventListener("helmor:open-model-picker", listener);
+		window.removeEventListener("vexwing:open-model-picker", listener);
 	});
 
 	it("publishShellEvent + legacy CustomEvent dispatcher are interoperable", () => {
@@ -68,7 +68,7 @@ describe("shell event bus", () => {
 		render(<Harness type="open-settings" onEvent={onEvent} />);
 		// Simulate a legacy emitter (e.g. features/settings/panels/inbox.tsx).
 		window.dispatchEvent(
-			new CustomEvent("helmor:open-settings", {
+			new CustomEvent("vexwing:open-settings", {
 				detail: { section: "account" },
 			}),
 		);
@@ -78,8 +78,8 @@ describe("shell event bus", () => {
 		});
 	});
 
-	it("shellEventName prefixes type with `helmor:`", () => {
-		expect(shellEventName("focus-composer")).toBe("helmor:focus-composer");
+	it("shellEventName prefixes type with `vexwing:`", () => {
+		expect(shellEventName("focus-composer")).toBe("vexwing:focus-composer");
 	});
 
 	it("useShellEvent unsubscribes on unmount", () => {

@@ -7,7 +7,7 @@ export type ComposerQuickAction = {
 	id: string;
 	label: string;
 	/** Prompt sent verbatim when the tag is clicked — typically a slash
-	 *  command that triggers the matching skill (e.g. `/helmor-cli restack`). */
+	 *  command that triggers the matching skill (e.g. `/vexwing-cli restack`). */
 	prompt: string;
 	icon?: ComponentType<{ className?: string; strokeWidth?: number }>;
 };
@@ -19,7 +19,7 @@ const DEFAULT_QUICK_ACTIONS: ComposerQuickAction[] = [
 		id: "restack",
 		// Catalog key; translated at render.
 		label: "restack",
-		prompt: "/helmor-cli restack",
+		prompt: "/vexwing-cli restack",
 		icon: ListTree,
 	},
 ];

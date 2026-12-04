@@ -11,7 +11,7 @@ const DEFAULT_API: &str = "https://registry.helmor.ai";
 
 /// Registry base URL. Overridable for self-hosting / local dev.
 fn api_base() -> String {
-    std::env::var("HELMOR_COMPANION_API_URL").unwrap_or_else(|_| DEFAULT_API.to_string())
+    std::env::var("VEXWING_COMPANION_API_URL").unwrap_or_else(|_| DEFAULT_API.to_string())
 }
 
 /// The hostname + revocation secret allocated for a tunnel.
@@ -83,7 +83,7 @@ mod tests {
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     async fn register_then_revoke() {
         let base = spawn_stub().await;
-        std::env::set_var("HELMOR_COMPANION_API_URL", &base);
+        std::env::set_var("VEXWING_COMPANION_API_URL", &base);
 
         let host = register("12345678-1234-1234-1234-123456789abc")
             .await
@@ -94,6 +94,6 @@ mod tests {
 
         revoke(&host.device_id, &host.secret).await.expect("revoke");
 
-        std::env::remove_var("HELMOR_COMPANION_API_URL");
+        std::env::remove_var("VEXWING_COMPANION_API_URL");
     }
 }

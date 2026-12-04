@@ -2,14 +2,14 @@
 
 A new workspace is a fresh checkout. To make it instantly productive —
 dependencies installed, env files in place, dev server one keystroke away —
-add a `helmor.json` to your repository root.
+add a `vexwing.json` to your repository root.
 
-## `helmor.json`
+## `vexwing.json`
 
 ```json
 {
 	"scripts": {
-		"setup": "cp \"$HELMOR_ROOT_PATH/.env.local\" \"$HELMOR_WORKSPACE_PATH/.env.local\"\nbun install",
+		"setup": "cp \"$VEXWING_ROOT_PATH/.env.local\" \"$VEXWING_WORKSPACE_PATH/.env.local\"\nbun install",
 		"run": [
 			{
 				"name": "Dev",
@@ -68,18 +68,18 @@ Every script runs with these variables set:
 
 | Variable | Value |
 | --- | --- |
-| `HELMOR_ROOT_PATH` | Path to your original clone of the repository |
-| `HELMOR_WORKSPACE_PATH` | Path to the workspace's worktree |
-| `HELMOR_WORKSPACE_NAME` | The workspace's directory name |
-| `HELMOR_DEFAULT_BRANCH` | The repository's default branch |
+| `VEXWING_ROOT_PATH` | Path to your original clone of the repository |
+| `VEXWING_WORKSPACE_PATH` | Path to the workspace's worktree |
+| `VEXWING_WORKSPACE_NAME` | The workspace's directory name |
+| `VEXWING_DEFAULT_BRANCH` | The repository's default branch |
 
-The `setup` example above uses `HELMOR_ROOT_PATH` to copy untracked files from
+The `setup` example above uses `VEXWING_ROOT_PATH` to copy untracked files from
 your main clone into the new worktree — the standard trick for `.env` files
 that aren't in git.
 
 ## Where the file is read from
 
-Vexwing looks for `helmor.json` in the **workspace directory first**, then
+Vexwing looks for `vexwing.json` in the **workspace directory first**, then
 falls back to the **repository root**. That means a branch can ship its own
 script changes, and they take effect in workspaces created from it.
 
@@ -105,7 +105,7 @@ sidebar's right-click menu):
 From the terminal:
 
 ```bash
-helmor scripts show --workspace <repo>/<workspace>
+vexwing scripts show --workspace <repo>/<workspace>
 ```
 
 shows exactly which setup/run/archive scripts a workspace resolved to.

@@ -87,7 +87,7 @@ export function selectReleaseAnnouncement(args: {
 	lastSeenVersion: string | null;
 	/**
 	 * Whether this device has never run Vexwing before. The caller decides
-	 * what counts as "fresh" — usually "no other `helmor-*` localStorage
+	 * what counts as "fresh" — usually "no other `vexwing-*` localStorage
 	 * key exists either".
 	 *
 	 * Disambiguates two `lastSeenVersion === null` cases that look
@@ -120,7 +120,7 @@ export function selectReleaseAnnouncement(args: {
 		// to teach a user who hasn't even used the previous version.
 		if (isFirstVexwingBoot) return null;
 		// Existing user, but this is the first build that ships the
-		// announcement system, so `helmor:last-seen-install-version` was
+		// announcement system, so `vexwing:last-seen-install-version` was
 		// never written before. Pretend they were on a very old version
 		// and replay every published entry up to `currentVersion`.
 		lastSeenVersion = "0.0.0";

@@ -55,7 +55,7 @@ const STDERR_TAIL_BYTES = 2_048;
  * Resolve the `kimi` binary, the spawn target for `kimi acp`.
  *
  * Order:
- *   1. `HELMOR_KIMI_BIN_PATH` — set by the Tauri host in release builds.
+ *   1. `VEXWING_KIMI_BIN_PATH` — set by the Tauri host in release builds.
  *   2. Staged dev binary at `<sidecar>/dist/vendor/kimi/<bin>` — produced by
  *      `stage-vendor` (run via `bun run dev:prepare`). Kimi ships no npm
  *      sub-package, so unlike codex/opencode there is no node_modules fallback;
@@ -63,7 +63,7 @@ const STDERR_TAIL_BYTES = 2_048;
  *   3. Bare `"kimi"` from PATH — last resort.
  */
 export function resolveKimiBinPath(): string {
-	const override = process.env.HELMOR_KIMI_BIN_PATH;
+	const override = process.env.VEXWING_KIMI_BIN_PATH;
 	if (override) return override;
 	const binName = process.platform === "win32" ? "kimi.exe" : "kimi";
 	// This file lives at src/kimi/, so climb two levels to the sidecar root
@@ -171,7 +171,7 @@ export class KimiAcpConnection {
 						fs: { readTextFile: true, writeTextFile: true },
 						terminal: false,
 					},
-					clientInfo: { name: "Vexwing", version: helmorVersion() },
+					clientInfo: { name: "Vexwing", version: vexwingVersion() },
 				},
 				INITIALIZE_TIMEOUT_MS,
 			);
@@ -349,6 +349,6 @@ export class KimiAcpConnection {
 	}
 }
 
-function helmorVersion(): string {
-	return process.env.HELMOR_APP_VERSION || "0.0.0";
+function vexwingVersion(): string {
+	return process.env.VEXWING_APP_VERSION || "0.0.0";
 }

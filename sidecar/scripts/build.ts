@@ -14,7 +14,7 @@ const SIDECAR_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // cargo cross-compiles the Rust side via `--target`, and this Bun binary MUST match.
 // Without it, Bun compiles for the runner's host arch — so an x86_64 .app built on
 // an arm64 CI runner ships an arm64 sidecar and Intel users hit
-// "bad CPU type in executable: …/helmor-sidecar" (#293).
+// "bad CPU type in executable: …/vexwing-sidecar" (#293).
 type BunCompileTarget =
 	| "bun-darwin-x64"
 	| "bun-darwin-arm64"
@@ -60,7 +60,7 @@ const result = await Bun.build({
 	compile: {
 		// Omit `target` in dev (env unset) so Bun builds for the host, unchanged.
 		...(bunTarget ? { target: bunTarget } : {}),
-		outfile: join(SIDECAR_ROOT, "dist/helmor-sidecar"),
+		outfile: join(SIDECAR_ROOT, "dist/vexwing-sidecar"),
 	},
 });
 

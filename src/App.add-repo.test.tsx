@@ -82,7 +82,7 @@ describe("App add repository flow", () => {
 					{
 						id: "workspace-existing",
 						title: "Existing workspace",
-						repoName: "helmor-core",
+						repoName: "vexwing-core",
 						state: "ready",
 					},
 				],
@@ -95,7 +95,7 @@ describe("App add repository flow", () => {
 				? [
 						{
 							id: "repo-existing",
-							name: "helmor-core",
+							name: "vexwing-core",
 							defaultBranch: "main",
 							repoInitials: "HC",
 						},
@@ -109,7 +109,7 @@ describe("App add repository flow", () => {
 				: [
 						{
 							id: "repo-existing",
-							name: "helmor-core",
+							name: "vexwing-core",
 							defaultBranch: "main",
 							repoInitials: "HC",
 						},
@@ -148,7 +148,7 @@ describe("App add repository flow", () => {
 					id: "workspace-existing",
 					title: "Existing workspace",
 					repoId: "repo-existing",
-					repoName: "helmor-core",
+					repoName: "vexwing-core",
 					directoryName: "existing-workspace",
 					state: "ready",
 					hasUnread: false,

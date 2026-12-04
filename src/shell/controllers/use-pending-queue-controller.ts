@@ -13,7 +13,7 @@ import {
 	resolveComposerInsertTarget,
 } from "@/lib/composer-insert";
 import { translateSource } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { requestSidebarReconcile } from "@/lib/sidebar-mutation-gate";
 import type { PushWorkspaceToast } from "@/lib/workspace-toast-context";
 import { CLI_SEND_AUTO_SUBMIT_DELAY_MS } from "@/shell/constants";
@@ -127,7 +127,7 @@ export function usePendingQueueController(
 			requestSidebarReconcile(queryClient);
 			if (first.workspaceId) {
 				await queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceSessions(first.workspaceId),
+					queryKey: vexwingQueryKeys.workspaceSessions(first.workspaceId),
 				});
 			}
 

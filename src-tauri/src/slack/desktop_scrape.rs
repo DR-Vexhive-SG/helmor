@@ -231,7 +231,7 @@ fn read_local_config_teams(leveldb_dir: &Path) -> Result<Vec<TeamFromLeveldb>> {
     // open fails we surface the dir path so a developer can inspect
     // it; that requires turning off auto-delete on that branch).
     let snapshot = tempfile::Builder::new()
-        .prefix("helmor-slack-leveldb-")
+        .prefix("vexwing-slack-leveldb-")
         .tempdir()
         .context("Failed to create tempdir for Slack leveldb snapshot")?;
     let copied = copy_leveldb_snapshot(leveldb_dir, snapshot.path()).with_context(|| {

@@ -37,7 +37,7 @@ import {
 } from "@/lib/api";
 import { formatSource, I18nText, translateSource, useI18n } from "@/lib/i18n";
 import { initialsFor } from "@/lib/initials";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { useForgeAccountsAll } from "@/lib/use-forge-accounts";
 import { cn } from "@/lib/utils";
 import { OnboardingTerminalPreview } from "../components/login-terminal-preview";
@@ -248,7 +248,7 @@ export function RepositoryCliStep({
 						setGitlab({ logins, checking: false });
 					}
 					void queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.forgeAccountsAll,
+						queryKey: vexwingQueryKeys.forgeAccountsAll,
 					});
 					return;
 				}
@@ -302,7 +302,7 @@ export function RepositoryCliStep({
 			.then((bound) => {
 				if (bound > 0) {
 					void queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.repositories,
+						queryKey: vexwingQueryKeys.repositories,
 					});
 				}
 			})

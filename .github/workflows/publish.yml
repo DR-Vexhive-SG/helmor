@@ -56,12 +56,12 @@ jobs:
       - name: Verify release config
         run: |
           bun run release:verify
-          test -n "${HELMOR_UPDATER_PUBKEY}"
-          test -n "${HELMOR_UPDATER_ENDPOINTS}"
+          test -n "${VEXWING_UPDATER_PUBKEY}"
+          test -n "${VEXWING_UPDATER_ENDPOINTS}"
           test -n "${TAURI_SIGNING_PRIVATE_KEY}"
         env:
-          HELMOR_UPDATER_PUBKEY: ${{ secrets.HELMOR_UPDATER_PUBKEY }}
-          HELMOR_UPDATER_ENDPOINTS: ${{ secrets.HELMOR_UPDATER_ENDPOINTS }}
+          VEXWING_UPDATER_PUBKEY: ${{ secrets.VEXWING_UPDATER_PUBKEY }}
+          VEXWING_UPDATER_ENDPOINTS: ${{ secrets.VEXWING_UPDATER_ENDPOINTS }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
 
       - name: Read version
@@ -163,8 +163,8 @@ jobs:
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          HELMOR_UPDATER_PUBKEY: ${{ secrets.HELMOR_UPDATER_PUBKEY }}
-          HELMOR_UPDATER_ENDPOINTS: ${{ secrets.HELMOR_UPDATER_ENDPOINTS }}
+          VEXWING_UPDATER_PUBKEY: ${{ secrets.VEXWING_UPDATER_PUBKEY }}
+          VEXWING_UPDATER_ENDPOINTS: ${{ secrets.VEXWING_UPDATER_ENDPOINTS }}
         with:
           tagName: v__VERSION__
           releaseName: Vexwing v__VERSION__
@@ -229,7 +229,7 @@ jobs:
           target-triple: x86_64-pc-windows-msvc
 
       # tauri-action's beforeBuildCommand runs prepare-sidecar.mjs, which
-      # stages the win32 vendor tree, builds the bun sidecar + helmor-cli,
+      # stages the win32 vendor tree, builds the bun sidecar + vexwing-cli,
       # then bundles. NSIS only; WiX/MSI is not part of what Vexwing ships.
       - name: Build and publish Windows NSIS
         id: tauri
@@ -238,8 +238,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          HELMOR_UPDATER_PUBKEY: ${{ secrets.HELMOR_UPDATER_PUBKEY }}
-          HELMOR_UPDATER_ENDPOINTS: ${{ secrets.HELMOR_UPDATER_ENDPOINTS }}
+          VEXWING_UPDATER_PUBKEY: ${{ secrets.VEXWING_UPDATER_PUBKEY }}
+          VEXWING_UPDATER_ENDPOINTS: ${{ secrets.VEXWING_UPDATER_ENDPOINTS }}
         with:
           tagName: v__VERSION__
           releaseName: Vexwing v__VERSION__
@@ -315,8 +315,8 @@ jobs:
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          HELMOR_UPDATER_PUBKEY: ${{ secrets.HELMOR_UPDATER_PUBKEY }}
-          HELMOR_UPDATER_ENDPOINTS: ${{ secrets.HELMOR_UPDATER_ENDPOINTS }}
+          VEXWING_UPDATER_PUBKEY: ${{ secrets.VEXWING_UPDATER_PUBKEY }}
+          VEXWING_UPDATER_ENDPOINTS: ${{ secrets.VEXWING_UPDATER_ENDPOINTS }}
         run: bun run tauri build --bundles appimage,deb,rpm
 
       - name: Write SHA256SUMS for the Linux artifacts
@@ -364,10 +364,10 @@ jobs:
     steps:
       - name: Revalidate helmor.ai
         env:
-          SECRET: ${{ secrets.HELMOR_MARKETING_REVALIDATE_SECRET }}
+          SECRET: ${{ secrets.VEXWING_MARKETING_REVALIDATE_SECRET }}
         run: |
           if [ -z "${SECRET}" ]; then
-            echo "HELMOR_MARKETING_REVALIDATE_SECRET not set; skipping"
+            echo "VEXWING_MARKETING_REVALIDATE_SECRET not set; skipping"
             exit 0
           fi
           curl --fail --silent --show-error \

@@ -7,7 +7,7 @@ import {
 	Trash2,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { VexwingThinkingIndicator } from "@/components/helmor-thinking-indicator";
+import { VexwingThinkingIndicator } from "@/components/vexwing-thinking-indicator";
 import { Button } from "@/components/ui/button";
 import { HyperText } from "@/components/ui/hyper-text";
 import {

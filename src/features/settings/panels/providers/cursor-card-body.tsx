@@ -11,7 +11,7 @@ import {
 import { listCursorModels } from "@/lib/api";
 import { I18nText } from "@/lib/i18n";
 import { openUrl } from "@/lib/platform-bridge";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import {
 	type CursorCachedModel,
 	type CursorProviderSettings,
@@ -40,7 +40,7 @@ export function CursorCardBody() {
 				updateSettings({ cursorProvider: { ...cursor, ...patch } }),
 			);
 			queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.agentModelSections,
+				queryKey: vexwingQueryKeys.agentModelSections,
 			});
 		},
 		[cursor, queryClient, updateSettings],

@@ -1465,7 +1465,7 @@ pub fn stash_pop(workspace_dir: &Path) -> Result<StashPopOutcome> {
 pub fn preflight_merge_ref(workspace_dir: &Path, target_ref: &str) -> Result<MergePreflightResult> {
     let head_sha = current_workspace_head_commit(workspace_dir)?;
     let preflight_dir =
-        std::env::temp_dir().join(format!("helmor-merge-preflight-{}", uuid::Uuid::new_v4()));
+        std::env::temp_dir().join(format!("vexwing-merge-preflight-{}", uuid::Uuid::new_v4()));
     refresh_repo_setup_root(workspace_dir, &preflight_dir, &head_sha)?;
 
     let merge_result = run_git(
@@ -1553,7 +1553,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         run(dir.path(), &["init"]);
         run(dir.path(), &["checkout", "-b", "main"]);
-        run(dir.path(), &["config", "user.email", "helmor@example.com"]);
+        run(dir.path(), &["config", "user.email", "vexwing@example.com"]);
         run(dir.path(), &["config", "user.name", "Vexwing Test"]);
         run(dir.path(), &["config", "commit.gpgsign", "false"]);
         std::fs::write(dir.path().join("file.txt"), "base\n").unwrap();
@@ -1763,7 +1763,7 @@ mod tests {
         // Configure user in clone
         run(
             clone_dir.path(),
-            &["config", "user.email", "helmor@example.com"],
+            &["config", "user.email", "vexwing@example.com"],
         );
         run(clone_dir.path(), &["config", "user.name", "Vexwing Test"]);
         run(clone_dir.path(), &["config", "commit.gpgsign", "false"]);

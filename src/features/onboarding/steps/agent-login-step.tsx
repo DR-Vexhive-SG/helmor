@@ -93,7 +93,7 @@ export function AgentLoginStep({
 						<I18nText source="logAgents" />
 					</h2>
 					<p className="mt-2 max-w-xl text-body leading-6 text-muted-foreground">
-						<I18nText source="helmorUsesLocalLoginSessionsCan" />
+						<I18nText source="vexwingUsesLocalLoginSessionsCan" />
 					</p>
 
 					{/* Compact rows (h-12) so all four tiles + Back/Next stay inside

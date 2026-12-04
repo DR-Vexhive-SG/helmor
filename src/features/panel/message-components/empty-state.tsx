@@ -7,7 +7,7 @@ import {
 	Orbit,
 	Play,
 } from "lucide-react";
-import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/vexwing-logo-animated";
 import {
 	Empty,
 	EmptyContent,
@@ -96,7 +96,7 @@ export function EmptyState({
 				</EmptyTitle>
 				<EmptyDescription>
 					{isCreatingWorkspace ? (
-						t("helmorStillPreparingWorkspaceMessagingWill")
+						t("vexwingStillPreparingWorkspaceMessagingWill")
 					) : hasSession ? (
 						workspaceName ? (
 							<span className="inline-flex items-center justify-center gap-1 whitespace-nowrap text-muted-foreground/75">

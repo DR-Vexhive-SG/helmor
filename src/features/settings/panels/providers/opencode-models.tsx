@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/tooltip";
 import { stopAgentStream } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
-import { activeStreamsQueryOptions, helmorQueryKeys } from "@/lib/query-client";
+import { activeStreamsQueryOptions, vexwingQueryKeys } from "@/lib/query-client";
 import {
 	OPENCODE_CACHE_VERSION,
 	type OpencodeProviderSettings,
@@ -56,7 +56,7 @@ export function SlugProviderModels({
 				updateSettings({ [adapter.settingsKey]: { ...current, ...patch } }),
 			);
 			queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.agentModelSections,
+				queryKey: vexwingQueryKeys.agentModelSections,
 			});
 		},
 		[adapter.settingsKey, current, queryClient, updateSettings],

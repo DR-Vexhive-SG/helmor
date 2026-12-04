@@ -45,14 +45,14 @@ describe("SkillsStep", () => {
 			claude: false,
 			codex: false,
 			command:
-				"npx --yes skills add dohooo/helmor/.agents/skills/helmor-cli -g -s helmor-cli -y --copy -a claude-code -a codex",
+				"npx --yes skills add dohooo/helmor/.agents/skills/vexwing-cli -g -s vexwing-cli -y --copy -a claude-code -a codex",
 		});
 		apiMocks.installVexwingSkills.mockResolvedValue({
 			installed: true,
 			claude: true,
 			codex: true,
 			command:
-				"npx --yes skills add dohooo/helmor/.agents/skills/helmor-cli -g -s helmor-cli -y --copy -a claude-code -a codex",
+				"npx --yes skills add dohooo/helmor/.agents/skills/vexwing-cli -g -s vexwing-cli -y --copy -a claude-code -a codex",
 		});
 	});
 
@@ -66,7 +66,7 @@ describe("SkillsStep", () => {
 	it("shows Ready and skips install when the Vexwing CLI is already installed", async () => {
 		apiMocks.getCliStatus.mockResolvedValue({
 			installed: true,
-			installPath: "/usr/local/bin/helmor-dev",
+			installPath: "/usr/local/bin/vexwing-dev",
 			buildMode: "development",
 			installState: "managed",
 		});
@@ -103,7 +103,7 @@ describe("SkillsStep", () => {
 		});
 		apiMocks.installCli.mockResolvedValue({
 			installed: true,
-			installPath: "/usr/local/bin/helmor-dev",
+			installPath: "/usr/local/bin/vexwing-dev",
 			buildMode: "development",
 			installState: "managed",
 		});
@@ -128,7 +128,7 @@ describe("SkillsStep", () => {
 	it("auto-installs Vexwing Skills on mount when missing", async () => {
 		apiMocks.getCliStatus.mockResolvedValue({
 			installed: true,
-			installPath: "/usr/local/bin/helmor-dev",
+			installPath: "/usr/local/bin/vexwing-dev",
 			buildMode: "development",
 			installState: "managed",
 		});
@@ -153,7 +153,7 @@ describe("SkillsStep", () => {
 		const user = userEvent.setup();
 		apiMocks.getCliStatus.mockResolvedValue({
 			installed: true,
-			installPath: "/usr/local/bin/helmor-dev",
+			installPath: "/usr/local/bin/vexwing-dev",
 			buildMode: "development",
 			installState: "managed",
 		});

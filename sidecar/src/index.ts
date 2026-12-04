@@ -5,7 +5,7 @@
  * stdin/stdout JSON Lines protocol. Requests come in via stdin, responses
  * and streaming events go out via stdout. stderr is for debug logging.
  *
- * Log level controlled by HELMOR_LOG (debug|info|error), defaults to info.
+ * Log level controlled by VEXWING_LOG (debug|info|error), defaults to info.
  */
 
 import { createInterface } from "node:readline";
@@ -79,7 +79,7 @@ function handleStdioError(stream: "stdout" | "stderr") {
 		// Report through the OTHER stream to avoid recursion.
 		if (stream === "stdout") {
 			try {
-				process.stderr.write(`[helmor-sidecar] stdout error: ${err.message}\n`);
+				process.stderr.write(`[vexwing-sidecar] stdout error: ${err.message}\n`);
 			} catch {}
 		}
 	};
@@ -418,7 +418,7 @@ async function handleGetContextUsage(
 	try {
 		const getParams = parseGetContextUsageParams(params);
 		logger.debug(`[${id}] getContextUsage`, {
-			sessionId: getParams.helmorSessionId,
+			sessionId: getParams.vexwingSessionId,
 			providerSessionId: getParams.providerSessionId ?? "(none)",
 			model: getParams.model ?? "(default)",
 			cwd: getParams.cwd ?? "(none)",

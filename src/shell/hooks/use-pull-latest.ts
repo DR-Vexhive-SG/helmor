@@ -5,7 +5,7 @@ import { useCallback } from "react";
 import { toast } from "sonner";
 import { syncWorkspaceWithTargetBranch } from "@/lib/api";
 import { formatSource, translateSource } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { requestSidebarReconcile } from "@/lib/sidebar-mutation-gate";
 
 export function usePullLatest(opts: {
@@ -48,17 +48,17 @@ export function usePullLatest(opts: {
 			await Promise.all([
 				queryClient.invalidateQueries({
 					queryKey:
-						helmorQueryKeys.workspaceGitActionStatus(selectedWorkspaceId),
+						vexwingQueryKeys.workspaceGitActionStatus(selectedWorkspaceId),
 				}),
 				queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceChangeRequest(selectedWorkspaceId),
+					queryKey: vexwingQueryKeys.workspaceChangeRequest(selectedWorkspaceId),
 				}),
 				queryClient.invalidateQueries({
 					queryKey:
-						helmorQueryKeys.workspaceForgeActionStatus(selectedWorkspaceId),
+						vexwingQueryKeys.workspaceForgeActionStatus(selectedWorkspaceId),
 				}),
 				queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceDetail(selectedWorkspaceId),
+					queryKey: vexwingQueryKeys.workspaceDetail(selectedWorkspaceId),
 				}),
 				queryClient.invalidateQueries({ queryKey: ["workspaceChanges"] }),
 			]);

@@ -1,4 +1,4 @@
-//! Public service facade for non-Tauri consumers (e.g. `helmorctl`).
+//! Public service facade for non-Tauri consumers (e.g. `vexwingctl`).
 //!
 //! Re-exports domain types and functions from the core backend modules so
 //! that `[[bin]]` targets can use them without going through Tauri commands.
@@ -101,7 +101,7 @@ fn looks_like_uuid(s: &str) -> bool {
 }
 
 // ---------------------------------------------------------------------------
-// Agent streaming — `helmor send`
+// Agent streaming — `vexwing send`
 // ---------------------------------------------------------------------------
 
 pub struct SendMessageParams {
@@ -329,18 +329,18 @@ pub fn send_message(
             crate::agents::lookup_workspace_linked_directories(Some(&session_id));
     }
 
-    // Prepend the same Vexwing `<helmor_context>` preamble the in-app
+    // Prepend the same Vexwing `<vexwing_context>` preamble the in-app
     // streaming path uses, so a CLI-launched agent self-locates and
     // sees the chat-vs-workspace framing. Persisted user message
     // (further down) still stores `params.prompt` only, matching the
     // in-app contract that the DB never sees the preamble.
-    let helmor_prefix = crate::agents::streaming::build_helmor_system_prompt_for_workspace(
+    let vexwing_prefix = crate::agents::streaming::build_vexwing_system_prompt_for_workspace(
         Some(&session_id),
         Some(&workspace_id),
         std::path::Path::new(&cwd),
     );
-    let wire_prompt = match helmor_prefix.as_deref() {
-        Some(helmor) => format!("{helmor}\n\nUser request:\n{}", params.prompt),
+    let wire_prompt = match vexwing_prefix.as_deref() {
+        Some(vexwing) => format!("{vexwing}\n\nUser request:\n{}", params.prompt),
         None => params.prompt.clone(),
     };
 
@@ -725,7 +725,7 @@ mod tests {
     use std::fs;
     use std::path::PathBuf;
 
-    /// Helper: set HELMOR_DATA_DIR to a temp dir for tests that hit the DB.
+    /// Helper: set VEXWING_DATA_DIR to a temp dir for tests that hit the DB.
     struct TestDataDir {
         root: PathBuf,
     }
@@ -733,8 +733,8 @@ mod tests {
     impl TestDataDir {
         fn new(name: &str) -> Self {
             let root =
-                std::env::temp_dir().join(format!("helmor-test-{name}-{}", uuid::Uuid::new_v4()));
-            std::env::set_var("HELMOR_DATA_DIR", root.display().to_string());
+                std::env::temp_dir().join(format!("vexwing-test-{name}-{}", uuid::Uuid::new_v4()));
+            std::env::set_var("VEXWING_DATA_DIR", root.display().to_string());
             crate::data_dir::ensure_directory_structure().unwrap();
             let db_path = crate::data_dir::db_path().unwrap();
             let conn = rusqlite::Connection::open(&db_path).unwrap();
@@ -756,7 +756,7 @@ mod tests {
 
     impl Drop for TestDataDir {
         fn drop(&mut self) {
-            std::env::remove_var("HELMOR_DATA_DIR");
+            std::env::remove_var("VEXWING_DATA_DIR");
             let _ = fs::remove_dir_all(&self.root);
         }
     }

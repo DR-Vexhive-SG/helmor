@@ -120,5 +120,5 @@ describe("ensureCodexGoalsFeatureEnabled", () => {
 
 async function mkTmpDir(): Promise<string> {
 	const { mkdtemp } = await import("node:fs/promises");
-	return mkdtemp(join(tmpdir(), "helmor-codex-config-"));
+	return mkdtemp(join(tmpdir(), "vexwing-codex-config-"));
 }

@@ -37,7 +37,7 @@ import { I18nText, useI18n } from "@/lib/i18n";
 import {
 	agentModelSectionsQueryOptions,
 	autoCloseActionKindsQueryOptions,
-	helmorQueryKeys,
+	vexwingQueryKeys,
 	providerCapabilitiesQueryOptions,
 	sessionCodexGoalQueryOptions,
 	slashCommandsQueryOptions,
@@ -447,7 +447,7 @@ export const WorkspaceComposerContainer = memo(
 			onSuccess: (returned) => {
 				if (!displayedWorkspaceId) return;
 				queryClient.setQueryData(
-					helmorQueryKeys.workspaceLinkedDirectories(displayedWorkspaceId),
+					vexwingQueryKeys.workspaceLinkedDirectories(displayedWorkspaceId),
 					returned,
 				);
 				void queryClient.invalidateQueries({
@@ -548,7 +548,7 @@ export const WorkspaceComposerContainer = memo(
 			(s) => s.id === "opencode",
 		);
 		const opencodeCustomProvidersQuery = useQuery({
-			queryKey: helmorQueryKeys.customProviders("opencode"),
+			queryKey: vexwingQueryKeys.customProviders("opencode"),
 			queryFn: () => listCustomProviders("opencode"),
 			enabled: opencodeSectionPresent,
 		});
@@ -699,7 +699,7 @@ export const WorkspaceComposerContainer = memo(
 				await saveAutoCloseActionKinds(nextKinds);
 			} finally {
 				queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.autoCloseActionKinds,
+					queryKey: vexwingQueryKeys.autoCloseActionKinds,
 				});
 			}
 		}, [
@@ -736,12 +736,12 @@ export const WorkspaceComposerContainer = memo(
 						await Promise.all([
 							queryClient.invalidateQueries({
 								queryKey:
-									helmorQueryKeys.workspaceSessions(displayedWorkspaceId),
+									vexwingQueryKeys.workspaceSessions(displayedWorkspaceId),
 							}),
 							...(workspaceDetailQuery.data?.repoId
 								? [
 										queryClient.invalidateQueries({
-											queryKey: helmorQueryKeys.repoScripts(
+											queryKey: vexwingQueryKeys.repoScripts(
 												workspaceDetailQuery.data.repoId,
 												displayedWorkspaceId,
 											),
@@ -1107,7 +1107,7 @@ export const WorkspaceComposerContainer = memo(
 		}, [handleComposerSubmitInner]);
 
 		// Quick-action tag clicked above the composer — fire its preset prompt
-		// straight through the normal submit path (e.g. `/helmor-cli restack`).
+		// straight through the normal submit path (e.g. `/vexwing-cli restack`).
 		const handleQuickAction = useCallback(
 			(action: ComposerQuickAction) => {
 				handleComposerSubmitInner(action.prompt, [], [], []);

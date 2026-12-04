@@ -1,9 +1,9 @@
 //! Debug: run convert_historical on a pipeline fixture and dump part lists.
 //! Usage: cargo run --example debug_historical -- <fixture-dir-or-input.json>
 
-use helmor_lib::pipeline::types::HistoricalRecord;
-use helmor_lib::pipeline::MessagePipeline;
 use serde_json::Value;
+use vexwing_lib::pipeline::types::HistoricalRecord;
+use vexwing_lib::pipeline::MessagePipeline;
 
 fn part_brief(p: &Value) -> String {
     let t = p.get("type").and_then(Value::as_str).unwrap_or("?");

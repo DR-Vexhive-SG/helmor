@@ -105,7 +105,7 @@ function detectInitialTheme(): EditorTheme {
 }
 
 function themeId(theme: EditorTheme): string {
-	return theme === "dark" ? "helmor-editor-dark" : "helmor-editor-light";
+	return theme === "dark" ? "vexwing-editor-dark" : "vexwing-editor-light";
 }
 
 function resolveEditorFontFamily(): string {
@@ -275,10 +275,10 @@ export async function createDiffEditor(options: {
 	const language = resolveLanguageId(monaco, options.path);
 
 	const originalUri = monaco.Uri.file(options.path).with({
-		query: "helmor-review=original",
+		query: "vexwing-review=original",
 	});
 	const modifiedUri = monaco.Uri.file(options.path).with({
-		query: "helmor-review=modified",
+		query: "vexwing-review=modified",
 	});
 	monaco.editor.getModel(originalUri)?.dispose();
 	monaco.editor.getModel(modifiedUri)?.dispose();
@@ -650,8 +650,8 @@ function buildVexwingTheme(isDark: boolean) {
 }
 
 function defineVexwingThemes(monaco: MonacoModule) {
-	monaco.editor.defineTheme("helmor-editor-dark", buildVexwingTheme(true));
-	monaco.editor.defineTheme("helmor-editor-light", buildVexwingTheme(false));
+	monaco.editor.defineTheme("vexwing-editor-dark", buildVexwingTheme(true));
+	monaco.editor.defineTheme("vexwing-editor-light", buildVexwingTheme(false));
 }
 
 function installEditorTheme(monaco: MonacoModule) {

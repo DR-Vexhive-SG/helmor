@@ -1,10 +1,10 @@
 //! Resolves the Vexwing data directory based on build profile and environment.
 //!
-//! - Debug builds: `~/helmor-dev/`
-//! - Release builds: `~/helmor/`
-//! - `HELMOR_DATA_DIR` env var overrides both
+//! - Debug builds: `~/vexwing-dev/`
+//! - Release builds: `~/vexwing/`
+//! - `VEXWING_DATA_DIR` env var overrides both
 //!
-//! The SQLite database lives at `{data_dir}/helmor.db`.
+//! The SQLite database lives at `{data_dir}/vexwing.db`.
 
 use std::fs;
 use std::path::PathBuf;
@@ -15,14 +15,14 @@ use anyhow::{Context, Result};
 pub static TEST_ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 /// Name of the database file inside the data directory.
-const DB_FILENAME: &str = "helmor.db";
+const DB_FILENAME: &str = "vexwing.db";
 
 /// Default top-level directory name for Vexwing app data.
 const fn default_data_dir_name() -> &'static str {
     if cfg!(debug_assertions) {
-        "helmor-dev"
+        "vexwing-dev"
     } else {
-        "helmor"
+        "vexwing"
     }
 }
 
@@ -150,13 +150,18 @@ pub fn is_dev() -> bool {
 
 /// Resolve the data directory path without creating it.
 fn resolve_data_dir() -> Result<PathBuf> {
-    // 1. Environment variable override
+    // 1. Environment variable override. `HELMOR_DATA_DIR` is the pre-Vexwing
+    // name and stays honoured so existing dev scripts keep working; the
+    // Vexwing one wins when both are set.
+    if let Ok(dir) = std::env::var("VEXWING_DATA_DIR") {
+        return Ok(PathBuf::from(dir));
+    }
     if let Ok(dir) = std::env::var("HELMOR_DATA_DIR") {
         return Ok(PathBuf::from(dir));
     }
 
     // Fuse: a unit test reaching this fallback would operate on the REAL
-    // `~/helmor-dev` data directory — DB pools open against it, file
+    // `~/vexwing-dev` data directory — DB pools open against it, file
     // helpers delete inside it, and a concurrently running dev app gets
     // its writes starved. Fail the offending test loudly instead of
     // polluting silently.
@@ -171,8 +176,45 @@ fn resolve_data_dir() -> Result<PathBuf> {
 
     // 2. Build profile based
     let home = dirs_home().context("Could not determine home directory")?;
+    let dir = home.join(default_data_dir_name());
+    migrate_legacy_data_dir(&home, &dir);
 
-    Ok(home.join(default_data_dir_name()))
+    Ok(dir)
+}
+
+/// Moves a pre-Vexwing install (`~/helmor` or `~/helmor-dev`) to its new path
+/// and renames the database inside it, so an existing user keeps the
+/// configuration, workspaces and chats they already have. Best effort: if the
+/// move fails both directories stay in place and the app starts empty instead
+/// of guessing.
+fn migrate_legacy_data_dir(home: &std::path::Path, target: &std::path::Path) {
+    let legacy = home.join(if cfg!(debug_assertions) {
+        "helmor-dev"
+    } else {
+        "helmor"
+    });
+    if !target.exists() && legacy.is_dir() {
+        if let Err(error) = fs::rename(&legacy, target) {
+            eprintln!(
+                "[vexwing] could not move {} to {}: {error}",
+                legacy.display(),
+                target.display()
+            );
+            return;
+        }
+    }
+
+    let legacy_db = target.join("helmor.db");
+    let db = target.join(DB_FILENAME);
+    if !db.exists() && legacy_db.exists() {
+        if let Err(error) = fs::rename(&legacy_db, &db) {
+            eprintln!(
+                "[vexwing] could not rename {} to {}: {error}",
+                legacy_db.display(),
+                db.display()
+            );
+        }
+    }
 }
 
 fn dirs_home() -> Option<PathBuf> {
@@ -214,11 +256,11 @@ mod tests {
     use super::*;
 
     /// Test path construction without touching environment variables.
-    /// This avoids races with other test modules that also set HELMOR_DATA_DIR.
+    /// This avoids races with other test modules that also set VEXWING_DATA_DIR.
 
     #[test]
-    fn db_filename_is_helmor_db() {
-        assert_eq!(DB_FILENAME, "helmor.db");
+    fn db_filename_is_vexwing_db() {
+        assert_eq!(DB_FILENAME, "vexwing.db");
     }
 
     #[test]
@@ -234,7 +276,7 @@ mod tests {
 
     #[test]
     fn default_data_dir_name_returns_dev_directory_in_debug() {
-        assert_eq!(default_data_dir_name(), "helmor-dev");
+        assert_eq!(default_data_dir_name(), "vexwing-dev");
     }
 
     #[test]

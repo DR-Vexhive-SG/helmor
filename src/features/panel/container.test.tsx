@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { useEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createVexwingQueryClient, helmorQueryKeys } from "@/lib/query-client";
+import { createVexwingQueryClient, vexwingQueryKeys } from "@/lib/query-client";
 import { DEFAULT_SETTINGS, SettingsContext } from "@/lib/settings";
 import { renderWithProviders } from "@/test/render-with-providers";
 
@@ -80,8 +80,8 @@ function createWorkspaceDetail(
 		id: workspaceId,
 		title: `Workspace ${workspaceId}`,
 		repoId: "repo-1",
-		repoName: "helmor",
-		directoryName: "helmor",
+		repoName: "vexwing",
+		directoryName: "vexwing",
 		state: "ready",
 		hasUnread: false,
 		workspaceUnread: 0,
@@ -99,7 +99,7 @@ function createWorkspaceDetail(
 		archiveCommit: null,
 		sessionCount: 2,
 		messageCount: 2,
-		rootPath: "/tmp/helmor",
+		rootPath: "/tmp/vexwing",
 	};
 }
 
@@ -281,11 +281,11 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	it("shows a cold session loader for the first open of an uncached session", async () => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1"),
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			createWorkspaceSessions("workspace-1"),
 		);
 
@@ -318,15 +318,15 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	it("renders cached session data immediately when revisiting a previously opened session", async () => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1"),
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			createWorkspaceSessions("workspace-1"),
 		);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages("session-2"), "thread"],
+			[...vexwingQueryKeys.sessionMessages("session-2"), "thread"],
 			createMessages("session-2"),
 		);
 		apiMocks.loadSessionThreadMessages.mockResolvedValue(
@@ -366,15 +366,15 @@ describe("WorkspacePanelContainer loading semantics", () => {
 		// the incoming session intent belongs to a different workspace.
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1"),
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			createWorkspaceSessions("workspace-1"),
 		);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages("session-1"), "thread"],
+			[...vexwingQueryKeys.sessionMessages("session-1"), "thread"],
 			createMessages("session-1"),
 		);
 
@@ -397,7 +397,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 
 	it("derives the new-session tab provider from the default model setting", () => {
 		const queryClient = createVexwingQueryClient();
-		queryClient.setQueryData(helmorQueryKeys.agentModelSections, [
+		queryClient.setQueryData(vexwingQueryKeys.agentModelSections, [
 			{
 				id: "claude",
 				label: "Claude",
@@ -424,10 +424,10 @@ describe("WorkspacePanelContainer loading semantics", () => {
 			},
 		]);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1", "session-new"),
 		);
-		queryClient.setQueryData(helmorQueryKeys.workspaceSessions("workspace-1"), [
+		queryClient.setQueryData(vexwingQueryKeys.workspaceSessions("workspace-1"), [
 			{
 				id: "session-new",
 				workspaceId: "workspace-1",
@@ -468,7 +468,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 			},
 		]);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages("session-new"), "thread"],
+			[...vexwingQueryKeys.sessionMessages("session-new"), "thread"],
 			[],
 		);
 
@@ -519,27 +519,27 @@ describe("WorkspacePanelContainer loading semantics", () => {
 		]);
 
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1", "session-1"),
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			workspace1Sessions,
 		);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages("session-1"), "thread"],
+			[...vexwingQueryKeys.sessionMessages("session-1"), "thread"],
 			createMessages("session-1"),
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-2"),
+			vexwingQueryKeys.workspaceDetail("workspace-2"),
 			createWorkspaceDetail("workspace-2", "session-3"),
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-2"),
+			vexwingQueryKeys.workspaceSessions("workspace-2"),
 			workspace2Sessions,
 		);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages("session-3"), "thread"],
+			[...vexwingQueryKeys.sessionMessages("session-3"), "thread"],
 			createMessages("session-3"),
 		);
 
@@ -579,7 +579,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 		);
 
 		queryClient.removeQueries({
-			queryKey: [...helmorQueryKeys.sessionMessages("session-1"), "thread"],
+			queryKey: [...vexwingQueryKeys.sessionMessages("session-1"), "thread"],
 		});
 
 		rendered.rerender(
@@ -624,19 +624,19 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	it("renders only the active session pane when switching between sessions", async () => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1", "session-2"),
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			createWorkspaceSessions("workspace-1"),
 		);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages("session-2"), "thread"],
+			[...vexwingQueryKeys.sessionMessages("session-2"), "thread"],
 			[],
 		);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages("session-1"), "thread"],
+			[...vexwingQueryKeys.sessionMessages("session-1"), "thread"],
 			createMessages("session-1"),
 		);
 
@@ -679,19 +679,19 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	it("shows an empty session immediately without a prepare phase", async () => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1", "session-2"),
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			createWorkspaceSessions("workspace-1"),
 		);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages("session-2"), "thread"],
+			[...vexwingQueryKeys.sessionMessages("session-2"), "thread"],
 			[],
 		);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages("session-1"), "thread"],
+			[...vexwingQueryKeys.sessionMessages("session-1"), "thread"],
 			createMessages("session-1"),
 		);
 
@@ -729,10 +729,10 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	it("renders sessions in query order", async () => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1", "idle"),
 		);
-		queryClient.setQueryData(helmorQueryKeys.workspaceSessions("workspace-1"), [
+		queryClient.setQueryData(vexwingQueryKeys.workspaceSessions("workspace-1"), [
 			createWorkspaceSessionSummary("action-idle", {
 				actionKind: "create-pr",
 				updatedAt: "2026-04-05T00:00:00Z",
@@ -750,7 +750,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 			}),
 		]);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages("idle"), "thread"],
+			[...vexwingQueryKeys.sessionMessages("idle"), "thread"],
 			createMessages("idle"),
 		);
 
@@ -799,15 +799,15 @@ describe("WorkspacePanelContainer loading semantics", () => {
 		);
 
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			workspaceDetail,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			workspaceSessions,
 		);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages("unread"), "thread"],
+			[...vexwingQueryKeys.sessionMessages("unread"), "thread"],
 			createMessages("unread"),
 		);
 
@@ -911,7 +911,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 			createDeferred<ReturnType<typeof createWorkspaceSessions>>();
 
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-created"),
+			vexwingQueryKeys.workspaceDetail("workspace-created"),
 			{
 				...createWorkspaceDetail("workspace-created", null),
 				activeSessionAgentType: null,
@@ -920,7 +920,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 			},
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-created"),
+			vexwingQueryKeys.workspaceSessions("workspace-created"),
 			[],
 		);
 
@@ -1028,18 +1028,18 @@ describe("WorkspacePanelContainer loading semantics", () => {
 		const workspaceId = crypto.randomUUID();
 		const sessionId = crypto.randomUUID();
 
-		queryClient.setQueryData(helmorQueryKeys.workspaceDetail(workspaceId), {
+		queryClient.setQueryData(vexwingQueryKeys.workspaceDetail(workspaceId), {
 			...createWorkspaceDetail(workspaceId, sessionId),
 			state: "initializing",
 		});
-		queryClient.setQueryData(helmorQueryKeys.workspaceSessions(workspaceId), [
+		queryClient.setQueryData(vexwingQueryKeys.workspaceSessions(workspaceId), [
 			createWorkspaceSessionSummary(sessionId, {
 				workspaceId,
 				active: true,
 			}),
 		]);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages(sessionId), "thread"],
+			[...vexwingQueryKeys.sessionMessages(sessionId), "thread"],
 			[],
 		);
 
@@ -1068,15 +1068,15 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	it("renders plan-review messages from DB as read-only cards", async () => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1"),
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			createWorkspaceSessions("workspace-1"),
 		);
 		queryClient.setQueryData(
-			[...helmorQueryKeys.sessionMessages("session-1"), "thread"],
+			[...vexwingQueryKeys.sessionMessages("session-1"), "thread"],
 			createPlanReviewMessages("session-1"),
 		);
 

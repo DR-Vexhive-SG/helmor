@@ -1,4 +1,4 @@
-import { VexwingThinkingIndicator } from "@/components/helmor-thinking-indicator";
+import { VexwingThinkingIndicator } from "@/components/vexwing-thinking-indicator";
 
 /**
  * Pure-UI "Working" footer shown at the bottom of an in-flight assistant

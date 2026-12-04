@@ -486,16 +486,16 @@ export const DEFAULT_SETTINGS: AppSettings = {
 	sidebarSort: "custom",
 };
 
-export const THEME_STORAGE_KEY = "helmor-theme";
-export const LANGUAGE_STORAGE_KEY = "helmor-language";
-export const LIGHT_THEME_STORAGE_KEY = "helmor-light-theme";
-export const DARK_THEME_STORAGE_KEY = "helmor-dark-theme";
-export const SIDEBAR_GROUPING_STORAGE_KEY = "helmor-sidebar-grouping";
-export const SIDEBAR_REPO_FILTER_STORAGE_KEY = "helmor-sidebar-repo-filter";
-export const SIDEBAR_SORT_STORAGE_KEY = "helmor-sidebar-sort";
-export const UI_FONT_FAMILY_STORAGE_KEY = "helmor-ui-font-family";
-export const CODE_FONT_FAMILY_STORAGE_KEY = "helmor-code-font-family";
-export const TERMINAL_FONT_FAMILY_STORAGE_KEY = "helmor-terminal-font-family";
+export const THEME_STORAGE_KEY = "vexwing-theme";
+export const LANGUAGE_STORAGE_KEY = "vexwing-language";
+export const LIGHT_THEME_STORAGE_KEY = "vexwing-light-theme";
+export const DARK_THEME_STORAGE_KEY = "vexwing-dark-theme";
+export const SIDEBAR_GROUPING_STORAGE_KEY = "vexwing-sidebar-grouping";
+export const SIDEBAR_REPO_FILTER_STORAGE_KEY = "vexwing-sidebar-repo-filter";
+export const SIDEBAR_SORT_STORAGE_KEY = "vexwing-sidebar-sort";
+export const UI_FONT_FAMILY_STORAGE_KEY = "vexwing-ui-font-family";
+export const CODE_FONT_FAMILY_STORAGE_KEY = "vexwing-code-font-family";
+export const TERMINAL_FONT_FAMILY_STORAGE_KEY = "vexwing-terminal-font-family";
 
 /** Keys mirrored to localStorage for flash-free synchronous boot reads.
  *  Anything visible in the first paint must live here so we don't wait
@@ -1501,7 +1501,7 @@ export async function saveSettings(patch: Partial<AppSettings>): Promise<void> {
 				localStorage.setItem(lsKey, String(value));
 			}
 		} catch (error) {
-			console.error(`[helmor] localStorage save failed for "${lsKey}"`, error);
+			console.error(`[vexwing] localStorage save failed for "${lsKey}"`, error);
 		}
 	}
 

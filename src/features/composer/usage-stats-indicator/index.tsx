@@ -11,7 +11,7 @@ import { I18nText, useI18n } from "@/lib/i18n";
 import {
 	claudeRateLimitsQueryOptions,
 	codexRateLimitsQueryOptions,
-	helmorQueryKeys,
+	vexwingQueryKeys,
 } from "@/lib/query-client";
 import { useSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
@@ -59,9 +59,9 @@ export function UsageStatsIndicator({ agentType, disabled, className }: Props) {
 			if (!next || disabled) return;
 			const key =
 				agentType === "claude"
-					? helmorQueryKeys.claudeRateLimits
+					? vexwingQueryKeys.claudeRateLimits
 					: agentType === "codex"
-						? helmorQueryKeys.codexRateLimits
+						? vexwingQueryKeys.codexRateLimits
 						: null;
 			if (key) {
 				void queryClient.refetchQueries({ queryKey: key });

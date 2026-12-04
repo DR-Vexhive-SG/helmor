@@ -1,4 +1,4 @@
-import { VexwingLogoAnimated } from "./helmor-logo-animated";
+import { VexwingLogoAnimated } from "./vexwing-logo-animated";
 
 export function SplashScreen({ visible }: { visible: boolean }) {
 	return (

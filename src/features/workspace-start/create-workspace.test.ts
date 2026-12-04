@@ -41,7 +41,7 @@ describe("createWorkspaceFromStartComposer", () => {
 		preparedWorkingDirectory: string | null = null,
 		finalizedWorkingDirectory:
 			| string
-			| undefined = "/Users/me/helmor/workspaces/foo/bar",
+			| undefined = "/Users/me/vexwing/workspaces/foo/bar",
 	) {
 		apiMocks.prepareWorkspaceFromRepo.mockReset();
 		apiMocks.finalizeWorkspaceFromRepo.mockReset();

@@ -6,7 +6,7 @@ import {
 	slackListInboxItems,
 } from "@/lib/api";
 import { translateSource } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { useWorkspaceToast } from "@/lib/workspace-toast-context";
 
 const PAGE_SIZE = 30;
@@ -36,7 +36,7 @@ export function useSlackInboxItems(
 	const enabled = teamId !== null;
 	const query = useInfiniteQuery<SlackInboxPage, Error>({
 		queryKey: teamId
-			? helmorQueryKeys.slackInbox(teamId)
+			? vexwingQueryKeys.slackInbox(teamId)
 			: ["slackInbox", "__none__"],
 		enabled,
 		initialPageParam: null as string | null,

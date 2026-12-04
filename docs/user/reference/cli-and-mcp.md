@@ -7,21 +7,21 @@ server, so other agents and tools can drive Vexwing.
 ## Installing
 
 **Settings → Experimental → Command Line Tool → Install.** This puts a
-`helmor` launcher on your PATH that always points at the installed app, so CLI
+`vexwing` launcher on your PATH that always points at the installed app, so CLI
 and app versions never drift. (On Windows, open a new terminal afterwards.)
 
 ## The essentials
 
 ```bash
-helmor repo list                       # registered repositories
-helmor repo add /path/to/repo          # link a local clone
+vexwing repo list                       # registered repositories
+vexwing repo add /path/to/repo          # link a local clone
 
-helmor workspace list                  # active workspaces, grouped by status
-helmor workspace new --repo myapp      # create a workspace
-helmor workspace show myapp/feature-x  # details for one workspace
-helmor workspace status myapp/feature-x  # ahead/behind, conflicts, push state
+vexwing workspace list                  # active workspaces, grouped by status
+vexwing workspace new --repo myapp      # create a workspace
+vexwing workspace show myapp/feature-x  # details for one workspace
+vexwing workspace status myapp/feature-x  # ahead/behind, conflicts, push state
 
-helmor send --workspace myapp/feature-x "Add a test for the parser edge case."
+vexwing send --workspace myapp/feature-x "Add a test for the parser edge case."
 ```
 
 Workspaces are addressed by UUID **or** the `repo-name/directory-name`
@@ -29,29 +29,29 @@ shorthand — the shorthand is what you'll actually use.
 
 ### Sending prompts
 
-`helmor send` dispatches to the workspace's active session (or a specific one
+`vexwing send` dispatches to the workspace's active session (or a specific one
 with `--session`):
 
 ```bash
-helmor send --workspace myapp/feature-x --plan "Sketch the refactor first."
-helmor send --workspace myapp/feature-x --model <model-id> "…"
-cat task.md | helmor send --workspace myapp/feature-x -
+vexwing send --workspace myapp/feature-x --plan "Sketch the refactor first."
+vexwing send --workspace myapp/feature-x --model <model-id> "…"
+cat task.md | vexwing send --workspace myapp/feature-x -
 ```
 
 - `--plan` is shorthand for `--permission-mode plan`; full options are
   `plan`, `auto`, `yolo`, and `default`.
-- `helmor models` lists the model IDs you can pass to `--model`.
+- `vexwing models` lists the model IDs you can pass to `--model`.
 - `-` reads the prompt from stdin — handy for long or generated prompts.
 
 ### The ship flow
 
 ```bash
-helmor workspace sync myapp/feature-x        # pull latest from target branch
-helmor workspace push myapp/feature-x        # push the branch
-helmor workspace run-action myapp/feature-x  # dispatch a ship action
-helmor workspace stack myapp/feature-x       # view the PR stack
-helmor workspace archive myapp/feature-x
-helmor github                                # auth, PR lookup, merge
+vexwing workspace sync myapp/feature-x        # pull latest from target branch
+vexwing workspace push myapp/feature-x        # push the branch
+vexwing workspace run-action myapp/feature-x  # dispatch a ship action
+vexwing workspace stack myapp/feature-x       # view the PR stack
+vexwing workspace archive myapp/feature-x
+vexwing github                                # auth, PR lookup, merge
 ```
 
 ### Scripting
@@ -63,24 +63,24 @@ Every command accepts:
 - `--data-dir <path>` — point at a different data directory
 
 ```bash
-helmor workspace list --json | jq '.[].name'
+vexwing workspace list --json | jq '.[].name'
 ```
 
-Shell completions: `helmor completions <shell>`.
+Shell completions: `vexwing completions <shell>`.
 
-Other useful subcommands: `helmor session` (inspect conversations),
-`helmor files` (read/write workspace files), `helmor scripts show` (effective
-setup/run/archive scripts), `helmor settings`, and `helmor data info`.
+Other useful subcommands: `vexwing session` (inspect conversations),
+`vexwing files` (read/write workspace files), `vexwing scripts show` (effective
+setup/run/archive scripts), `vexwing settings`, and `vexwing data info`.
 Each has `--help` with examples.
 
 ## MCP server
 
-`helmor mcp` runs Vexwing as an MCP (Model Context Protocol) server over stdio,
+`vexwing mcp` runs Vexwing as an MCP (Model Context Protocol) server over stdio,
 exposing read-only tools for repositories, workspaces, sessions, and settings.
 Register it with any MCP client — for example, with Claude Code:
 
 ```bash
-claude mcp add helmor -- helmor mcp
+claude mcp add vexwing -- vexwing mcp
 ```
 
 Now an agent anywhere on your machine can list your workspaces, read session

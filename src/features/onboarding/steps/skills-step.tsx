@@ -22,14 +22,14 @@ const SETUP_FAILED_MESSAGE = "miscSetupFailedWorkFineWithoutIt";
 /**
  * The CLI binary name to show in the "Power up Vexwing" mockup
  * terminal. Mirrors the Rust-side `installed_cli_name()` decision:
- * release builds install the canonical `helmor`, dev builds install
- * `helmor-dev` (so they don't shadow a release install on the same
+ * release builds install the canonical `vexwing`, dev builds install
+ * `vexwing-dev` (so they don't shadow a release install on the same
  * machine). Driven by `import.meta.env.DEV` rather than an IPC call
  * because (a) it's known at build time, (b) we don't want a flash of
  * the wrong name while a status query resolves, (c) this is purely
  * cosmetic — actual CLI invocation is handled by the install flow.
  */
-const ONBOARDING_CLI_NAME = import.meta.env.DEV ? "helmor-dev" : "helmor";
+const ONBOARDING_CLI_NAME = import.meta.env.DEV ? "vexwing-dev" : "vexwing";
 
 /**
  * Onboarding "Power up Vexwing" step.
@@ -211,14 +211,14 @@ Options:
 						<I18nText source="powerUpVexwing" />
 					</h2>
 					<p className="mx-auto mt-3 max-w-md text-body leading-6 text-muted-foreground">
-						<I18nText source="helmorInstallingCliSkillsBackgroundSo" />
+						<I18nText source="vexwingInstallingCliSkillsBackgroundSo" />
 					</p>
 				</div>
 
 				<div className="mt-7 grid w-full gap-3">
 					<SetupItem
 						icon={<Terminal className="size-5" />}
-						label="helmorCli"
+						label="vexwingCli"
 						description="controlVexwingFromTerminalCreateWorkspaces"
 						actionLabel={isInstallingCli ? "installing" : "retry"}
 						onAction={runInstallCli}
@@ -228,7 +228,7 @@ Options:
 					/>
 					<SetupItem
 						icon={<PackageCheck className="size-5" />}
-						label="helmorSkillsBeta"
+						label="vexwingSkillsBeta"
 						description="installSkillsSoVexwingCanHelp"
 						actionLabel={isInstallingSkills ? "installing" : "retry"}
 						onAction={runInstallSkills}

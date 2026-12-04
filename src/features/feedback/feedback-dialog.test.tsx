@@ -223,10 +223,10 @@ describe("FeedbackDialog — create issue flow", () => {
 });
 
 describe("FeedbackDialog — quick fix flow", () => {
-	it("skips fork + clone when a local helmor repo already exists", async () => {
+	it("skips fork + clone when a local vexwing repo already exists", async () => {
 		mockedApi.findExistingVexwingRepo.mockResolvedValue({
 			repoId: "repo-1",
-			repoName: "helmor",
+			repoName: "vexwing",
 		});
 
 		const { user } = renderDialog();
@@ -252,7 +252,7 @@ describe("FeedbackDialog — quick fix flow", () => {
 	it("Send to agent invokes onSubmitPrompt with the draft and closes the dialog", async () => {
 		mockedApi.findExistingVexwingRepo.mockResolvedValue({
 			repoId: "repo-9",
-			repoName: "helmor",
+			repoName: "vexwing",
 		});
 
 		const { user, onSubmitPrompt, onOpenChange } = renderDialog();

@@ -15,14 +15,14 @@ const LazyStreamdown = lazy(async () => {
 		React.ComponentProps<typeof Streamdown>["rehypePlugins"]
 	>[number];
 
-	// Default sanitize schema only allows http(s) for img src — opt in our Tauri schemes (helmor-attachment, slack-file, asset).
-	const helmorSanitizeSchema = {
+	// Default sanitize schema only allows http(s) for img src — opt in our Tauri schemes (vexwing-attachment, slack-file, asset).
+	const vexwingSanitizeSchema = {
 		...defaultSchema,
 		protocols: {
 			...defaultSchema.protocols,
 			src: [
 				...(defaultSchema.protocols?.src ?? []),
-				"helmor-attachment",
+				"vexwing-attachment",
 				"slack-file",
 				"asset",
 			],
@@ -30,7 +30,7 @@ const LazyStreamdown = lazy(async () => {
 	};
 	const customRehypePlugins: Pluggable[] = [
 		defaultRehypePlugins.raw as Pluggable,
-		[rehypeSanitize, helmorSanitizeSchema] as Pluggable,
+		[rehypeSanitize, vexwingSanitizeSchema] as Pluggable,
 		defaultRehypePlugins.harden as Pluggable,
 	];
 

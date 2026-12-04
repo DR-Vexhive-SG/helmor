@@ -14,7 +14,7 @@ import {
 	type WorkspaceDetail,
 	type WorkspaceSessionSummary,
 } from "@/lib/api";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import type { PushWorkspaceToast } from "@/lib/workspace-toast-context";
 import { seedNewSessionInCache } from "../session-cache";
 import { closeWorkspaceSession } from "../session-close";
@@ -77,7 +77,7 @@ export function useSessionActions({
 				createdAt: new Date().toISOString(),
 			});
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.repoScripts(workspace.repoId, workspace.id),
+				queryKey: vexwingQueryKeys.repoScripts(workspace.repoId, workspace.id),
 			});
 			onSessionsChanged?.();
 			onSelectSession?.(result.sessionId);

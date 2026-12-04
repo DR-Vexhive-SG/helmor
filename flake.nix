@@ -101,10 +101,10 @@
           '' else ""}
 
           # Vexwing data directory (optional override)
-          # export HELMOR_DATA_DIR="$HOME/helmor-dev"
+          # export VEXWING_DATA_DIR="$HOME/vexwing-dev"
 
           # Vexwing logging (optional override)
-          # export HELMOR_LOG=debug
+          # export VEXWING_LOG=debug
 
           echo "🚀 Vexwing development environment loaded!"
           echo ""

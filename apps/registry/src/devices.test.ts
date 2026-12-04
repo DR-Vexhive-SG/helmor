@@ -3,7 +3,7 @@ import { HttpError, registerDevice, revokeDevice } from "./devices";
 import type { Env } from "./env";
 
 const UUID = "12345678-1234-1234-1234-123456789abc";
-const HOSTNAME_RE = /^remote-[a-z2-7]{8}\.helmor\.ai$/;
+const HOSTNAME_RE = /^remote-[a-z2-7]{8}\.vexwing\.ai$/;
 
 function fakeKv() {
 	const store = new Map<string, string>();

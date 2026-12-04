@@ -8,7 +8,7 @@ import type {
 import { createWorkspaceFromStartComposer } from "@/features/workspace-start/create-workspace";
 import type { AgentModelOption, AgentModelSection } from "@/lib/api";
 import { translateSource } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import type { AppSettings } from "@/lib/settings";
 import { requestSidebarReconcile } from "@/lib/sidebar-mutation-gate";
 import { describeUnknownError } from "@/lib/workspace-helpers";
@@ -55,7 +55,7 @@ export function useFeedbackSubmit(deps: Deps) {
 		async (input: { repoId: string; prompt: string }) => {
 			const sections =
 				queryClient.getQueryData<AgentModelSection[]>(
-					helmorQueryKeys.agentModelSections,
+					vexwingQueryKeys.agentModelSections,
 				) ?? [];
 			const allModels = sections.flatMap((section) => section.options);
 			const preferredId = appSettings.defaultModel?.modelId;

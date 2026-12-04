@@ -82,7 +82,7 @@ pub(super) fn stream_via_sidecar(
     // workspace_id we stamp onto the active-streams handle. Two queries
     // would borrow the read pool twice on the hot path of every send.
     let session_row: Option<(Option<String>, Option<String>, Option<String>)> =
-        request.helmor_session_id.as_deref().and_then(|hsid| {
+        request.vexwing_session_id.as_deref().and_then(|hsid| {
             let conn = crate::models::db::read_conn().ok()?;
             conn.query_row(
                 "SELECT provider_session_id, agent_type, workspace_id FROM sessions WHERE id = ?1",
@@ -104,13 +104,13 @@ pub(super) fn stream_via_sidecar(
 
     tracing::debug!(
         resume_session_id = ?resume_session_id,
-        helmor_session_id = ?request.helmor_session_id,
+        vexwing_session_id = ?request.vexwing_session_id,
         provider = %model.provider,
         "Session resume context"
     );
 
-    let helmor_session_id = request.helmor_session_id.clone();
-    let sidecar_session_id = helmor_session_id
+    let vexwing_session_id = request.vexwing_session_id.clone();
+    let sidecar_session_id = vexwing_session_id
         .clone()
         .unwrap_or_else(|| Uuid::new_v4().to_string());
 
@@ -118,9 +118,9 @@ pub(super) fn stream_via_sidecar(
     // Pulled from the same `session_row` we already read so we don't
     // borrow the read pool again on the hot path. Re-rendered every
     // turn so even mid-conversation orchestration asks ("spawn me 3
-    // more workspaces") still see the helmor-cli skill cue.
-    let helmor_prefix = build_helmor_system_prompt_for_workspace(
-        request.helmor_session_id.as_deref(),
+    // more workspaces") still see the vexwing-cli skill cue.
+    let vexwing_prefix = build_vexwing_system_prompt_for_workspace(
+        request.vexwing_session_id.as_deref(),
         session_row
             .as_ref()
             .and_then(|(_, _, workspace_id)| workspace_id.as_deref()),
@@ -136,11 +136,11 @@ pub(super) fn stream_via_sidecar(
         .as_deref()
         .map(str::trim)
         .filter(|p| !p.is_empty());
-    let combined_prompt = match (helmor_prefix.as_deref(), prefix_trimmed) {
-        (Some(helmor), Some(caller)) => {
-            format!("{helmor}\n\n{caller}\n\nUser request:\n{prompt}")
+    let combined_prompt = match (vexwing_prefix.as_deref(), prefix_trimmed) {
+        (Some(vexwing), Some(caller)) => {
+            format!("{vexwing}\n\n{caller}\n\nUser request:\n{prompt}")
         }
-        (Some(helmor), None) => format!("{helmor}\n\nUser request:\n{prompt}"),
+        (Some(vexwing), None) => format!("{vexwing}\n\nUser request:\n{prompt}"),
         (None, Some(caller)) => format!("{caller}\n\nUser request:\n{prompt}"),
         (None, None) => prompt.to_string(),
     };
@@ -168,7 +168,7 @@ pub(super) fn stream_via_sidecar(
         effort_level: request.effort_level.as_deref(),
         permission_mode: request.permission_mode.as_deref(),
         fast_mode: request.fast_mode.unwrap_or(false),
-        helmor_session_id: request.helmor_session_id.as_deref(),
+        vexwing_session_id: request.vexwing_session_id.as_deref(),
         claude_base_url: model.claude_base_url.as_deref(),
         claude_auth_token: model.claude_auth_token.as_deref(),
         claude_vertex: model.claude_vertex.as_ref(),
@@ -189,12 +189,12 @@ pub(super) fn stream_via_sidecar(
         tracing::info!(
             count = arr.len(),
             dirs = ?arr,
-            helmor_session_id = ?request.helmor_session_id,
+            vexwing_session_id = ?request.vexwing_session_id,
             "sendMessage with linked additionalDirectories"
         );
     } else {
         tracing::info!(
-            helmor_session_id = ?request.helmor_session_id,
+            vexwing_session_id = ?request.vexwing_session_id,
             "sendMessage without linked additionalDirectories (none configured)"
         );
     }
@@ -212,20 +212,20 @@ pub(super) fn stream_via_sidecar(
         .as_ref()
         .and_then(|(_, _, workspace_id)| workspace_id.clone());
 
-    // Per-helmor-session lock — block overlapping sends so concurrent
+    // Per-vexwing-session lock — block overlapping sends so concurrent
     // `query()` calls can't stack against the same `resume:` id and
     // corrupt the conversation jsonl (issue #398).
     let registered = active_streams.try_register_for_session(ActiveStreamHandle {
         request_id: request_id.clone(),
         sidecar_session_id: sidecar_session_id.clone(),
         provider: model.provider.to_string(),
-        helmor_session_id: request.helmor_session_id.clone(),
+        vexwing_session_id: request.vexwing_session_id.clone(),
         workspace_id: workspace_id_for_handle,
     });
     if !registered {
         tracing::warn!(
             rid = %request_id,
-            helmor_session_id = ?request.helmor_session_id,
+            vexwing_session_id = ?request.vexwing_session_id,
             "Rejecting send: another stream is already active for this session"
         );
         return Err(anyhow::anyhow!(
@@ -234,7 +234,7 @@ pub(super) fn stream_via_sidecar(
         .into());
     }
     // Notify the UI that the active-streams set changed. Anonymous
-    // streams (helmor_session_id == None) are filtered out of the
+    // streams (vexwing_session_id == None) are filtered out of the
     // snapshot the frontend reads, but we still publish — the
     // frontend's invalidate is cheap and the alternative (branch on
     // visibility here) couples this call site to UI policy.
@@ -254,7 +254,7 @@ pub(super) fn stream_via_sidecar(
     let model_copy = model.clone();
     let prompt_copy = prompt.to_string();
     let working_dir_str = working_directory.display().to_string();
-    let hsid_copy = helmor_session_id;
+    let hsid_copy = vexwing_session_id;
     let effort_copy = request.effort_level.clone();
     let permission_mode_initial = request.permission_mode.clone();
     let fast_mode = request.fast_mode.unwrap_or(false);
@@ -269,7 +269,7 @@ pub(super) fn stream_via_sidecar(
         let stream_started_at = Instant::now();
         tracing::info!(
             rid = %rid,
-            helmor_session_id = ?hsid_copy,
+            vexwing_session_id = ?hsid_copy,
             sidecar_session_id = %sidecar_session_id_copy,
             provider = %provider,
             model = %model_copy.cli_model,
@@ -318,7 +318,7 @@ pub(super) fn stream_via_sidecar(
         // block pin/unpin/mark-read/rename for the entire turn.
         if let Some(hsid) = &hsid_copy {
             let ctx = ExchangeContext {
-                helmor_session_id: hsid.clone(),
+                vexwing_session_id: hsid.clone(),
                 model_id: model_copy.id.to_string(),
                 model_provider: model_copy.provider.to_string(),
                 user_message_id: user_message_id_copy
@@ -330,7 +330,7 @@ pub(super) fn stream_via_sidecar(
                 Ok(conn) => {
                     if let Err(e) = conn.execute(
                         "UPDATE sessions SET fast_mode = ?1 WHERE id = ?2",
-                        rusqlite::params![fast_mode, &ctx.helmor_session_id],
+                        rusqlite::params![fast_mode, &ctx.vexwing_session_id],
                     ) {
                         tracing::error!(rid = %rid, "Failed to update fast_mode: {e}");
                     }
@@ -380,7 +380,7 @@ pub(super) fn stream_via_sidecar(
             effort_level: effort_copy.clone(),
             permission_mode: permission_mode_initial.clone(),
             fast_mode,
-            helmor_session_id: hsid_copy.clone(),
+            vexwing_session_id: hsid_copy.clone(),
             resolved_session_id: resolved_session_id.clone(),
             resolved_model: model_copy.cli_model.to_string(),
             persisted_turn_count: 0,
@@ -454,7 +454,7 @@ pub(super) fn stream_via_sidecar(
                             crate::ui_sync::publish(
                                 &app,
                                 crate::ui_sync::UiMutationEvent::SessionTurnPersisted {
-                                    session_id: ctx.helmor_session_id.clone(),
+                                    session_id: ctx.vexwing_session_id.clone(),
                                 },
                             );
                         }
@@ -560,7 +560,7 @@ pub(super) fn stream_via_sidecar(
                         {
                             if let Err(error) = conn.execute(
                                 "UPDATE sessions SET provider_session_id = ?2, agent_type = ?3 WHERE id = ?1",
-                                params![ctx.helmor_session_id, sid, ctx.model_provider],
+                                params![ctx.vexwing_session_id, sid, ctx.model_provider],
                             ) {
                                 tracing::error!(rid = %rid, "Failed to persist session id: {error}");
                             } else {
@@ -686,7 +686,7 @@ pub(super) fn stream_via_sidecar(
                             if terminalized {
                                 task_state_persist::upsert_task_state_snapshots(
                                     conn,
-                                    &ctx.helmor_session_id,
+                                    &ctx.vexwing_session_id,
                                     &tasks,
                                 );
                             }
@@ -721,7 +721,7 @@ pub(super) fn stream_via_sidecar(
                                         crate::ui_sync::publish(
                                             &app,
                                             crate::ui_sync::UiMutationEvent::SessionTurnPersisted {
-                                                session_id: ctx.helmor_session_id.clone(),
+                                                session_id: ctx.vexwing_session_id.clone(),
                                             },
                                         );
                                     }
@@ -764,7 +764,7 @@ pub(super) fn stream_via_sidecar(
                                     crate::ui_sync::publish(
                                         &app,
                                         crate::ui_sync::UiMutationEvent::SessionTurnPersisted {
-                                            session_id: ctx.helmor_session_id.clone(),
+                                            session_id: ctx.vexwing_session_id.clone(),
                                         },
                                     );
                                 }
@@ -791,7 +791,7 @@ pub(super) fn stream_via_sidecar(
                                         crate::ui_sync::publish(
                                             &app,
                                             crate::ui_sync::UiMutationEvent::SessionTurnPersisted {
-                                                session_id: ctx.helmor_session_id.clone(),
+                                                session_id: ctx.vexwing_session_id.clone(),
                                             },
                                         );
                                     }
@@ -985,7 +985,7 @@ pub(super) fn stream_via_sidecar(
                                     persisted_metadata.as_ref().map(|(id, _)| id.as_str());
                                 match crate::agents::session_plan::upsert_session_plan(
                                     conn,
-                                    &ctx.helmor_session_id,
+                                    &ctx.vexwing_session_id,
                                     crate::agents::session_plan::PlanSource::ExitPlanMode,
                                     msg_for_plan,
                                     &plan,
@@ -993,12 +993,12 @@ pub(super) fn stream_via_sidecar(
                                     Ok(_) => crate::ui_sync::publish(
                                         &app,
                                         crate::ui_sync::UiMutationEvent::SessionPlanChanged {
-                                            session_id: ctx.helmor_session_id.clone(),
+                                            session_id: ctx.vexwing_session_id.clone(),
                                         },
                                     ),
                                     Err(error) => tracing::warn!(
                                         rid = %rid,
-                                        session_id = %ctx.helmor_session_id,
+                                        session_id = %ctx.vexwing_session_id,
                                         %error,
                                         "Failed to project ExitPlanMode into session_plan_state"
                                     ),
@@ -1214,7 +1214,7 @@ pub(super) fn stream_via_sidecar(
                                 crate::ui_sync::publish(
                                     &app,
                                     crate::ui_sync::UiMutationEvent::SessionTurnPersisted {
-                                        session_id: ctx.helmor_session_id.clone(),
+                                        session_id: ctx.vexwing_session_id.clone(),
                                     },
                                 );
                             }
@@ -1276,7 +1276,7 @@ pub(super) fn stream_via_sidecar(
                             crate::ui_sync::publish(
                                 &app,
                                 crate::ui_sync::UiMutationEvent::FastModeUnavailable {
-                                    session_id: ctx.helmor_session_id.clone(),
+                                    session_id: ctx.vexwing_session_id.clone(),
                                     reason: event
                                         .raw
                                         .get("reason")
@@ -1303,7 +1303,7 @@ pub(super) fn stream_via_sidecar(
                                     crate::agents::session_plan::plan_from_codex_event(&event.raw)
                                 {
                                     match crate::agents::session_plan::upsert_session_plan_via_pool(
-                                        &ctx.helmor_session_id,
+                                        &ctx.vexwing_session_id,
                                         crate::agents::session_plan::PlanSource::Codex,
                                         None,
                                         &plan,
@@ -1311,12 +1311,12 @@ pub(super) fn stream_via_sidecar(
                                         Ok(_) => crate::ui_sync::publish(
                                             &app,
                                             crate::ui_sync::UiMutationEvent::SessionPlanChanged {
-                                                session_id: ctx.helmor_session_id.clone(),
+                                                session_id: ctx.vexwing_session_id.clone(),
                                             },
                                         ),
                                         Err(error) => tracing::warn!(
                                             rid = %rid,
-                                            session_id = %ctx.helmor_session_id,
+                                            session_id = %ctx.vexwing_session_id,
                                             %error,
                                             "Failed to project codex turn/plan/updated into session_plan_state"
                                         ),
@@ -1339,7 +1339,7 @@ pub(super) fn stream_via_sidecar(
                                     }
                                     let snapshot_json =
                                         serde_json::to_string(&tasks).unwrap_or_default();
-                                    Some((ctx.helmor_session_id.clone(), tasks, snapshot_json))
+                                    Some((ctx.vexwing_session_id.clone(), tasks, snapshot_json))
                                 })
                             } else {
                                 None
@@ -1386,7 +1386,7 @@ pub(super) fn stream_via_sidecar(
                                             // snapshot rows (see workflow_persist).
                                             workflow_persist.observe(
                                                 &transaction,
-                                                &ctx.helmor_session_id,
+                                                &ctx.vexwing_session_id,
                                                 &event.raw,
                                             );
                                             // Skip the (per-task) upserts when the
@@ -1401,7 +1401,7 @@ pub(super) fn stream_via_sidecar(
                                                 {
                                                     task_state_persist::upsert_task_state_snapshots(
                                                         &transaction,
-                                                        &ctx.helmor_session_id,
+                                                        &ctx.vexwing_session_id,
                                                         tasks,
                                                     );
                                                 }
@@ -1578,13 +1578,13 @@ fn build_exit_plan_review_message(
 ///
 /// Lookups against the workspace record happen against the read pool;
 /// failures degrade gracefully.
-pub(crate) fn build_helmor_system_prompt_for_workspace(
-    helmor_session_id: Option<&str>,
+pub(crate) fn build_vexwing_system_prompt_for_workspace(
+    vexwing_session_id: Option<&str>,
     workspace_id: Option<&str>,
     working_directory: &std::path::Path,
 ) -> Option<String> {
     use crate::agents::system_prompt::{
-        build_helmor_chat_prompt, build_helmor_system_prompt, VexwingChatPromptContext,
+        build_vexwing_chat_prompt, build_vexwing_system_prompt, VexwingChatPromptContext,
         VexwingSystemPromptContext,
     };
 
@@ -1602,11 +1602,11 @@ pub(crate) fn build_helmor_system_prompt_for_workspace(
         .flatten()?;
 
     // CLI invocation the agent should call. On release this is the
-    // canonical `helmor` symlink on PATH; on dev it's the absolute
-    // path of THIS process's sibling `helmor-cli`. The dev branch
-    // deliberately avoids the bare `helmor-dev` name because under
+    // canonical `vexwing` symlink on PATH; on dev it's the absolute
+    // path of THIS process's sibling `vexwing-cli`. The dev branch
+    // deliberately avoids the bare `vexwing-dev` name because under
     // Vexwing's worktree-based dev workflow every worktree compiles
-    // its own CLI binary, and a global `/usr/local/bin/helmor-dev`
+    // its own CLI binary, and a global `/usr/local/bin/vexwing-dev`
     // symlink (if it exists) can only target one of them — the other
     // dev instances' agents would silently talk to the wrong build.
     // See `crate::cli::agent_invocation_path` for the full rationale.
@@ -1614,13 +1614,13 @@ pub(crate) fn build_helmor_system_prompt_for_workspace(
 
     // Chat-mode workspaces have no repo / no worktree / no target
     // branch. The workspace-bound preamble would inject misleading
-    // hints (a synthetic workspace label, a `~/helmor/chats/...`
+    // hints (a synthetic workspace label, a `~/vexwing/chats/...`
     // working directory the user never sees, a "configure a target
     // branch" nag, and a `.agent-contexts/` scratch dir that lives in
     // a non-git directory). Route them through the smaller chat-only
     // template instead.
     if record.mode.is_chat() {
-        return Some(build_helmor_chat_prompt(&VexwingChatPromptContext {
+        return Some(build_vexwing_chat_prompt(&VexwingChatPromptContext {
             cli_command_name,
         }));
     }
@@ -1639,11 +1639,11 @@ pub(crate) fn build_helmor_system_prompt_for_workspace(
     let target_branch = target_branch_raw.as_deref().map(|b| format!("origin/{b}"));
 
     let linked_directories =
-        crate::agents::streaming::lookup_workspace_linked_directories(helmor_session_id);
+        crate::agents::streaming::lookup_workspace_linked_directories(vexwing_session_id);
 
     // Stacked-PR awareness: when this workspace is part of a multi-layer stack,
     // surface a lightweight pointer so the agent self-locates and fetches the
-    // rest with `helmor workspace stack`. Best-effort — failures just elide it.
+    // rest with `vexwing workspace stack`. Best-effort — failures just elide it.
     let stack = crate::models::workspaces::load_workspace_stack(workspace_id)
         .ok()
         .filter(|chain| chain.len() > 1)
@@ -1667,5 +1667,5 @@ pub(crate) fn build_helmor_system_prompt_for_workspace(
         cli_command_name,
         stack,
     };
-    Some(build_helmor_system_prompt(&ctx))
+    Some(build_vexwing_system_prompt(&ctx))
 }

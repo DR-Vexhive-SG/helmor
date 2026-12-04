@@ -16,7 +16,7 @@
 //! - Tells the agent it can drive Vexwing itself via the bundled CLI,
 //!   and points it at the CLI's own `--help` for the full command
 //!   surface (clap's `after_help` blocks own the examples). The
-//!   `helmor-cli` skill is still auto-loaded on demand for prose
+//!   `vexwing-cli` skill is still auto-loaded on demand for prose
 //!   context, but the prompt never duplicates the command list — the
 //!   CLI's `--help` is the single source of truth, which means dev
 //!   and release stay in sync automatically without us re-injecting
@@ -40,7 +40,7 @@
 //! SDK conversation history persists across turns, but only the
 //! agent's internal context window — not Vexwing's contract with the
 //! agent. Re-injecting per turn is cheap (~600 chars / ~150 tokens),
-//! immune to context-window truncation, and keeps the helmor-cli
+//! immune to context-window truncation, and keeps the vexwing-cli
 //! skill cue visible at turn N when the user finally asks for
 //! orchestration.
 
@@ -70,9 +70,9 @@ pub struct VexwingSystemPromptContext {
     /// The CLI invocation string the agent should use to talk to
     /// THIS Vexwing instance.
     ///
-    /// - Release builds: `helmor` (the stable on-PATH symlink).
-    /// - Dev builds: the absolute path of `helmor-cli` next to the
-    ///   currently-running Vexwing executable. Bare `helmor-dev` would
+    /// - Release builds: `vexwing` (the stable on-PATH symlink).
+    /// - Dev builds: the absolute path of `vexwing-cli` next to the
+    ///   currently-running Vexwing executable. Bare `vexwing-dev` would
     ///   be ambiguous under the worktree-based dev workflow — multiple
     ///   Vexwing dev instances coexist and a shared symlink can only
     ///   point at one of them, so we hand the agent an absolute path
@@ -118,10 +118,10 @@ pub struct VexwingChatPromptContext {
 /// safe to call from any context. The result already trims trailing
 /// whitespace so the consumer can `format!("{prefix}\n\n{rest}")`
 /// without doubling up newlines.
-pub fn build_helmor_system_prompt(ctx: &VexwingSystemPromptContext) -> String {
+pub fn build_vexwing_system_prompt(ctx: &VexwingSystemPromptContext) -> String {
     let mut out = String::with_capacity(640);
 
-    out.push_str("<helmor_context>\n");
+    out.push_str("<vexwing_context>\n");
     out.push_str("You are running inside Vexwing, a Mac app that lets the user run many coding agents in parallel.\n");
     let _ = writeln!(
         out,
@@ -159,7 +159,7 @@ pub fn build_helmor_system_prompt(ctx: &VexwingSystemPromptContext) -> String {
         }
         let _ = writeln!(
             out,
-            ". The layers below you are already in your branch — implement only THIS layer's slice, not the lower layers (already done) or the layer above (another agent's). Run `{cli} workspace stack` for the full chain; after a lower layer changes or merges, run `/helmor-cli restack` to re-sync the stack.",
+            ". The layers below you are already in your branch — implement only THIS layer's slice, not the lower layers (already done) or the layer above (another agent's). Run `{cli} workspace stack` for the full chain; after a lower layer changes or merges, run `/vexwing-cli restack` to re-sync the stack.",
             cli = ctx.cli_command_name,
         );
     }
@@ -196,7 +196,7 @@ pub fn build_helmor_system_prompt(ctx: &VexwingSystemPromptContext) -> String {
         "\nIf the user asks for help with Vexwing itself, point them at the feedback button at the bottom of Vexwing's sidebar.\n",
     );
 
-    out.push_str("</helmor_context>");
+    out.push_str("</vexwing_context>");
     out
 }
 
@@ -204,12 +204,12 @@ pub fn build_helmor_system_prompt(ctx: &VexwingSystemPromptContext) -> String {
 /// `WorkspaceMode::Chat` sessions that have no repo / no worktree /
 /// no target branch — the workspace-bound prompt's workspace label,
 /// working directory, target branch, and `.agent-contexts/` lines
-/// would all be either wrong or misleading there. Same `<helmor_context>`
+/// would all be either wrong or misleading there. Same `<vexwing_context>`
 /// envelope so logs / SDK clients can spot Vexwing's preamble at a glance.
-pub fn build_helmor_chat_prompt(ctx: &VexwingChatPromptContext) -> String {
+pub fn build_vexwing_chat_prompt(ctx: &VexwingChatPromptContext) -> String {
     let mut out = String::with_capacity(384);
 
-    out.push_str("<helmor_context>\n");
+    out.push_str("<vexwing_context>\n");
     out.push_str("You are running inside Vexwing, a Mac app that lets the user run many coding agents in parallel.\n");
     out.push_str(
         "This is a \"Just Chat\" session — it is not bound to any repository or workspace, so there is no working directory, no target branch, and no git context. Do not assume a project structure, and do not run commands that need one (no `git`, no project-relative file edits, no PRs) unless the user explicitly points you at one.\n",
@@ -225,7 +225,7 @@ pub fn build_helmor_chat_prompt(ctx: &VexwingChatPromptContext) -> String {
         "\nIf the user asks for help with Vexwing itself, point them at the feedback button at the bottom of Vexwing's sidebar.\n",
     );
 
-    out.push_str("</helmor_context>");
+    out.push_str("</vexwing_context>");
     out
 }
 
@@ -236,11 +236,11 @@ mod tests {
     fn ctx_with_defaults() -> VexwingSystemPromptContext {
         VexwingSystemPromptContext {
             workspace_label: "dohooo/feature-x".to_string(),
-            workspace_root_path: "/Users/me/helmor/workspaces/dohooo/feature-x".to_string(),
+            workspace_root_path: "/Users/me/vexwing/workspaces/dohooo/feature-x".to_string(),
             target_branch: Some("origin/main".to_string()),
             base_branch: Some("main".to_string()),
             linked_directories: Vec::new(),
-            cli_command_name: "helmor".to_string(),
+            cli_command_name: "vexwing".to_string(),
             stack: None,
         }
     }
@@ -249,9 +249,9 @@ mod tests {
     /// so the agent can self-locate.
     #[test]
     fn renders_workspace_label_and_root_path() {
-        let prompt = build_helmor_system_prompt(&ctx_with_defaults());
+        let prompt = build_vexwing_system_prompt(&ctx_with_defaults());
         assert!(prompt.contains("`dohooo/feature-x`"));
-        assert!(prompt.contains("`/Users/me/helmor/workspaces/dohooo/feature-x`"));
+        assert!(prompt.contains("`/Users/me/vexwing/workspaces/dohooo/feature-x`"));
     }
 
     /// Resolved target + base branch → the diff/PR commands are
@@ -259,7 +259,7 @@ mod tests {
     /// bearing line the agent uses to decide where to base PRs.
     #[test]
     fn target_branch_block_includes_diff_and_pr_commands() {
-        let prompt = build_helmor_system_prompt(&ctx_with_defaults());
+        let prompt = build_vexwing_system_prompt(&ctx_with_defaults());
         assert!(prompt.contains("`origin/main`"));
         assert!(prompt.contains("git diff origin/main..."));
         assert!(prompt.contains("gh pr create --base main"));
@@ -274,7 +274,7 @@ mod tests {
         let mut ctx = ctx_with_defaults();
         ctx.target_branch = None;
         ctx.base_branch = None;
-        let prompt = build_helmor_system_prompt(&ctx);
+        let prompt = build_vexwing_system_prompt(&ctx);
         assert!(prompt.contains("not configured"));
         assert!(!prompt.contains("git diff"));
         assert!(!prompt.contains("gh pr create"));
@@ -285,7 +285,7 @@ mod tests {
     /// "you also have access to:" sentence with no bullets.
     #[test]
     fn linked_directories_paragraph_is_elided_when_list_empty() {
-        let prompt = build_helmor_system_prompt(&ctx_with_defaults());
+        let prompt = build_vexwing_system_prompt(&ctx_with_defaults());
         assert!(!prompt.contains("linked directories"));
     }
 
@@ -299,19 +299,19 @@ mod tests {
             total: 3,
             parent_branch: Some("demo/theme-schema".to_string()),
         });
-        let prompt = build_helmor_system_prompt(&ctx);
+        let prompt = build_vexwing_system_prompt(&ctx);
         assert!(prompt.contains("layer 2 of 3"));
         assert!(prompt.contains("`demo/theme-schema`"));
         assert!(prompt.contains("workspace stack"));
-        assert!(prompt.contains("/helmor-cli restack"));
+        assert!(prompt.contains("/vexwing-cli restack"));
     }
 
     /// A non-stacked workspace gets no stack block at all.
     #[test]
     fn non_stacked_workspace_has_no_stack_block() {
-        let prompt = build_helmor_system_prompt(&ctx_with_defaults());
+        let prompt = build_vexwing_system_prompt(&ctx_with_defaults());
         assert!(!prompt.contains("Stacked PR:"));
-        assert!(!prompt.contains("/helmor-cli restack"));
+        assert!(!prompt.contains("/vexwing-cli restack"));
     }
 
     /// Non-empty list → the paragraph appears with each entry on its
@@ -321,7 +321,7 @@ mod tests {
     fn linked_directories_paragraph_renders_each_entry() {
         let mut ctx = ctx_with_defaults();
         ctx.linked_directories = vec!["/Users/me/lib-a".to_string(), "/Users/me/lib-b".to_string()];
-        let prompt = build_helmor_system_prompt(&ctx);
+        let prompt = build_vexwing_system_prompt(&ctx);
         assert!(prompt.contains("linked directories"));
         assert!(prompt.contains("- /Users/me/lib-a"));
         assert!(prompt.contains("- /Users/me/lib-b"));
@@ -333,7 +333,7 @@ mod tests {
     /// refactor that moves it behind a flag breaks loudly here.
     #[test]
     fn agent_contexts_scratch_paragraph_is_always_present() {
-        let prompt = build_helmor_system_prompt(&ctx_with_defaults());
+        let prompt = build_vexwing_system_prompt(&ctx_with_defaults());
         assert!(prompt.contains(".agent-contexts/"));
         assert!(prompt.contains("gitignored"));
         assert!(prompt.contains("web-research notes"));
@@ -348,13 +348,13 @@ mod tests {
     /// Pin so a future refactor that re-inlines a command list breaks
     /// loudly here.
     #[test]
-    fn helmor_cli_paragraph_points_at_help_not_inlined_commands() {
-        let prompt = build_helmor_system_prompt(&ctx_with_defaults());
+    fn vexwing_cli_paragraph_points_at_help_not_inlined_commands() {
+        let prompt = build_vexwing_system_prompt(&ctx_with_defaults());
         // The CLI name must be paired with `--help` so the agent
         // knows where to look.
         assert!(
-            prompt.contains("`helmor --help`"),
-            "release prompt should tell the agent to run `helmor --help`"
+            prompt.contains("`vexwing --help`"),
+            "release prompt should tell the agent to run `vexwing --help`"
         );
         // We deliberately don't list subcommand recipes — that's
         // clap `after_help`'s job, lazily read when the agent
@@ -375,8 +375,8 @@ mod tests {
     /// the fix for the "agent spent 14 commands introspecting the
     /// CLI before doing anything" failure mode.
     #[test]
-    fn helmor_cli_paragraph_tells_agent_not_to_pre_verify() {
-        let prompt = build_helmor_system_prompt(&ctx_with_defaults());
+    fn vexwing_cli_paragraph_tells_agent_not_to_pre_verify() {
+        let prompt = build_vexwing_system_prompt(&ctx_with_defaults());
         assert!(
             prompt.contains("do NOT verify"),
             "prompt must explicitly forbid pre-verification of the CLI binary"
@@ -387,43 +387,43 @@ mod tests {
     /// instance's agent talks to the exact CLI binary that belongs to
     /// it — required under the worktree-based dev workflow where
     /// multiple dev instances coexist. Pin the substitution so a
-    /// future "always use the bare `helmor-dev` name" regression
+    /// future "always use the bare `vexwing-dev` name" regression
     /// breaks here.
     #[test]
     fn cli_command_name_is_threaded_through_for_dev_builds() {
         let mut ctx = ctx_with_defaults();
         ctx.cli_command_name =
-            "/Users/me/helmor-wt/feature-x/src-tauri/target/debug/helmor-cli".to_string();
-        let prompt = build_helmor_system_prompt(&ctx);
+            "/Users/me/vexwing-wt/feature-x/src-tauri/target/debug/vexwing-cli".to_string();
+        let prompt = build_vexwing_system_prompt(&ctx);
         assert!(
-            prompt.contains("`/Users/me/helmor-wt/feature-x/src-tauri/target/debug/helmor-cli`"),
+            prompt.contains("`/Users/me/vexwing-wt/feature-x/src-tauri/target/debug/vexwing-cli`"),
             "dev builds must surface the absolute CLI path"
         );
         // And the `--help` pairing must use the same path so the
         // agent can copy-paste it directly.
         assert!(
             prompt.contains(
-                "`/Users/me/helmor-wt/feature-x/src-tauri/target/debug/helmor-cli --help`"
+                "`/Users/me/vexwing-wt/feature-x/src-tauri/target/debug/vexwing-cli --help`"
             ),
             "dev `--help` invocation must use the same absolute path"
         );
     }
 
-    /// Release builds use the canonical `helmor` name. Pin so a
+    /// Release builds use the canonical `vexwing` name. Pin so a
     /// future refactor that always emits an absolute path (or
-    /// `helmor-dev`) regardless of build doesn't silently misadvise
+    /// `vexwing-dev`) regardless of build doesn't silently misadvise
     /// release agents.
     #[test]
     fn cli_command_name_uses_release_binary_in_release_builds() {
-        let prompt = build_helmor_system_prompt(&ctx_with_defaults());
-        assert!(prompt.contains("`helmor`"));
-        assert!(prompt.contains("`helmor --help`"));
+        let prompt = build_vexwing_system_prompt(&ctx_with_defaults());
+        assert!(prompt.contains("`vexwing`"));
+        assert!(prompt.contains("`vexwing --help`"));
         assert!(
-            !prompt.contains("target/debug/helmor-cli"),
+            !prompt.contains("target/debug/vexwing-cli"),
             "release prompt must not mention dev-only paths"
         );
         assert!(
-            !prompt.contains("helmor-dev"),
+            !prompt.contains("vexwing-dev"),
             "release prompt must not surface the dev binary name"
         );
     }
@@ -434,28 +434,28 @@ mod tests {
     /// exist.
     #[test]
     fn feedback_pointer_points_at_sidebar_button() {
-        let prompt = build_helmor_system_prompt(&ctx_with_defaults());
+        let prompt = build_vexwing_system_prompt(&ctx_with_defaults());
         assert!(prompt.contains("feedback button"));
         assert!(prompt.contains("sidebar"));
     }
 
-    /// The whole thing is wrapped in a single `<helmor_context>` tag
+    /// The whole thing is wrapped in a single `<vexwing_context>` tag
     /// so the SDK / log viewer can spot Vexwing's preamble at a glance.
     /// Keeping it as one block (not split between system + user) means
     /// the agent treats it as additional context, not an authoritative
     /// instruction, which is what we want.
     #[test]
-    fn output_is_wrapped_in_helmor_context_tag() {
-        let prompt = build_helmor_system_prompt(&ctx_with_defaults());
-        assert!(prompt.starts_with("<helmor_context>"));
-        assert!(prompt.ends_with("</helmor_context>"));
+    fn output_is_wrapped_in_vexwing_context_tag() {
+        let prompt = build_vexwing_system_prompt(&ctx_with_defaults());
+        assert!(prompt.starts_with("<vexwing_context>"));
+        assert!(prompt.ends_with("</vexwing_context>"));
     }
 
     // ── Chat-mode preamble ────────────────────────────────────────────
 
     fn chat_ctx() -> VexwingChatPromptContext {
         VexwingChatPromptContext {
-            cli_command_name: "helmor".to_string(),
+            cli_command_name: "vexwing".to_string(),
         }
     }
 
@@ -466,7 +466,7 @@ mod tests {
     /// for a git context that doesn't exist.
     #[test]
     fn chat_prompt_omits_workspace_bound_lines() {
-        let prompt = build_helmor_chat_prompt(&chat_ctx());
+        let prompt = build_vexwing_chat_prompt(&chat_ctx());
         assert!(
             !prompt.contains("You are working on the workspace"),
             "chat prompt must not pin a workspace (chat sessions aren't bound to one)"
@@ -499,7 +499,7 @@ mod tests {
     /// silently drop the disclosure.
     #[test]
     fn chat_prompt_states_it_is_chat_and_warns_against_assuming_repo() {
-        let prompt = build_helmor_chat_prompt(&chat_ctx());
+        let prompt = build_vexwing_chat_prompt(&chat_ctx());
         assert!(prompt.contains("Just Chat"));
         assert!(prompt.contains("not bound to any repository"));
     }
@@ -508,19 +508,19 @@ mod tests {
     /// they can still drive Vexwing and still need to report bugs.
     #[test]
     fn chat_prompt_keeps_cli_and_feedback_sections() {
-        let prompt = build_helmor_chat_prompt(&chat_ctx());
-        assert!(prompt.contains("`helmor`"));
-        assert!(prompt.contains("`helmor --help`"));
+        let prompt = build_vexwing_chat_prompt(&chat_ctx());
+        assert!(prompt.contains("`vexwing`"));
+        assert!(prompt.contains("`vexwing --help`"));
         assert!(prompt.contains("do NOT verify"));
         assert!(prompt.contains("feedback button"));
     }
 
-    /// Same `<helmor_context>` envelope so log viewers / SDK clients
+    /// Same `<vexwing_context>` envelope so log viewers / SDK clients
     /// can spot the preamble regardless of which template emitted it.
     #[test]
-    fn chat_prompt_is_wrapped_in_helmor_context_tag() {
-        let prompt = build_helmor_chat_prompt(&chat_ctx());
-        assert!(prompt.starts_with("<helmor_context>"));
-        assert!(prompt.ends_with("</helmor_context>"));
+    fn chat_prompt_is_wrapped_in_vexwing_context_tag() {
+        let prompt = build_vexwing_chat_prompt(&chat_ctx());
+        assert!(prompt.starts_with("<vexwing_context>"));
+        assert!(prompt.ends_with("</vexwing_context>"));
     }
 }

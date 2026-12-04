@@ -182,7 +182,7 @@ pub fn run() {
             // background. Spawned so a slow `read_dir` can't stall startup.
             if let Ok(workspaces_root) = data_dir::workspaces_dir() {
                 std::thread::Builder::new()
-                    .name("helmor-trash-sweep".into())
+                    .name("vexwing-trash-sweep".into())
                     .spawn(move || {
                         git::trash::sweep_workspaces_root(&workspaces_root);
                     })
@@ -195,7 +195,7 @@ pub fn run() {
             // left alone (historical messages embed absolute paths into
             // them).
             std::thread::Builder::new()
-                .name("helmor-paste-cache-sweep".into())
+                .name("vexwing-paste-cache-sweep".into())
                 .spawn(|| {
                     if let Err(error) = maintenance::paste_cache::sweep() {
                         tracing::warn!(error = %error, "paste-cache sweep failed");
@@ -222,7 +222,7 @@ pub fn run() {
                 tracing::warn!("Failed to reset stale terminal statuses: {e:#}");
             }
 
-            // Keep the managed `helmor` launcher pointing at THIS app after
+            // Keep the managed `vexwing` launcher pointing at THIS app after
             // updates / moves (release-only; never elevates, never adopts a
             // non-Vexwing file). Without this the CLI silently lags the app.
             commands::system_commands::ensure_cli_install_current();
@@ -383,8 +383,8 @@ pub fn run() {
             // Mobile browser companion (experimental, opt-in via env). Starts a
             // loopback-bound HTTP/SSE server that mirrors the IPC surface so the
             // same frontend can be served to a phone browser. Default app
-            // behaviour is unchanged unless `HELMOR_COMPANION` is set.
-            if std::env::var_os("HELMOR_COMPANION").is_some() {
+            // behaviour is unchanged unless `VEXWING_COMPANION` is set.
+            if std::env::var_os("VEXWING_COMPANION").is_some() {
                 let companion_handle = app.handle().clone();
                 tauri::async_runtime::spawn(async move {
                     let streamer = companion::build_stream_starter(companion_handle.clone());
@@ -402,7 +402,7 @@ pub fn run() {
                         Ok(info) => tracing::info!(
                             addr = %info.addr,
                             token = %info.token,
-                            "companion enabled (HELMOR_COMPANION) — listening on loopback",
+                            "companion enabled (VEXWING_COMPANION) — listening on loopback",
                         ),
                         Err(error) => {
                             tracing::error!(error = %format!("{error:#}"), "companion start failed")
@@ -522,14 +522,14 @@ pub fn run() {
             commands::system_commands::get_data_info,
             commands::system_commands::get_agent_login_status,
             commands::system_commands::get_agent_versions,
-            commands::system_commands::get_helmor_skills_status,
+            commands::system_commands::get_vexwing_skills_status,
             commands::system_commands::install_cli,
             commands::system_commands::read_query_cache,
             commands::system_commands::write_query_cache,
             commands::system_commands::delete_query_cache,
-            commands::system_commands::install_helmor_skills,
-            commands::system_commands::get_helmor_components_update_check,
-            commands::system_commands::recheck_helmor_components,
+            commands::system_commands::install_vexwing_skills,
+            commands::system_commands::get_vexwing_components_update_check,
+            commands::system_commands::recheck_vexwing_components,
             commands::system_commands::enter_onboarding_window_mode,
             commands::system_commands::exit_onboarding_window_mode,
             commands::system_commands::enter_mini_window_mode,
@@ -653,9 +653,9 @@ pub fn run() {
             commands::workspace_commands::cleanup_archived_workspaces,
             commands::workspace_commands::restore_workspace,
             commands::editor_commands::stat_editor_file,
-            commands::feedback_commands::fork_helmor_upstream,
-            commands::feedback_commands::create_helmor_issue,
-            commands::feedback_commands::find_existing_helmor_repo,
+            commands::feedback_commands::fork_vexwing_upstream,
+            commands::feedback_commands::create_vexwing_issue,
+            commands::feedback_commands::find_existing_vexwing_repo,
             commands::system_commands::save_pasted_image,
             commands::system_commands::save_text_file_as,
             commands::system_commands::show_image_in_finder,
@@ -705,7 +705,7 @@ pub fn run() {
     // app — it hides the window and the app keeps running in the Dock.
     // Clicking the Dock icon (RunEvent::Reopen) shows it again. Only true
     // quit paths (Cmd+Q, Dock Quit) route through the single
-    // `helmor://quit-requested` event, which the frontend's
+    // `vexwing://quit-requested` event, which the frontend's
     // QuitConfirmDialog listens for, checks for in-flight tasks, and calls
     // back into the `request_quit` IPC command — which cleans up (stops
     // git watchers, SIGTERM's the sidecar) and then invokes `app.exit(0)`.
@@ -715,7 +715,7 @@ pub fn run() {
     //   Red close button / close-window (macOS) | WindowEvent::CloseRequested -> hide
     //   Red close button / close (other OS)     | WindowEvent::CloseRequested -> quit
     //   Dock icon click (macOS)                 | RunEvent::Reopen -> show
-    //   Cmd+Q, app-menu Quit (macOS)            | on_menu_event helmor-quit
+    //   Cmd+Q, app-menu Quit (macOS)            | on_menu_event vexwing-quit
     //   Dock Quit / system shutdown / SIGINT    | RunEvent::ExitRequested { code: None }
     //   Our own request_quit -> app.exit(0)     | ExitRequested { code: Some(_) }  (passthrough)
     //
@@ -801,7 +801,7 @@ pub fn run() {
 // back to a direct exit is safer than leaving the process hanging with
 // no UI and no way to quit.
 fn emit_quit_requested(app_handle: &tauri::AppHandle) {
-    if let Err(e) = app_handle.emit("helmor://quit-requested", ()) {
+    if let Err(e) = app_handle.emit("vexwing://quit-requested", ()) {
         tracing::warn!(
             error = %e,
             "Failed to emit quit-requested event; cleaning up before exit",
@@ -815,11 +815,11 @@ fn emit_quit_requested(app_handle: &tauri::AppHandle) {
 }
 
 #[cfg(target_os = "macos")]
-const HELMOR_QUIT_MENU_ID: &str = "helmor-quit";
+const VEXWING_QUIT_MENU_ID: &str = "vexwing-quit";
 #[cfg(target_os = "macos")]
-const HELMOR_CLOSE_CURRENT_SESSION_MENU_ID: &str = "helmor-close-current-session";
+const VEXWING_CLOSE_CURRENT_SESSION_MENU_ID: &str = "vexwing-close-current-session";
 #[cfg(target_os = "macos")]
-const HELMOR_ALWAYS_ON_TOP_MENU_ID: &str = "helmor-always-on-top";
+const VEXWING_ALWAYS_ON_TOP_MENU_ID: &str = "vexwing-always-on-top";
 
 #[cfg(target_os = "macos")]
 fn install_macos_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
@@ -828,7 +828,7 @@ fn install_macos_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
     };
 
     let close_current_session_item = MenuItemBuilder::with_id(
-        HELMOR_CLOSE_CURRENT_SESSION_MENU_ID,
+        VEXWING_CLOSE_CURRENT_SESSION_MENU_ID,
         "Close Current Session",
     )
     .accelerator("Cmd+W")
@@ -837,11 +837,11 @@ fn install_macos_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
     // Lets the user float the window above other apps. Decoupled from mini
     // mode — purely a manual toggle, the check mark is the source of truth.
     let always_on_top_item =
-        CheckMenuItemBuilder::with_id(HELMOR_ALWAYS_ON_TOP_MENU_ID, "Always on Top")
+        CheckMenuItemBuilder::with_id(VEXWING_ALWAYS_ON_TOP_MENU_ID, "Always on Top")
             .checked(false)
             .build(app)?;
 
-    let quit_item = MenuItemBuilder::with_id(HELMOR_QUIT_MENU_ID, "Quit Vexwing")
+    let quit_item = MenuItemBuilder::with_id(VEXWING_QUIT_MENU_ID, "Quit Vexwing")
         .accelerator("Cmd+Q")
         .build(app)?;
 
@@ -888,9 +888,9 @@ fn install_macos_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
 
     let handle = app.clone();
     app.on_menu_event(move |_, event| match event.id().0.as_str() {
-        HELMOR_QUIT_MENU_ID => emit_quit_requested(&handle),
-        HELMOR_CLOSE_CURRENT_SESSION_MENU_ID => emit_close_current_session_requested(&handle),
-        HELMOR_ALWAYS_ON_TOP_MENU_ID => {
+        VEXWING_QUIT_MENU_ID => emit_quit_requested(&handle),
+        VEXWING_CLOSE_CURRENT_SESSION_MENU_ID => emit_close_current_session_requested(&handle),
+        VEXWING_ALWAYS_ON_TOP_MENU_ID => {
             // muda toggles the check mark before firing, so is_checked() is
             // already the desired post-click state.
             let checked = always_on_top_item.is_checked().unwrap_or(false);
@@ -908,7 +908,7 @@ fn install_macos_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
 
 #[cfg(target_os = "macos")]
 fn emit_close_current_session_requested(app_handle: &tauri::AppHandle) {
-    if let Err(e) = app_handle.emit("helmor://close-current-session", ()) {
+    if let Err(e) = app_handle.emit("vexwing://close-current-session", ()) {
         tracing::warn!(error = %e, "Failed to emit close-current-session event");
     }
 }

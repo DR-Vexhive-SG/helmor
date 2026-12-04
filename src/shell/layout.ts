@@ -4,9 +4,9 @@ import type {
 	WorkspaceSessionSummary,
 } from "@/lib/api";
 
-export const SIDEBAR_WIDTH_STORAGE_KEY = "helmor.workspaceSidebarWidth";
-export const INSPECTOR_WIDTH_STORAGE_KEY = "helmor.workspaceInspectorWidth";
-export const PREFERRED_EDITOR_STORAGE_KEY = "helmor.preferredEditorId";
+export const SIDEBAR_WIDTH_STORAGE_KEY = "vexwing.workspaceSidebarWidth";
+export const INSPECTOR_WIDTH_STORAGE_KEY = "vexwing.workspaceInspectorWidth";
+export const PREFERRED_EDITOR_STORAGE_KEY = "vexwing.preferredEditorId";
 export const DEFAULT_SIDEBAR_WIDTH = 336;
 export const MIN_SIDEBAR_WIDTH = 220;
 export const MAX_SIDEBAR_WIDTH = 520;

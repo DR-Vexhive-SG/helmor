@@ -82,9 +82,9 @@ export function RepositorySettingsPanel({
 				block: "start",
 			});
 		};
-		window.addEventListener("helmor:scroll-to-repo-scripts", handler);
+		window.addEventListener("vexwing:scroll-to-repo-scripts", handler);
 		return () =>
-			window.removeEventListener("helmor:scroll-to-repo-scripts", handler);
+			window.removeEventListener("vexwing:scroll-to-repo-scripts", handler);
 	}, []);
 
 	const currentBranch = repo.defaultBranch ?? "main";

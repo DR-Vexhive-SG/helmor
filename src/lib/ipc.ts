@@ -8,7 +8,7 @@
  *
  * When the page is served by the mobile **companion** HTTP server, the same
  * frontend runs in a plain browser with no Tauri runtime. The companion server
- * injects `window.__HELMOR_COMPANION__` into the served `index.html` before the
+ * injects `window.__VEXWING_COMPANION__` into the served `index.html` before the
  * app bundle loads; that marker flips these primitives onto HTTP/SSE against
  * the companion server (`/rpc/{cmd}`, `/rpc-stream/{cmd}`, `/v1/stream`).
  *
@@ -49,17 +49,17 @@ interface CompanionGlobal {
 	token?: string | null;
 }
 
-const TOKEN_KEY = "helmor.companion.pat";
+const TOKEN_KEY = "vexwing.companion.pat";
 // Staged (scanned-but-not-yet-confirmed) pairing token. Kept in sessionStorage,
 // not localStorage, so it survives the confirm-screen reload but never becomes
 // the active credential until the user explicitly confirms — and is dropped
 // when the tab closes.
-const PENDING_KEY = "helmor.companion.pending";
+const PENDING_KEY = "vexwing.companion.pending";
 
 function companionConfig(): CompanionGlobal | null {
 	if (typeof window === "undefined") return null;
-	const w = window as Window & { __HELMOR_COMPANION__?: CompanionGlobal };
-	return w.__HELMOR_COMPANION__ ?? null;
+	const w = window as Window & { __VEXWING_COMPANION__?: CompanionGlobal };
+	return w.__VEXWING_COMPANION__ ?? null;
 }
 
 /** True only when this page is served by the companion server in a browser. */
@@ -191,7 +191,7 @@ function syncCompanionCookie(): void {
 	if (!token) return;
 	try {
 		// biome-ignore lint/suspicious/noDocumentCookie: Cookie Store API is unsupported in Safari (iPhone); document.cookie is the cross-browser path.
-		document.cookie = `helmor_companion_pat=${token}; path=/; SameSite=Strict`;
+		document.cookie = `vexwing_companion_pat=${token}; path=/; SameSite=Strict`;
 	} catch {
 		// Cookies unavailable (rare embedded contexts) — `<img>` assets just
 		// won't load; everything else still works via the localStorage token.

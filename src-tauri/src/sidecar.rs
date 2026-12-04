@@ -92,7 +92,7 @@ pub struct BundledAgentPaths {
 
 /// Resolve the bundled Claude/Codex CLI binaries shipped inside the
 /// `.app` (release builds only — returns empty in dev). Used both by
-/// the sidecar boot path (to pass `HELMOR_*_BIN_PATH` env vars) and by
+/// the sidecar boot path (to pass `VEXWING_*_BIN_PATH` env vars) and by
 /// onboarding so login-status checks + login terminals don't depend on
 /// the user having the CLIs on PATH.
 ///
@@ -194,12 +194,12 @@ impl SidecarProcess {
 
         // Pass log config to the sidecar process
         if let Ok(dir) = crate::data_dir::logs_dir() {
-            cmd.env("HELMOR_LOG_DIR", dir);
+            cmd.env("VEXWING_LOG_DIR", dir);
         }
-        if let Ok(level) = std::env::var("HELMOR_LOG") {
-            cmd.env("HELMOR_LOG", level);
+        if let Ok(level) = std::env::var("VEXWING_LOG") {
+            cmd.env("VEXWING_LOG", level);
         } else if crate::data_dir::is_dev() {
-            cmd.env("HELMOR_LOG", "debug");
+            cmd.env("VEXWING_LOG", "debug");
         }
 
         if !is_dev {
@@ -216,25 +216,25 @@ impl SidecarProcess {
                 "Resolved bundled agent paths"
             );
             if let Some(path) = bundled_paths.claude_bin {
-                cmd.env("HELMOR_CLAUDE_CODE_BIN_PATH", &path);
+                cmd.env("VEXWING_CLAUDE_CODE_BIN_PATH", &path);
             }
             if let Some(path) = bundled_paths.codex_bin {
-                cmd.env("HELMOR_CODEX_BIN_PATH", &path);
+                cmd.env("VEXWING_CODEX_BIN_PATH", &path);
             }
             if let Some(path) = bundled_paths.opencode_bin {
-                cmd.env("HELMOR_OPENCODE_BIN_PATH", &path);
+                cmd.env("VEXWING_OPENCODE_BIN_PATH", &path);
             }
             if let Some(path) = bundled_paths.kimi_bin {
-                cmd.env("HELMOR_KIMI_BIN_PATH", &path);
+                cmd.env("VEXWING_KIMI_BIN_PATH", &path);
             }
             // Cursor runs in a Node child process spawned by the sidecar; point
             // it at the bundled Node + worker entry. Dev resolves both itself
             // (node on PATH, sidecar/dist/cursor-worker.mjs).
             if let Some(path) = bundled_paths.node_bin {
-                cmd.env("HELMOR_NODE_BIN_PATH", &path);
+                cmd.env("VEXWING_NODE_BIN_PATH", &path);
             }
             if let Some(path) = bundled_paths.cursor_worker {
-                cmd.env("HELMOR_CURSOR_WORKER_PATH", &path);
+                cmd.env("VEXWING_CURSOR_WORKER_PATH", &path);
             }
         }
         // Cursor key is NOT env-passed — pushed via `updateConfig` RPC
@@ -698,7 +698,7 @@ fn dispatch_event(listeners: &Listeners, event: SidecarEvent, raw: &str) -> bool
 
 fn resolve_sidecar_path() -> Result<PathBuf> {
     // 1. Environment variable override
-    if let Ok(path) = std::env::var("HELMOR_SIDECAR_PATH") {
+    if let Ok(path) = std::env::var("VEXWING_SIDECAR_PATH") {
         let p = PathBuf::from(path);
         if p.is_file() {
             return Ok(p);
@@ -718,16 +718,16 @@ fn resolve_sidecar_path() -> Result<PathBuf> {
 
     // 3. Production: compiled binary placed by Tauri externalBin.
     //    Tauri puts external binaries next to the main executable
-    //    (e.g. Vexwing.app/Contents/MacOS/helmor-sidecar on macOS,
-    //     C:\Program Files\Vexwing\helmor-sidecar.exe on Windows).
+    //    (e.g. Vexwing.app/Contents/MacOS/vexwing-sidecar on macOS,
+    //     C:\Program Files\Vexwing\vexwing-sidecar.exe on Windows).
     if let Ok(exe) = std::env::current_exe() {
         if let Some(exe_dir) = exe.parent() {
             // Windows: Tauri CLI emits externalBins with the same .exe suffix
             // as the parent Vexwing binary. On Unix, no extension.
             let binary_name = if cfg!(windows) {
-                "helmor-sidecar.exe"
+                "vexwing-sidecar.exe"
             } else {
-                "helmor-sidecar"
+                "vexwing-sidecar"
             };
             let binary = exe_dir.join(binary_name);
             if binary.is_file() {
@@ -736,7 +736,7 @@ fn resolve_sidecar_path() -> Result<PathBuf> {
         }
     }
 
-    bail!("Sidecar not found. In dev, ensure sidecar/src/index.ts exists. Set HELMOR_SIDECAR_PATH to override.")
+    bail!("Sidecar not found. In dev, ensure sidecar/src/index.ts exists. Set VEXWING_SIDECAR_PATH to override.")
 }
 
 #[cfg(test)]

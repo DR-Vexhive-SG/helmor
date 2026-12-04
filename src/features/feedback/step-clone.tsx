@@ -8,7 +8,7 @@ import { cloneRepositoryFromUrl, forkVexwingUpstream } from "@/lib/api";
 import { I18nText, useI18n } from "@/lib/i18n";
 import { describeUnknownError } from "@/lib/workspace-helpers";
 
-import { HELMOR_UPSTREAM_SLUG } from "./constants";
+import { VEXWING_UPSTREAM_SLUG } from "./constants";
 
 type ClonePhase = "idle" | "forking" | "picking" | "cloning";
 
@@ -107,7 +107,7 @@ export function StepClone({
 							strokeWidth={2.1}
 						/>
 						<span className="text-muted-foreground">
-							<I18nText source="forking" /> {HELMOR_UPSTREAM_SLUG}{" "}
+							<I18nText source="forking" /> {VEXWING_UPSTREAM_SLUG}{" "}
 							<I18nText source="githubAccount" />
 						</span>
 					</>

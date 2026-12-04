@@ -14,7 +14,7 @@ import {
 	XCircleFillIcon,
 } from "@primer/octicons-react";
 import { Pin } from "lucide-react";
-import helmorLogo from "@/assets/helmor-logo-light.png";
+import vexwingLogo from "@/assets/vexwing-logo-light.png";
 import {
 	Avatar,
 	AvatarBadge,
@@ -193,7 +193,7 @@ export function WorkspaceAvatarUI({
 				className,
 			)}
 		>
-			<AvatarImage src={helmorLogo} alt="" className="object-contain" />
+			<AvatarImage src={vexwingLogo} alt="" className="object-contain" />
 			<AvatarFallback
 				delayMs={0}
 				className={cn(

@@ -1,4 +1,4 @@
-import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/vexwing-logo-animated";
 import { Button } from "@/components/ui/button";
 import { I18nText } from "@/lib/i18n";
 import { confirmCompanionPairing } from "@/lib/ipc";

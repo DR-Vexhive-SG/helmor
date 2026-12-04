@@ -56,7 +56,7 @@ pub async fn fetch_provider_models(
 // token never passes through Vexwing. Mirrors the agent-login terminal
 // plumbing (same ScriptProcessManager, per-instance script type).
 
-const KEYCHAIN_REPO_ID: &str = "__helmor_keychain__";
+const KEYCHAIN_REPO_ID: &str = "__vexwing_keychain__";
 
 fn keychain_script_type(instance_id: &str) -> String {
     format!("keychain-store:{instance_id}")

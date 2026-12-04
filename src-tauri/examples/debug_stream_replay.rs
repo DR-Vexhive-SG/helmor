@@ -1,8 +1,8 @@
 //! Debug: replay a stream fixture and dump every Full emission's part list.
 //! Usage: cargo run --example debug_stream_replay -- <fixture.jsonl> [--all]
 
-use helmor_lib::pipeline::{MessagePipeline, PipelineEmit};
 use serde_json::Value;
+use vexwing_lib::pipeline::{MessagePipeline, PipelineEmit};
 
 fn part_brief(p: &Value) -> String {
     let t = p.get("type").and_then(Value::as_str).unwrap_or("?");
@@ -45,7 +45,7 @@ fn part_brief(p: &Value) -> String {
     }
 }
 
-fn dump(label: &str, msgs: &[helmor_lib::pipeline::types::ThreadMessageLike]) {
+fn dump(label: &str, msgs: &[vexwing_lib::pipeline::types::ThreadMessageLike]) {
     println!("== {label}");
     for m in msgs {
         let v = serde_json::to_value(m).unwrap();

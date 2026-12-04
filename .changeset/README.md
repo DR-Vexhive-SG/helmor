@@ -1,6 +1,6 @@
 # Changesets
 
-Always use `.agents/skills/helmor-release/` to create release metadata.
+Always use `.agents/skills/vexwing-release/` to create release metadata.
 
 Do not run `bun run changeset` directly for normal PR work.
 

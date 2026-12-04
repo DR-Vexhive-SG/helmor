@@ -49,7 +49,7 @@ import {
 } from "@/lib/notification-sound";
 import {
 	agentModelSectionsQueryOptions,
-	helmorQueryKeys,
+	vexwingQueryKeys,
 	repositoriesQueryOptions,
 } from "@/lib/query-client";
 import type {
@@ -648,7 +648,7 @@ export const SettingsDialog = memo(function SettingsDialog({
 									}
 									onRepoSettingsChanged={() => {
 										void queryClient.invalidateQueries({
-											queryKey: helmorQueryKeys.repositories,
+											queryKey: vexwingQueryKeys.repositories,
 										});
 										requestSidebarReconcile(queryClient);
 										// Invalidate all workspace detail caches so
@@ -660,7 +660,7 @@ export const SettingsDialog = memo(function SettingsDialog({
 									onRepoDeleted={() => {
 										setActiveSection("general");
 										void queryClient.invalidateQueries({
-											queryKey: helmorQueryKeys.repositories,
+											queryKey: vexwingQueryKeys.repositories,
 										});
 										requestSidebarReconcile(queryClient);
 									}}

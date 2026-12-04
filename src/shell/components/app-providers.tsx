@@ -8,7 +8,7 @@ import type { SettingsSection } from "@/features/settings";
 import { SettingsDialog } from "@/features/settings";
 import { I18nText } from "@/lib/i18n";
 import { getPendingPairingToken } from "@/lib/ipc";
-import { helmorQueryPersister, QUERY_CACHE_BUSTER } from "@/lib/query-client";
+import { vexwingQueryPersister, QUERY_CACHE_BUSTER } from "@/lib/query-client";
 import { SettingsContext } from "@/lib/settings";
 import { isQuickPanelWindow } from "@/lib/window-role";
 import { router } from "@/router";
@@ -77,7 +77,7 @@ export function AppProviders({
 			<PersistQueryClientProvider
 				client={queryClient}
 				persistOptions={{
-					persister: helmorQueryPersister,
+					persister: vexwingQueryPersister,
 					buster: QUERY_CACHE_BUSTER,
 				}}
 			>

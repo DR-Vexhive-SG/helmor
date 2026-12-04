@@ -25,8 +25,8 @@
  *
  * Programmatic readback:
  *
- *   window.__HELMOR_PROFILER__.summary()  // sorted by total mount+update ms
- *   window.__HELMOR_PROFILER__.clear()    // reset between scenarios
+ *   window.__VEXWING_PROFILER__.summary()  // sorted by total mount+update ms
+ *   window.__VEXWING_PROFILER__.clear()    // reset between scenarios
  */
 
 import { Profiler, type ProfilerOnRenderCallback, type ReactNode } from "react";
@@ -98,7 +98,7 @@ const onRender: ProfilerOnRenderCallback = (
 
 declare global {
 	interface Window {
-		__HELMOR_PROFILER__?: {
+		__VEXWING_PROFILER__?: {
 			enabled: () => boolean;
 			summary: () => ProfilerAggregate[];
 			clear: () => void;
@@ -117,7 +117,7 @@ export function clearProfilerSummary(): void {
 }
 
 if (typeof window !== "undefined" && isEnabled()) {
-	window.__HELMOR_PROFILER__ = {
+	window.__VEXWING_PROFILER__ = {
 		enabled: () => true,
 		summary: getProfilerSummary,
 		clear: clearProfilerSummary,

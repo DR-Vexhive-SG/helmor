@@ -14,12 +14,12 @@
 //! inside Vexwing are pointed at them by the system prompt instead of
 //! getting a command cheat-sheet baked into every turn's preamble.
 //!
-//! Command strings in the examples use the literal name `helmor`.
+//! Command strings in the examples use the literal name `vexwing`.
 //! That's the right copy for release users (the binary on their PATH
-//! IS `helmor`). Dev users invoke the CLI through an absolute path
+//! IS `vexwing`). Dev users invoke the CLI through an absolute path
 //! handed to them by Vexwing's system prompt, and the prompt's trust
 //! signal already tells the agent to call its path verbatim — so we
-//! intentionally don't try to runtime-rewrite `helmor` to the dev
+//! intentionally don't try to runtime-rewrite `vexwing` to the dev
 //! binary name inside these strings.
 
 use clap::{Args, Parser, Subcommand, ValueEnum};
@@ -29,92 +29,92 @@ use clap::{Args, Parser, Subcommand, ValueEnum};
 // subcommand's `--help`)
 // ---------------------------------------------------------------------------
 
-const EXAMPLES_WORKSPACE_NEW: &str = "EXAMPLES (substitute `helmor` with the binary name in the Usage line above if it differs):
+const EXAMPLES_WORKSPACE_NEW: &str = "EXAMPLES (substitute `vexwing` with the binary name in the Usage line above if it differs):
     # Create a workspace on a repo by name (matches the repo column in `workspace list`)
-    helmor workspace new --repo dohooo/hello
+    vexwing workspace new --repo dohooo/hello
 
     # Repo argument also accepts a UUID
-    helmor workspace new --repo 7f3e9b2a-1234-5678-90ab-cdef12345678
+    vexwing workspace new --repo 7f3e9b2a-1234-5678-90ab-cdef12345678
 
     # Pre-stage a prompt into the new workspace's session without sending
-    NEW_WS_ID=$(helmor workspace new --repo dohooo/hello --json | jq -r .id)
-    helmor send --workspace \"$NEW_WS_ID\" --plan 'Analyse the routing layer and propose a refactor.'";
+    NEW_WS_ID=$(vexwing workspace new --repo dohooo/hello --json | jq -r .id)
+    vexwing send --workspace \"$NEW_WS_ID\" --plan 'Analyse the routing layer and propose a refactor.'";
 
 const EXAMPLES_WORKSPACE_LIST: &str =
-    "EXAMPLES (substitute `helmor` with the binary name in the Usage line above if it differs):
+    "EXAMPLES (substitute `vexwing` with the binary name in the Usage line above if it differs):
     # All active workspaces, grouped by status
-    helmor workspace list
+    vexwing workspace list
 
     # Machine-readable form (for scripting / agent piping)
-    helmor workspace list --json
+    vexwing workspace list --json
 
     # Just the ones in a single repo
-    helmor workspace list --repo dohooo/hello
+    vexwing workspace list --repo dohooo/hello
 
     # Filter by status group
-    helmor workspace list --status review";
+    vexwing workspace list --status review";
 
 const EXAMPLES_WORKSPACE_RUN_ACTION: &str =
-    "EXAMPLES (substitute `helmor` with the binary name in the Usage line above if it differs):
+    "EXAMPLES (substitute `vexwing` with the binary name in the Usage line above if it differs):
     # Dispatch an agent-driven 'commit + push' run against a workspace
-    helmor workspace run-action dohooo/hello/feature-x commit-and-push
+    vexwing workspace run-action dohooo/hello/feature-x commit-and-push
 
     # Same shape with a workspace UUID
-    helmor workspace run-action 7f3e9b2a-1234-5678-90ab-cdef12345678 create-pr
+    vexwing workspace run-action 7f3e9b2a-1234-5678-90ab-cdef12345678 create-pr
 
     # Other agent-dispatched flows
-    helmor workspace run-action <ref> fix-errors
-    helmor workspace run-action <ref> resolve-conflicts
+    vexwing workspace run-action <ref> fix-errors
+    vexwing workspace run-action <ref> resolve-conflicts
 
     # Inline flows (no agent involved; run synchronously)
-    helmor workspace run-action <ref> merge-pr
-    helmor workspace run-action <ref> pull-latest";
+    vexwing workspace run-action <ref> merge-pr
+    vexwing workspace run-action <ref> pull-latest";
 
 const EXAMPLES_SESSION_SEARCH: &str =
-    "EXAMPLES (substitute `helmor` with the binary name in the Usage line above if it differs):
+    "EXAMPLES (substitute `vexwing` with the binary name in the Usage line above if it differs):
     # Find sessions whose title or messages mention 'auth'
-    helmor session search --query auth
+    vexwing session search --query auth
 
     # Restrict to one repo
-    helmor session search --query auth --repo dohooo/hello
+    vexwing session search --query auth --repo dohooo/hello
 
     # Status-only filter (no keyword needed)
-    helmor session search --status streaming
+    vexwing session search --status streaming
 
     # Include archived workspaces
-    helmor session search --query auth --include-archived --json";
+    vexwing session search --query auth --include-archived --json";
 
 const EXAMPLES_SESSION_GET_MESSAGES: &str =
-    "EXAMPLES (substitute `helmor` with the binary name in the Usage line above if it differs):
+    "EXAMPLES (substitute `vexwing` with the binary name in the Usage line above if it differs):
     # Last 5 messages of a session (default window)
-    helmor session get-messages 7f3e9b2a-1234-5678-90ab-cdef12345678
+    vexwing session get-messages 7f3e9b2a-1234-5678-90ab-cdef12345678
 
     # Wider tail window
-    helmor session get-messages <session-id> --limit 20
+    vexwing session get-messages <session-id> --limit 20
 
     # Oldest messages first (good for reading another agent's plan)
-    helmor session get-messages <session-id> --position head --limit 10
+    vexwing session get-messages <session-id> --position head --limit 10
 
     # Truncate long messages to 300 chars from the end
-    helmor session get-messages <session-id> --body-limit 300 --body-position end";
+    vexwing session get-messages <session-id> --body-limit 300 --body-position end";
 
 const EXAMPLES_SEND: &str =
-    "EXAMPLES (substitute `helmor` with the binary name in the Usage line above if it differs):
+    "EXAMPLES (substitute `vexwing` with the binary name in the Usage line above if it differs):
     # Send a prompt to a workspace's active session (sends immediately)
-    helmor send --workspace dohooo/hello/feature-x 'Add a test for the parser edge case.'
+    vexwing send --workspace dohooo/hello/feature-x 'Add a test for the parser edge case.'
 
     # Target a specific session by UUID
-    helmor send --workspace <ws-ref> --session <session-id> 'Continue from where you left off.'
+    vexwing send --workspace <ws-ref> --session <session-id> 'Continue from where you left off.'
 
     # Plan mode (shortcut for --permission-mode plan)
-    helmor send --workspace <ws-ref> --plan 'Sketch the refactor before changing anything.'
+    vexwing send --workspace <ws-ref> --plan 'Sketch the refactor before changing anything.'
 
     # Read the prompt body from stdin (useful for long / piped prompts)
-    cat prompt.md | helmor send --workspace <ws-ref> -";
+    cat prompt.md | vexwing send --workspace <ws-ref> -";
 
 #[derive(Parser)]
 #[command(
-    name = "helmor",
+    name = "vexwing",
     version,
     about = "Vexwing workspace, session, and agent CLI",
     long_about = "Remote-control Vexwing from the terminal. Works against the same SQLite \
@@ -130,7 +130,7 @@ pub struct Cli {
     #[arg(long, global = true)]
     pub quiet: bool,
 
-    /// Override the data directory (default: ~/helmor or ~/helmor-dev).
+    /// Override the data directory (default: ~/vexwing or ~/vexwing-dev).
     #[arg(long, global = true, value_name = "DIR")]
     pub data_dir: Option<String>,
 
@@ -200,7 +200,7 @@ pub enum Commands {
     Mcp,
     /// Internal: receive an agent hook callback (invoked by agent CLIs, not
     /// users). Reads the hook payload from stdin; the owning terminal session
-    /// is passed via the HELMOR_TERMINAL_SESSION_ID env var.
+    /// is passed via the VEXWING_TERMINAL_SESSION_ID env var.
     #[command(hide = true)]
     TerminalHook {
         /// Agent kind: claude / codex.
@@ -281,7 +281,7 @@ pub enum RepoAction {
         #[arg(name = "ref")]
         repo_ref: String,
         /// Optional workspace_id — scripts resolve from that workspace's
-        /// `helmor.json` when present.
+        /// `vexwing.json` when present.
         #[arg(long)]
         workspace: Option<String>,
     },

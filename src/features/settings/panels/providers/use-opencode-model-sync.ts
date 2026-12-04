@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
 import type { AgentLoginStatusResult } from "@/lib/api";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import {
 	OPENCODE_CACHE_VERSION,
 	type OpencodeCachedModel,
@@ -67,13 +67,13 @@ export function useSlugProviderModelSync(
 				updateSettings({ [adapter.settingsKey]: { ...current, ...patch } }),
 			);
 			queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.agentModelSections,
+				queryKey: vexwingQueryKeys.agentModelSections,
 			});
 			// Flip the provider's flag in the login-status cache directly so its
 			// Ready badge updates the instant the sync lands — invalidating would
 			// re-run the slow claude/codex CLI checks bundled in the same command.
 			queryClient.setQueryData<AgentLoginStatusResult>(
-				helmorQueryKeys.agentLoginStatus,
+				vexwingQueryKeys.agentLoginStatus,
 				(old) =>
 					old ? { ...old, [adapter.provider]: cached.length > 0 } : old,
 			);

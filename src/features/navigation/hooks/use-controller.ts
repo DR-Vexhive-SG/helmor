@@ -33,7 +33,7 @@ import { extractError, isRecoverableByPurge } from "@/lib/errors";
 import { formatSource, translateSource } from "@/lib/i18n";
 import {
 	archivedWorkspacesQueryOptions,
-	helmorQueryKeys,
+	vexwingQueryKeys,
 	repositoriesQueryOptions,
 	sessionThreadMessagesQueryOptions,
 	workspaceDetailQueryOptions,
@@ -367,7 +367,7 @@ export function useWorkspacesSidebarController({
 			if (payload.origin === "autoAfterMerge") {
 				requestSidebarReconcile(queryClient);
 				void queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.archivedWorkspaces,
+					queryKey: vexwingQueryKeys.archivedWorkspaces,
 				});
 				return;
 			}
@@ -575,7 +575,7 @@ export function useWorkspacesSidebarController({
 		// what wires the loadedGroups / loadedArchived return values.
 		requestSidebarReconcile(queryClient);
 		await queryClient.invalidateQueries({
-			queryKey: helmorQueryKeys.repositories,
+			queryKey: vexwingQueryKeys.repositories,
 		});
 
 		const [loadedGroups, loadedArchived] = await Promise.all([
@@ -593,10 +593,10 @@ export function useWorkspacesSidebarController({
 		async (workspaceId: string, opts?: { skipSidebarFlush?: boolean }) => {
 			await Promise.all([
 				queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+					queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 				}),
 				queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceSessions(workspaceId),
+					queryKey: vexwingQueryKeys.workspaceSessions(workspaceId),
 				}),
 			]);
 			if (!opts?.skipSidebarFlush) {
@@ -619,20 +619,20 @@ export function useWorkspacesSidebarController({
 	const handleMarkWorkspaceUnread = useCallback(
 		(workspaceId: string) => {
 			const previousGroups = queryClient.getQueryData(
-				helmorQueryKeys.workspaceGroups,
+				vexwingQueryKeys.workspaceGroups,
 			);
 			const previousArchived = queryClient.getQueryData(
-				helmorQueryKeys.archivedWorkspaces,
+				vexwingQueryKeys.archivedWorkspaces,
 			);
 			const previousDetail = queryClient.getQueryData(
-				helmorQueryKeys.workspaceDetail(workspaceId),
+				vexwingQueryKeys.workspaceDetail(workspaceId),
 			);
 
 			// Optimistic flash of the red dot. The backend sets
 			// `workspaces.unread = 1` directly without touching sessions, so
 			// mirror that here: flip `workspaceUnread` + `hasUnread`, leave
 			// `unreadSessionCount` alone. The post-IPC invalidation backfills.
-			queryClient.setQueryData(helmorQueryKeys.workspaceGroups, (current) =>
+			queryClient.setQueryData(vexwingQueryKeys.workspaceGroups, (current) =>
 				Array.isArray(current)
 					? (current as typeof groups).map((group) => ({
 							...group,
@@ -644,7 +644,7 @@ export function useWorkspacesSidebarController({
 						}))
 					: current,
 			);
-			queryClient.setQueryData(helmorQueryKeys.archivedWorkspaces, (current) =>
+			queryClient.setQueryData(vexwingQueryKeys.archivedWorkspaces, (current) =>
 				Array.isArray(current)
 					? (current as typeof archivedSummaries).map((summary) =>
 							summary.id === workspaceId
@@ -654,7 +654,7 @@ export function useWorkspacesSidebarController({
 					: current,
 			);
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceDetail(workspaceId),
+				vexwingQueryKeys.workspaceDetail(workspaceId),
 				(current) =>
 					current
 						? {
@@ -673,15 +673,15 @@ export function useWorkspacesSidebarController({
 				)
 				.catch((error) => {
 					queryClient.setQueryData(
-						helmorQueryKeys.workspaceGroups,
+						vexwingQueryKeys.workspaceGroups,
 						previousGroups,
 					);
 					queryClient.setQueryData(
-						helmorQueryKeys.archivedWorkspaces,
+						vexwingQueryKeys.archivedWorkspaces,
 						previousArchived,
 					);
 					queryClient.setQueryData(
-						helmorQueryKeys.workspaceDetail(workspaceId),
+						vexwingQueryKeys.workspaceDetail(workspaceId),
 						previousDetail,
 					);
 					pushWorkspaceToast(
@@ -702,7 +702,7 @@ export function useWorkspacesSidebarController({
 			// pin/unpin move (the row migrates between Pinned and its status
 			// group).
 			const releaseSidebar = holdSidebarMutation(queryClient);
-			queryClient.setQueryData(helmorQueryKeys.workspaceGroups, (current) => {
+			queryClient.setQueryData(vexwingQueryKeys.workspaceGroups, (current) => {
 				if (!Array.isArray(current)) {
 					return current;
 				}
@@ -811,7 +811,7 @@ export function useWorkspacesSidebarController({
 			// / mount / another mutation) reconciles `repos.display_order` to
 			// the canonical sparse values; the relative order is identical.
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceGroups,
+				vexwingQueryKeys.workspaceGroups,
 				(current: WorkspaceGroup[] | undefined) =>
 					applyRepoReorder(current, repoId, beforeRepoId),
 			);
@@ -820,7 +820,7 @@ export function useWorkspacesSidebarController({
 				await moveRepositoryInSidebar(repoId, beforeRepoId);
 			} catch (error) {
 				void queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceGroups,
+					queryKey: vexwingQueryKeys.workspaceGroups,
 				});
 				pushWorkspaceToast(
 					describeUnknownError(
@@ -840,7 +840,7 @@ export function useWorkspacesSidebarController({
 			beforeWorkspaceId: string | null,
 		) => {
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceGroups,
+				vexwingQueryKeys.workspaceGroups,
 				(current: WorkspaceGroup[] | undefined) =>
 					reorderWorkspaceInSidebar(
 						current,
@@ -866,7 +866,7 @@ export function useWorkspacesSidebarController({
 				});
 			} catch (error) {
 				void queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceGroups,
+					queryKey: vexwingQueryKeys.workspaceGroups,
 				});
 				pushWorkspaceToast(
 					describeUnknownError(
@@ -942,7 +942,7 @@ export function useWorkspacesSidebarController({
 				return next;
 			});
 			queryClient.setQueryData<WorkspaceDetail | null>(
-				helmorQueryKeys.workspaceDetail(prepareResponse.workspaceId),
+				vexwingQueryKeys.workspaceDetail(prepareResponse.workspaceId),
 				() => ({
 					...createOptimisticCreatingWorkspaceDetail(
 						preparedRow,
@@ -968,7 +968,7 @@ export function useWorkspacesSidebarController({
 				}),
 			);
 			queryClient.setQueryData<WorkspaceSessionSummary[]>(
-				helmorQueryKeys.workspaceSessions(prepareResponse.workspaceId),
+				vexwingQueryKeys.workspaceSessions(prepareResponse.workspaceId),
 				[preparedSession],
 			);
 			// Empty thread array — the panel renders the final "nothing here
@@ -976,7 +976,7 @@ export function useWorkspacesSidebarController({
 			// the cold placeholder.
 			queryClient.setQueryData(
 				[
-					...helmorQueryKeys.sessionMessages(prepareResponse.initialSessionId),
+					...vexwingQueryKeys.sessionMessages(prepareResponse.initialSessionId),
 					"thread",
 				],
 				[],
@@ -984,7 +984,7 @@ export function useWorkspacesSidebarController({
 			// Real repo scripts delivered by Phase 1 — the EmptyState shows
 			// the correct "missing script" button count immediately.
 			queryClient.setQueryData(
-				helmorQueryKeys.repoScripts(repoId, prepareResponse.workspaceId),
+				vexwingQueryKeys.repoScripts(repoId, prepareResponse.workspaceId),
 				prepareResponse.repoScripts,
 			);
 			// Seed git + PR statuses so the inspector's Actions section
@@ -997,7 +997,7 @@ export function useWorkspacesSidebarController({
 			// `get_workspace_git_action_status` and
 			// `get_workspace_forge_action_status` — keep them in sync.
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceGitActionStatus(prepareResponse.workspaceId),
+				vexwingQueryKeys.workspaceGitActionStatus(prepareResponse.workspaceId),
 				{
 					uncommittedCount: 0,
 					conflictCount: 0,
@@ -1010,11 +1010,11 @@ export function useWorkspacesSidebarController({
 				},
 			);
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceChangeRequest(prepareResponse.workspaceId),
+				vexwingQueryKeys.workspaceChangeRequest(prepareResponse.workspaceId),
 				null,
 			);
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceForgeActionStatus(prepareResponse.workspaceId),
+				vexwingQueryKeys.workspaceForgeActionStatus(prepareResponse.workspaceId),
 				{
 					changeRequest: null,
 					reviewDecision: null,
@@ -1034,7 +1034,7 @@ export function useWorkspacesSidebarController({
 			finalizeWorkspaceFromRepo(prepareResponse.workspaceId)
 				.then((finalized) => {
 					queryClient.setQueryData<WorkspaceDetail | null>(
-						helmorQueryKeys.workspaceDetail(prepareResponse.workspaceId),
+						vexwingQueryKeys.workspaceDetail(prepareResponse.workspaceId),
 						(current) =>
 							current ? { ...current, state: finalized.finalState } : current,
 					);
@@ -1055,17 +1055,17 @@ export function useWorkspacesSidebarController({
 						return next;
 					});
 					void queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.workspaceDetail(
+						queryKey: vexwingQueryKeys.workspaceDetail(
 							prepareResponse.workspaceId,
 						),
 					});
-					// Phase 1 probed helmor.json at the source repo root, which
+					// Phase 1 probed vexwing.json at the source repo root, which
 					// matches the worktree for a fresh clone. If the user had
-					// uncommitted local edits to helmor.json the two can
+					// uncommitted local edits to vexwing.json the two can
 					// diverge — invalidate so the canonical worktree-side
 					// probe runs once the dir exists.
 					void queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.repoScripts(
+						queryKey: vexwingQueryKeys.repoScripts(
 							repoId,
 							prepareResponse.workspaceId,
 						),
@@ -1077,7 +1077,7 @@ export function useWorkspacesSidebarController({
 					// any divergence — e.g. a setup script that edited
 					// files — shows up promptly).
 					void queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.workspaceGitActionStatus(
+						queryKey: vexwingQueryKeys.workspaceGitActionStatus(
 							prepareResponse.workspaceId,
 						),
 					});
@@ -1097,20 +1097,20 @@ export function useWorkspacesSidebarController({
 						return next;
 					});
 					queryClient.removeQueries({
-						queryKey: helmorQueryKeys.workspaceDetail(
+						queryKey: vexwingQueryKeys.workspaceDetail(
 							prepareResponse.workspaceId,
 						),
 						exact: true,
 					});
 					queryClient.removeQueries({
-						queryKey: helmorQueryKeys.workspaceSessions(
+						queryKey: vexwingQueryKeys.workspaceSessions(
 							prepareResponse.workspaceId,
 						),
 						exact: true,
 					});
 					queryClient.removeQueries({
 						queryKey: [
-							...helmorQueryKeys.sessionMessages(
+							...vexwingQueryKeys.sessionMessages(
 								prepareResponse.initialSessionId,
 							),
 							"thread",
@@ -1118,32 +1118,32 @@ export function useWorkspacesSidebarController({
 						exact: true,
 					});
 					queryClient.removeQueries({
-						queryKey: helmorQueryKeys.repoScripts(
+						queryKey: vexwingQueryKeys.repoScripts(
 							repoId,
 							prepareResponse.workspaceId,
 						),
 						exact: true,
 					});
 					queryClient.removeQueries({
-						queryKey: helmorQueryKeys.workspaceGitActionStatus(
+						queryKey: vexwingQueryKeys.workspaceGitActionStatus(
 							prepareResponse.workspaceId,
 						),
 						exact: true,
 					});
 					queryClient.removeQueries({
-						queryKey: helmorQueryKeys.workspaceChangeRequest(
+						queryKey: vexwingQueryKeys.workspaceChangeRequest(
 							prepareResponse.workspaceId,
 						),
 						exact: true,
 					});
 					queryClient.removeQueries({
-						queryKey: helmorQueryKeys.workspaceForge(
+						queryKey: vexwingQueryKeys.workspaceForge(
 							prepareResponse.workspaceId,
 						),
 						exact: true,
 					});
 					queryClient.removeQueries({
-						queryKey: helmorQueryKeys.workspaceForgeActionStatus(
+						queryKey: vexwingQueryKeys.workspaceForgeActionStatus(
 							prepareResponse.workspaceId,
 						),
 						exact: true,
@@ -1290,13 +1290,13 @@ export function useWorkspacesSidebarController({
 				return next;
 			});
 			const previousGroups = queryClient.getQueryData(
-				helmorQueryKeys.workspaceGroups,
+				vexwingQueryKeys.workspaceGroups,
 			);
 			const previousArchived = queryClient.getQueryData(
-				helmorQueryKeys.archivedWorkspaces,
+				vexwingQueryKeys.archivedWorkspaces,
 			);
 
-			queryClient.setQueryData(helmorQueryKeys.workspaceGroups, (current) =>
+			queryClient.setQueryData(vexwingQueryKeys.workspaceGroups, (current) =>
 				Array.isArray(current)
 					? (current as typeof groups).map((group) => ({
 							...group,
@@ -1304,7 +1304,7 @@ export function useWorkspacesSidebarController({
 						}))
 					: current,
 			);
-			queryClient.setQueryData(helmorQueryKeys.archivedWorkspaces, (current) =>
+			queryClient.setQueryData(vexwingQueryKeys.archivedWorkspaces, (current) =>
 				Array.isArray(current)
 					? (current as typeof archivedSummaries).filter(
 							(summary) => summary.id !== workspaceId,
@@ -1316,7 +1316,7 @@ export function useWorkspacesSidebarController({
 				// Pick the neighbour so virtualizer doesn't fling to the top.
 				const optimisticGroups =
 					(queryClient.getQueryData(
-						helmorQueryKeys.workspaceGroups,
+						vexwingQueryKeys.workspaceGroups,
 					) as typeof groups) ?? [];
 				const nextArchivedRows = archivedRows.filter(
 					(row) => row.id !== workspaceId,
@@ -1338,11 +1338,11 @@ export function useWorkspacesSidebarController({
 			void permanentlyDeleteWorkspace(workspaceId)
 				.catch((error) => {
 					queryClient.setQueryData(
-						helmorQueryKeys.workspaceGroups,
+						vexwingQueryKeys.workspaceGroups,
 						previousGroups,
 					);
 					queryClient.setQueryData(
-						helmorQueryKeys.archivedWorkspaces,
+						vexwingQueryKeys.archivedWorkspaces,
 						previousArchived,
 					);
 					if (wasSelected) {
@@ -1457,7 +1457,7 @@ export function useWorkspacesSidebarController({
 				}
 
 				const previousGroups =
-					queryClient.getQueryData(helmorQueryKeys.workspaceGroups) ?? groups;
+					queryClient.getQueryData(vexwingQueryKeys.workspaceGroups) ?? groups;
 
 				const moved = {
 					row: null as WorkspaceRow | null,
@@ -1524,7 +1524,7 @@ export function useWorkspacesSidebarController({
 				// fires (see listener effect) or the .catch path rolls back.
 				archiveGate.begin(workspaceId);
 				queryClient.setQueryData(
-					helmorQueryKeys.workspaceGroups,
+					vexwingQueryKeys.workspaceGroups,
 					optimisticGroups,
 				);
 
@@ -1621,10 +1621,10 @@ export function useWorkspacesSidebarController({
 			const releaseSidebar = holdSidebarMutation(queryClient);
 
 			const previousGroups = queryClient.getQueryData(
-				helmorQueryKeys.workspaceGroups,
+				vexwingQueryKeys.workspaceGroups,
 			);
 			const previousArchived = queryClient.getQueryData(
-				helmorQueryKeys.archivedWorkspaces,
+				vexwingQueryKeys.archivedWorkspaces,
 			);
 
 			const archivedSummary = Array.isArray(previousArchived)
@@ -1655,7 +1655,7 @@ export function useWorkspacesSidebarController({
 				return;
 			}
 
-			queryClient.setQueryData(helmorQueryKeys.archivedWorkspaces, (current) =>
+			queryClient.setQueryData(vexwingQueryKeys.archivedWorkspaces, (current) =>
 				Array.isArray(current)
 					? (current as typeof archivedSummaries).filter(
 							(summary) => summary.id !== workspaceId,
@@ -1676,7 +1676,7 @@ export function useWorkspacesSidebarController({
 			// will place it — avoids the reorder flicker we'd get from a naive
 			// prepend or a createdAt-only sort. The archived summary carries
 			// `displayOrder`, which restore_workspace_impl does NOT reset.
-			queryClient.setQueryData(helmorQueryKeys.workspaceGroups, (current) =>
+			queryClient.setQueryData(vexwingQueryKeys.workspaceGroups, (current) =>
 				Array.isArray(current)
 					? (current as typeof groups).map((group) =>
 							group.id === targetGroupId
@@ -1706,10 +1706,10 @@ export function useWorkspacesSidebarController({
 				.then(async (response) => {
 					await Promise.all([
 						queryClient.invalidateQueries({
-							queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+							queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 						}),
 						queryClient.invalidateQueries({
-							queryKey: helmorQueryKeys.workspaceSessions(workspaceId),
+							queryKey: vexwingQueryKeys.workspaceSessions(workspaceId),
 						}),
 					]);
 					prefetchWorkspace(workspaceId);
@@ -1721,11 +1721,11 @@ export function useWorkspacesSidebarController({
 				})
 				.catch((error) => {
 					queryClient.setQueryData(
-						helmorQueryKeys.workspaceGroups,
+						vexwingQueryKeys.workspaceGroups,
 						previousGroups,
 					);
 					queryClient.setQueryData(
-						helmorQueryKeys.archivedWorkspaces,
+						vexwingQueryKeys.archivedWorkspaces,
 						previousArchived,
 					);
 					pushPermanentDeleteRecoveryToast(

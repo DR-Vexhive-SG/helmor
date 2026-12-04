@@ -7,7 +7,7 @@ import {
 	subscribeUiMutations,
 	type UiMutationEvent,
 } from "@/lib/api";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { requestSidebarReconcile } from "@/lib/sidebar-mutation-gate";
 
 type Options = {
@@ -51,24 +51,24 @@ function handleUiMutation(
 		case "workspaceChanged":
 			requestSidebarReconcile(queryClient);
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceDetail(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceDetail(event.workspaceId),
 			});
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceLinkedDirectories(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceLinkedDirectories(event.workspaceId),
 			});
 			return;
 		case "sessionListChanged":
 			requestSidebarReconcile(queryClient);
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceDetail(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceDetail(event.workspaceId),
 			});
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceSessions(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceSessions(event.workspaceId),
 			});
 			return;
 		case "contextUsageChanged":
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.sessionContextUsage(event.sessionId),
+				queryKey: vexwingQueryKeys.sessionContextUsage(event.sessionId),
 			});
 			void queryClient.invalidateQueries({
 				predicate: (query) =>
@@ -78,17 +78,17 @@ function handleUiMutation(
 			return;
 		case "codexGoalChanged":
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.sessionCodexGoal(event.sessionId),
+				queryKey: vexwingQueryKeys.sessionCodexGoal(event.sessionId),
 			});
 			return;
 		case "sessionPlanChanged":
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.sessionPlanState(event.sessionId),
+				queryKey: vexwingQueryKeys.sessionPlanState(event.sessionId),
 			});
 			return;
 		case "sessionMessagesAppended":
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.sessionMessages(event.sessionId),
+				queryKey: vexwingQueryKeys.sessionMessages(event.sessionId),
 			});
 			return;
 		case "sessionTurnPersisted": {
@@ -111,14 +111,14 @@ function handleUiMutation(
 			// no observers anyway, and a late event for the on-screen session
 			// must not flash it. The next mount refetches.
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.sessionMessages(event.sessionId),
+				queryKey: vexwingQueryKeys.sessionMessages(event.sessionId),
 				refetchType: "none",
 			});
 			return;
 		}
 		case "workspaceFilesChanged":
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceGitActionStatus(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceGitActionStatus(event.workspaceId),
 			});
 			invalidateAllWorkspaceChanges(queryClient);
 			return;
@@ -129,19 +129,19 @@ function handleUiMutation(
 			// happens when the hold releases.
 			requestSidebarReconcile(queryClient);
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceDetail(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceDetail(event.workspaceId),
 			});
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceGitActionStatus(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceGitActionStatus(event.workspaceId),
 			});
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceForgeActionStatus(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceForgeActionStatus(event.workspaceId),
 			});
 			invalidateAllWorkspaceChanges(queryClient);
 			return;
 		case "workspaceForgeChanged":
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceForge(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceForge(event.workspaceId),
 			});
 			// Auth verdicts are per (host, login) and shared repo-wide:
 			// when one workspace flips to unauthenticated, siblings on the
@@ -156,24 +156,24 @@ function handleUiMutation(
 			// Per-account roster (Settings → Account) re-renders too, since
 			// auth flips can mean a new login appeared / disappeared.
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.forgeAccountsAll,
+				queryKey: vexwingQueryKeys.forgeAccountsAll,
 			});
 			return;
 		case "workspaceChangeRequestChanged":
 			requestSidebarReconcile(queryClient);
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceDetail(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceDetail(event.workspaceId),
 			});
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceChangeRequest(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceChangeRequest(event.workspaceId),
 			});
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceForgeActionStatus(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceForgeActionStatus(event.workspaceId),
 			});
 			return;
 		case "repositoryListChanged":
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.repositories,
+				queryKey: vexwingQueryKeys.repositories,
 			});
 			// Backfill phase 2 also emits this when it clears /
 			// re-binds a stale `forge_login`. The chip header,
@@ -195,7 +195,7 @@ function handleUiMutation(
 			return;
 		case "repositoryChanged":
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.repositories,
+				queryKey: vexwingQueryKeys.repositories,
 			});
 			void queryClient.invalidateQueries({
 				predicate: (query) =>
@@ -203,7 +203,7 @@ function handleUiMutation(
 					query.queryKey[1] === event.repoId,
 			});
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.repoPreferences(event.repoId),
+				queryKey: vexwingQueryKeys.repoPreferences(event.repoId),
 			});
 			void queryClient.invalidateQueries({
 				predicate: (query) => query.queryKey[0] === "workspaceDetail",
@@ -214,7 +214,7 @@ function handleUiMutation(
 			// Settings UI edits + dropdown reorder + create / delete all
 			// land here. Invalidate every `repoScripts` query for this
 			// repo (one per workspace context — the loader merges DB
-			// + helmor.json + workspace overrides per call).
+			// + vexwing.json + workspace overrides per call).
 			void queryClient.invalidateQueries({
 				predicate: (query) =>
 					query.queryKey[0] === "repoScripts" &&
@@ -235,10 +235,10 @@ function handleUiMutation(
 				event.key === "auto_close_opt_in_asked"
 			) {
 				void queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.autoCloseActionKinds,
+					queryKey: vexwingQueryKeys.autoCloseActionKinds,
 				});
 				void queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.autoCloseOptInAsked,
+					queryKey: vexwingQueryKeys.autoCloseOptInAsked,
 				});
 			}
 			return;
@@ -247,12 +247,12 @@ function handleUiMutation(
 			return;
 		case "activeStreamsChanged":
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.activeStreams,
+				queryKey: vexwingQueryKeys.activeStreams,
 			});
 			return;
 		case "slackWorkspacesChanged":
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.slackWorkspaces,
+				queryKey: vexwingQueryKeys.slackWorkspaces,
 			});
 			// New connections also affect the activity feed (now has data)
 			// and disconnections clear the cached items — kill every
@@ -267,15 +267,15 @@ function handleUiMutation(
 			// inbox UI re-fetches and surfaces the auth error state /
 			// "Reconnect" affordance.
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.slackInbox(event.teamId),
+				queryKey: vexwingQueryKeys.slackInbox(event.teamId),
 			});
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.slackWorkspaces,
+				queryKey: vexwingQueryKeys.slackWorkspaces,
 			});
 			return;
 		case "pairedDevicesChanged":
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.pairedDevices,
+				queryKey: vexwingQueryKeys.pairedDevices,
 			});
 			return;
 		case "terminalSessionIdle":
@@ -283,7 +283,7 @@ function handleUiMutation(
 			// window event the read-state controller already listens on, so
 			// the shared completion path (unread + notification) fires.
 			window.dispatchEvent(
-				new CustomEvent("helmor:terminal-session-idle", {
+				new CustomEvent("vexwing:terminal-session-idle", {
 					detail: {
 						sessionId: event.sessionId,
 						workspaceId: event.workspaceId,
@@ -294,10 +294,10 @@ function handleUiMutation(
 			// refetch now or it shows 'streaming' until some other event lands
 			// (the sidebar uses activeStreams and was already instant).
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceSessions(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceSessions(event.workspaceId),
 			});
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceDetail(event.workspaceId),
+				queryKey: vexwingQueryKeys.workspaceDetail(event.workspaceId),
 			});
 			return;
 		case "terminalPromptCaptured": {
@@ -313,10 +313,10 @@ function handleUiMutation(
 					if (result?.title || result?.branchRenamed) {
 						requestSidebarReconcile(queryClient);
 						void queryClient.invalidateQueries({
-							queryKey: helmorQueryKeys.workspaceSessions(workspaceId),
+							queryKey: vexwingQueryKeys.workspaceSessions(workspaceId),
 						});
 						void queryClient.invalidateQueries({
-							queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+							queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 						});
 					}
 				},

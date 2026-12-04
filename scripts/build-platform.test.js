@@ -64,13 +64,13 @@ describe("build platform boundary", () => {
 		).toEqual({
 			targetTriple: "aarch64-apple-darwin",
 			profile: "release",
-			sidecarSource: "/repo/sidecar/dist/helmor-sidecar",
+			sidecarSource: "/repo/sidecar/dist/vexwing-sidecar",
 			sidecarExternalBin:
-				"/repo/sidecar/dist/helmor-sidecar-aarch64-apple-darwin",
+				"/repo/sidecar/dist/vexwing-sidecar-aarch64-apple-darwin",
 			cliSource:
-				"/repo/src-tauri/target/aarch64-apple-darwin/release/helmor-cli",
+				"/repo/src-tauri/target/aarch64-apple-darwin/release/vexwing-cli",
 			cliExternalBin:
-				"/repo/src-tauri/target/bundled/helmor-cli-aarch64-apple-darwin",
+				"/repo/src-tauri/target/bundled/vexwing-cli-aarch64-apple-darwin",
 		});
 	});
 
@@ -83,9 +83,9 @@ describe("build platform boundary", () => {
 				platform: "darwin",
 			}),
 		).toMatchObject({
-			cliSource: "/repo/src-tauri/target/debug/helmor-cli",
+			cliSource: "/repo/src-tauri/target/debug/vexwing-cli",
 			cliExternalBin:
-				"/repo/src-tauri/target/bundled/helmor-cli-aarch64-apple-darwin",
+				"/repo/src-tauri/target/bundled/vexwing-cli-aarch64-apple-darwin",
 		});
 	});
 
@@ -98,7 +98,7 @@ describe("build platform boundary", () => {
 			"node scripts/prepare-sidecar.mjs && bun run build",
 		);
 		expect(config.bundle.externalBin).toEqual([
-			"../sidecar/dist/helmor-sidecar",
+			"../sidecar/dist/vexwing-sidecar",
 		]);
 		expect(config.bundle.resources).toEqual({
 			"../sidecar/dist/vendor/": "vendor",

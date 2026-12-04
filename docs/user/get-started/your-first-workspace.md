@@ -21,7 +21,7 @@ a name, and go.
 
 Behind the scenes, Vexwing:
 
-1. creates a **git worktree** under `~/helmor/workspaces/<repo>/<name>/` —
+1. creates a **git worktree** under `~/vexwing/workspaces/<repo>/<name>/` —
    a full working copy on its own branch, isolated from your clone;
 2. names the branch from your repo's branch prefix (configurable per repo);
 3. runs your project's **setup script** if one is configured — installing

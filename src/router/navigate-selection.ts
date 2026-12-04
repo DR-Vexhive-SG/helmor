@@ -162,7 +162,7 @@ export function installLocationPersistence(
 			if (next) saveSettings(next);
 		}, PERSIST_DEBOUNCE_MS);
 	});
-	// A real app quit (Cmd+Q → `helmor://quit-requested` → process exit) never
+	// A real app quit (Cmd+Q → `vexwing://quit-requested` → process exit) never
 	// runs the cleanup below, so a navigation in the last PERSIST_DEBOUNCE_MS would
 	// never be written. `pagehide` / `visibilitychange → hidden` fire on webview
 	// teardown / backgrounding — flush the pending location synchronously there,

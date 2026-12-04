@@ -27,14 +27,14 @@ import type { EmitMsg, FromWorker, ToWorker } from "./worker/protocol.js";
 /// Resolve the Node binary that runs the worker. Release passes an absolute
 /// path; dev falls back to `node` on PATH.
 function resolveNodeBin(): string {
-	return process.env.HELMOR_NODE_BIN_PATH?.trim() || "node";
+	return process.env.VEXWING_NODE_BIN_PATH?.trim() || "node";
 }
 
 /// Resolve the built worker entry. Release passes an absolute path to the
 /// staged `cursor-worker.mjs`; dev derives it from the sidecar root (cwd is
 /// anchored to `sidecar/`, see sidecar.rs).
 function resolveWorkerPath(): string | null {
-	const override = process.env.HELMOR_CURSOR_WORKER_PATH?.trim();
+	const override = process.env.VEXWING_CURSOR_WORKER_PATH?.trim();
 	if (override) return override;
 	const devPath = join(process.cwd(), "dist", "cursor-worker.mjs");
 	return existsSync(devPath) ? devPath : null;
@@ -185,7 +185,7 @@ export class CursorSessionManager implements SessionManager {
 		const workerPath = resolveWorkerPath();
 		if (!workerPath) {
 			const msg =
-				"Cursor worker not found. Set HELMOR_CURSOR_WORKER_PATH or build sidecar/dist/cursor-worker.mjs.";
+				"Cursor worker not found. Set VEXWING_CURSOR_WORKER_PATH or build sidecar/dist/cursor-worker.mjs.";
 			logger.error(msg);
 			if (emitter && requestId) {
 				emitter.error(requestId, msg);

@@ -496,23 +496,23 @@ fn run_stop_command(
         .env("TERM", "xterm-256color")
         .env("FORCE_COLOR", "1")
         .env("CLICOLOR_FORCE", "1")
-        .env("HELMOR_ROOT_PATH", &ctx.root_path)
+        .env("VEXWING_ROOT_PATH", &ctx.root_path)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
 
     if let Some(wp) = &ctx.workspace_path {
-        cmd.env("HELMOR_WORKSPACE_PATH", wp);
+        cmd.env("VEXWING_WORKSPACE_PATH", wp);
     }
     if let Some(wn) = &ctx.workspace_name {
-        cmd.env("HELMOR_WORKSPACE_NAME", wn);
+        cmd.env("VEXWING_WORKSPACE_NAME", wn);
     }
     if let Some(db) = &ctx.default_branch {
-        cmd.env("HELMOR_DEFAULT_BRANCH", db);
+        cmd.env("VEXWING_DEFAULT_BRANCH", db);
     }
     if let (Some(base), Some(count)) = (ctx.port_base, ctx.port_count) {
-        cmd.env("HELMOR_PORT", base.to_string());
-        cmd.env("HELMOR_PORT_COUNT", count.to_string());
+        cmd.env("VEXWING_PORT", base.to_string());
+        cmd.env("VEXWING_PORT_COUNT", count.to_string());
     }
 
     // Own process group (Unix) so a concurrent Force Stop can SIGKILL the whole
@@ -681,12 +681,12 @@ pub struct ScriptContext {
     pub workspace_name: Option<String>,
     pub default_branch: Option<String>,
     /// First port in the workspace's deterministic port block.
-    /// Surfaces to scripts as `HELMOR_PORT`. `None` for non-workspace
+    /// Surfaces to scripts as `VEXWING_PORT`. `None` for non-workspace
     /// runs (onboarding auth terminals, etc.) where there is no
     /// workspace to anchor a stable range to.
     pub port_base: Option<u16>,
     /// Size of the port block starting at `port_base`. Surfaces to
-    /// scripts as `HELMOR_PORT_COUNT`. Always paired with `port_base`.
+    /// scripts as `VEXWING_PORT_COUNT`. Always paired with `port_base`.
     pub port_count: Option<u16>,
 }
 
@@ -712,19 +712,19 @@ fn wrapped_script_for_shell(shell_path: &str, script: &str) -> String {
 
     match shell_name {
         Some("fish") => format!(
-            "eval {}; set __helmor_ec $status; printf '\\r\\n\\033[2m[Completed with exit code %d]\\033[0m\\r\\n' $__helmor_ec; exit $__helmor_ec\n",
+            "eval {}; set __vexwing_ec $status; printf '\\r\\n\\033[2m[Completed with exit code %d]\\033[0m\\r\\n' $__vexwing_ec; exit $__vexwing_ec\n",
             fish_shell_escape(script),
         ),
         Some("powershell") | Some("pwsh") => format!(
             // Run the user's command, then capture the exit code. $LASTEXITCODE
             // is set by native executables; for pure-PowerShell statements it
             // stays null, so fall back to 0 on success ($?), 1 otherwise.
-            "{script}\r\n$__helmor_ec = if ($null -ne $LASTEXITCODE) {{ $LASTEXITCODE }} elseif ($?) {{ 0 }} else {{ 1 }}; Write-Host (\"`r`n{esc}[2m[Completed with exit code {{0}}]{esc}[0m`r`n\" -f $__helmor_ec); exit $__helmor_ec\r\n",
+            "{script}\r\n$__vexwing_ec = if ($null -ne $LASTEXITCODE) {{ $LASTEXITCODE }} elseif ($?) {{ 0 }} else {{ 1 }}; Write-Host (\"`r`n{esc}[2m[Completed with exit code {{0}}]{esc}[0m`r`n\" -f $__vexwing_ec); exit $__vexwing_ec\r\n",
             script = script,
             esc = "$([char]27)"
         ),
         _ => format!(
-            "eval {}; __helmor_ec=$?; printf '\\r\\n\\033[2m[Completed with exit code %d]\\033[0m\\r\\n' $__helmor_ec; exit $__helmor_ec\n",
+            "eval {}; __vexwing_ec=$?; printf '\\r\\n\\033[2m[Completed with exit code %d]\\033[0m\\r\\n' $__vexwing_ec; exit $__vexwing_ec\n",
             shell_escape(script),
         ),
     }
@@ -914,7 +914,7 @@ pub(crate) fn run_script_with_shell(
         .env("COLORTERM", "truecolor")
         .env("FORCE_COLOR", "3")
         .env("CLICOLOR_FORCE", "1")
-        .env("HELMOR_ROOT_PATH", &context.root_path);
+        .env("VEXWING_ROOT_PATH", &context.root_path);
 
     // Prevent history pollution from the interactive shell (Unix shells only;
     // these variables are POSIX-shell concepts and the value is a Unix path).
@@ -926,20 +926,20 @@ pub(crate) fn run_script_with_shell(
     }
 
     if let Some(wp) = &context.workspace_path {
-        cmd.env("HELMOR_WORKSPACE_PATH", wp);
+        cmd.env("VEXWING_WORKSPACE_PATH", wp);
     }
     if let Some(wn) = &context.workspace_name {
-        cmd.env("HELMOR_WORKSPACE_NAME", wn);
+        cmd.env("VEXWING_WORKSPACE_NAME", wn);
     }
     if let Some(db) = &context.default_branch {
-        cmd.env("HELMOR_DEFAULT_BRANCH", db);
+        cmd.env("VEXWING_DEFAULT_BRANCH", db);
     }
     // Per-workspace port range. Only emit both vars together so scripts
-    // can rely on `HELMOR_PORT_COUNT` being present whenever `HELMOR_PORT`
+    // can rely on `VEXWING_PORT_COUNT` being present whenever `VEXWING_PORT`
     // is. Both are absent for non-workspace runs (onboarding terminals).
     if let (Some(base), Some(count)) = (context.port_base, context.port_count) {
-        cmd.env("HELMOR_PORT", base.to_string());
-        cmd.env("HELMOR_PORT_COUNT", count.to_string());
+        cmd.env("VEXWING_PORT", base.to_string());
+        cmd.env("VEXWING_PORT_COUNT", count.to_string());
     }
 
     // Open a PTY, make the child a session + controlling-terminal leader, and
@@ -1996,12 +1996,12 @@ mod tests {
     }
 
     /// End-to-end: a script with a populated `ScriptContext.port_base`
-    /// sees `HELMOR_PORT` / `HELMOR_PORT_COUNT` in its env, and the
-    /// existing env vars (HELMOR_ROOT_PATH, HELMOR_WORKSPACE_NAME, …)
+    /// sees `VEXWING_PORT` / `VEXWING_PORT_COUNT` in its env, and the
+    /// existing env vars (VEXWING_ROOT_PATH, VEXWING_WORKSPACE_NAME, …)
     /// keep working alongside the new ones.
     #[test]
-    fn script_env_includes_helmor_port_vars_when_range_present() {
-        let _env = crate::testkit::TestEnv::new("script-env-includes-helmor-port-vars-whe");
+    fn script_env_includes_vexwing_port_vars_when_range_present() {
+        let _env = crate::testkit::TestEnv::new("script-env-includes-vexwing-port-vars-whe");
         let mgr = ScriptProcessManager::new();
         let dir = std::env::temp_dir();
         let ctx = ScriptContext {
@@ -2037,8 +2037,8 @@ mod tests {
             // PTY also writes to stdout.
             Some(
                 "printf 'PORT=%s|COUNT=%s|NAME=%s|ROOT=%s\\n' \
-                  \"$HELMOR_PORT\" \"$HELMOR_PORT_COUNT\" \
-                  \"$HELMOR_WORKSPACE_NAME\" \"$HELMOR_ROOT_PATH\"",
+                  \"$VEXWING_PORT\" \"$VEXWING_PORT_COUNT\" \
+                  \"$VEXWING_WORKSPACE_NAME\" \"$VEXWING_ROOT_PATH\"",
             ),
             dir.to_str().unwrap(),
             &ctx,
@@ -2067,20 +2067,20 @@ mod tests {
         }
         assert!(
             combined.contains("PORT=55100|COUNT=10|NAME=ws-port"),
-            "expected HELMOR_PORT/HELMOR_PORT_COUNT alongside legacy env; got: {combined:?}"
+            "expected VEXWING_PORT/VEXWING_PORT_COUNT alongside legacy env; got: {combined:?}"
         );
         assert!(
             combined.contains(&format!("ROOT={}", dir.display())),
-            "expected HELMOR_ROOT_PATH still injected; got: {combined:?}"
+            "expected VEXWING_ROOT_PATH still injected; got: {combined:?}"
         );
     }
 
     /// When the workspace has no allocated range, the new env vars are
     /// absent (vs. set to empty strings) so scripts that fall back with
-    /// `${HELMOR_PORT:-3000}` keep their default.
+    /// `${VEXWING_PORT:-3000}` keep their default.
     #[test]
-    fn script_env_omits_helmor_port_vars_when_range_missing() {
-        let _env = crate::testkit::TestEnv::new("script-env-omits-helmor-port-vars-when-r");
+    fn script_env_omits_vexwing_port_vars_when_range_missing() {
+        let _env = crate::testkit::TestEnv::new("script-env-omits-vexwing-port-vars-when-r");
         let mgr = ScriptProcessManager::new();
         let dir = std::env::temp_dir();
         let ctx = ScriptContext {
@@ -2116,7 +2116,7 @@ mod tests {
             // expansion between two delimiters so we can tell "unset"
             // (PORT[]COUNT[]) apart from "set to empty" (PORT[set]COUNT[set])
             // even after the wrapper echoes the literal source line back.
-            Some("printf 'PORT[%s]COUNT[%s]EOM\\n' \"${HELMOR_PORT+set}\" \"${HELMOR_PORT_COUNT+set}\""),
+            Some("printf 'PORT[%s]COUNT[%s]EOM\\n' \"${VEXWING_PORT+set}\" \"${VEXWING_PORT_COUNT+set}\""),
             dir.to_str().unwrap(),
             &ctx,
             ch,
@@ -2148,7 +2148,7 @@ mod tests {
         }
         assert!(
             combined.contains("PORT[]COUNT[]EOM"),
-            "expected HELMOR_PORT/HELMOR_PORT_COUNT to be unset; got: {combined:?}"
+            "expected VEXWING_PORT/VEXWING_PORT_COUNT to be unset; got: {combined:?}"
         );
     }
 
@@ -2237,7 +2237,7 @@ mod tests {
         let (ch, rx) = capture_events();
 
         let stop = ScriptStop {
-            command: "echo HELMOR_STOP_CALLED".to_string(),
+            command: "echo VEXWING_STOP_CALLED".to_string(),
             event_tx: ch.clone(),
             ctx: ctx.clone(),
             working_dir: std::env::temp_dir().display().to_string(),
@@ -2424,7 +2424,7 @@ mod cross_platform_tests {
     fn wrapped_script_uses_fish_status_for_fish_shell() {
         assert_eq!(
             wrapped_script_for_shell("/opt/homebrew/bin/fish", "echo \"it's\""),
-            "eval \"echo \\\"it's\\\"\"; set __helmor_ec $status; printf '\\r\\n\\033[2m[Completed with exit code %d]\\033[0m\\r\\n' $__helmor_ec; exit $__helmor_ec\n",
+            "eval \"echo \\\"it's\\\"\"; set __vexwing_ec $status; printf '\\r\\n\\033[2m[Completed with exit code %d]\\033[0m\\r\\n' $__vexwing_ec; exit $__vexwing_ec\n",
         );
     }
 
@@ -2433,7 +2433,7 @@ mod cross_platform_tests {
         let w = wrapped_script_for_shell("C:/Program Files/PowerShell/7/pwsh.exe", "echo hi");
         assert!(w.starts_with("echo hi"));
         assert!(w.contains("$LASTEXITCODE"));
-        assert!(w.contains("exit $__helmor_ec"));
+        assert!(w.contains("exit $__vexwing_ec"));
     }
 
     // ── unknown-key operations are silent no-ops ───────────────────────────

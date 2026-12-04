@@ -16,7 +16,7 @@ vi.mock("./forge-cli-onboarding", () => ({
 }));
 
 const changeRequest: ChangeRequestInfo = {
-	url: "https://gitlab.com/helmor/helmor/-/merge_requests/182",
+	url: "https://gitlab.com/vexwing/vexwing/-/merge_requests/182",
 	number: 182,
 	state: "OPEN",
 	title: "Add GitLab forge support",
@@ -27,9 +27,9 @@ function gitlabDetection(patch: Partial<ForgeDetection> = {}): ForgeDetection {
 	return {
 		provider: "gitlab",
 		host: "gitlab.com",
-		namespace: "helmor",
-		repo: "helmor",
-		remoteUrl: "git@gitlab.com:helmor/helmor.git",
+		namespace: "vexwing",
+		repo: "vexwing",
+		remoteUrl: "git@gitlab.com:vexwing/vexwing.git",
 		labels: {
 			providerName: "GitLab",
 			cliName: "glab",
@@ -46,9 +46,9 @@ function githubDetection(patch: Partial<ForgeDetection> = {}): ForgeDetection {
 	return {
 		provider: "github",
 		host: "github.com",
-		namespace: "helmor",
-		repo: "helmor",
-		remoteUrl: "git@github.com:helmor/helmor.git",
+		namespace: "vexwing",
+		repo: "vexwing",
+		remoteUrl: "git@github.com:vexwing/vexwing.git",
 		labels: {
 			providerName: "GitHub",
 			cliName: "gh",

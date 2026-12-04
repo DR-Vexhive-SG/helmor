@@ -70,6 +70,6 @@ Pair a phone to keep an eye on sessions away from your desk.
 
 ## Experimental
 
-- **Command Line Tool** — install the `helmor` CLI to your PATH
+- **Command Line Tool** — install the `vexwing` CLI to your PATH
   ([CLI & MCP](cli-and-mcp.md)).
 - Other in-progress features, clearly labeled.

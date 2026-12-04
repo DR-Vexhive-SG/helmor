@@ -313,7 +313,7 @@ mod tests {
         )
         .unwrap();
         git_ops::run_git(
-            ["config", "user.email", "helmor@example.com"],
+            ["config", "user.email", "vexwing@example.com"],
             Some(&workspace_dir),
         )
         .unwrap();
@@ -383,7 +383,7 @@ mod tests {
         )
         .unwrap();
         git_ops::run_git(
-            ["config", "user.email", "helmor@example.com"],
+            ["config", "user.email", "vexwing@example.com"],
             Some(&workspace_dir),
         )
         .unwrap();

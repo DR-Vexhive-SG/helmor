@@ -11,7 +11,7 @@ gives a repository multiple working directories, each checked out to its own
 branch. Vexwing creates them under:
 
 ```
-~/helmor/workspaces/<repo-name>/<workspace-name>/
+~/vexwing/workspaces/<repo-name>/<workspace-name>/
 ```
 
 Worktrees share the repository's object store, so they are cheap to create,
@@ -20,7 +20,7 @@ safe: an agent in one workspace physically cannot touch another workspace's
 files, your original clone, or your checked-out `main`.
 
 Each workspace also gets its own **branch**, named from your repository's
-branch prefix (e.g. `helmor/fix-login-flow`). You can instead attach a
+branch prefix (e.g. `vexwing/fix-login-flow`). You can instead attach a
 workspace to an existing branch when creating it — useful for picking up
 review feedback on a colleague's PR.
 
@@ -28,7 +28,7 @@ review feedback on a colleague's PR.
 
 | Mode | What it is | When to use it |
 | --- | --- | --- |
-| **Worktree** (default) | Isolated worktree + branch under `~/helmor/workspaces/` | Almost always |
+| **Worktree** (default) | Isolated worktree + branch under `~/vexwing/workspaces/` | Almost always |
 | **Local** | Operates directly on your existing clone's directory | When you want the agent in your real working copy — e.g. alongside a running dev setup |
 | **Chat** | A scratch directory with no git binding | Questions, explorations, anything that isn't a code change (**⌘⇧N**) |
 

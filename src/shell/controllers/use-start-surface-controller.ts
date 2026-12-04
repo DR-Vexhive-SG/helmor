@@ -37,7 +37,7 @@ import {
 } from "@/lib/api";
 import { extractError } from "@/lib/errors";
 import { translateSource } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { sessionThreadCacheKey } from "@/lib/session-thread-cache";
 import {
 	type AppSettings,
@@ -469,7 +469,7 @@ export function useStartSurfaceController(
 				.then(() => {
 					requestSidebarReconcile(queryClient);
 					void queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+						queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 					});
 				})
 				.catch((error) => {
@@ -589,7 +589,7 @@ export function useStartSurfaceController(
 						activeSessionId: sessionId,
 					};
 					queryClient.setQueryData<WorkspaceDetail | null>(
-						helmorQueryKeys.workspaceDetail(workspaceId),
+						vexwingQueryKeys.workspaceDetail(workspaceId),
 						(existing) => existing ?? synthetic,
 					);
 					// Seed an empty thread so the panel's

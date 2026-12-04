@@ -181,14 +181,14 @@ describe("script-store URL detection", () => {
 		expect(effectiveScriptUrls(entry!)).toHaveLength(2);
 
 		// …then the run script declares the address that actually works.
-		emit({ type: "stdout", data: "helmor:url=https://achernar.localhost\n" });
+		emit({ type: "stdout", data: "vexwing:url=https://achernar.localhost\n" });
 
 		expect(effectiveScriptUrls(entry!)).toEqual(["https://achernar.localhost"]);
 	});
 
 	it("stops collecting sniffed URLs once one is declared", () => {
 		const emit = startAndCapture();
-		emit({ type: "stdout", data: "helmor:url=https://achernar.localhost\n" });
+		emit({ type: "stdout", data: "vexwing:url=https://achernar.localhost\n" });
 		emit({ type: "stdout", data: "listening on http://localhost:4761\n" });
 
 		const entry = getScriptState("ws1", "run");
@@ -197,7 +197,7 @@ describe("script-store URL detection", () => {
 
 	it("detects a marker split across PTY chunk boundaries", () => {
 		const emit = startAndCapture();
-		emit({ type: "stdout", data: "booting\nhelmor:url=https://ach" });
+		emit({ type: "stdout", data: "booting\nvexwing:url=https://ach" });
 		emit({ type: "stdout", data: "ernar.localhost\nready\n" });
 
 		const entry = getScriptState("ws1", "run");
@@ -212,7 +212,7 @@ describe("script-store URL detection", () => {
 		// marker line unscanned and kept the stale port for the whole run.
 		const emit = startAndCapture();
 		emit({ type: "stdout", data: "web ready http://localhost:4761\n" });
-		emit({ type: "stdout", data: "helmor:url=https://ach" });
+		emit({ type: "stdout", data: "vexwing:url=https://ach" });
 		emit({ type: "stdout", data: "ernar.localhost\nready\n" });
 
 		const entry = getScriptState("ws1", "run");
@@ -224,7 +224,7 @@ describe("script-store URL detection", () => {
 		// on its own — only the rejoined text does.
 		const emit = startAndCapture();
 		emit({ type: "stdout", data: "web ready http://localhost:4761\n" });
-		emit({ type: "stdout", data: "helmor:url=ht" });
+		emit({ type: "stdout", data: "vexwing:url=ht" });
 		emit({ type: "stdout", data: "tps://achernar.localhost\nready\n" });
 
 		const entry = getScriptState("ws1", "run");
@@ -233,9 +233,9 @@ describe("script-store URL detection", () => {
 
 	it("keeps multiple declared URLs in first-seen order without duplicates", () => {
 		const emit = startAndCapture();
-		emit({ type: "stdout", data: "helmor:url=https://web.localhost\n" });
-		emit({ type: "stdout", data: "helmor:url=https://api.localhost\n" });
-		emit({ type: "stdout", data: "helmor:url=https://web.localhost\n" });
+		emit({ type: "stdout", data: "vexwing:url=https://web.localhost\n" });
+		emit({ type: "stdout", data: "vexwing:url=https://api.localhost\n" });
+		emit({ type: "stdout", data: "vexwing:url=https://web.localhost\n" });
 
 		const entry = getScriptState("ws1", "run");
 		expect(effectiveScriptUrls(entry!)).toEqual([
@@ -251,7 +251,7 @@ describe("script-store URL detection", () => {
 		// declaration never landed and the Open menu kept the stale port.
 		const emit = startAndCapture();
 		emit({ type: "stdout", data: "web ready http://localhost:4761\n" });
-		emit({ type: "stdout", data: "helmor:url=HTTPS://achernar.localhost\n" });
+		emit({ type: "stdout", data: "vexwing:url=HTTPS://achernar.localhost\n" });
 
 		const entry = getScriptState("ws1", "run");
 		expect(effectiveScriptUrls(entry!)).toEqual(["HTTPS://achernar.localhost"]);
@@ -266,7 +266,7 @@ describe("script-store URL detection", () => {
 			onUrlsChange: (urls) => seen.push(urls),
 		});
 		emit({ type: "stdout", data: "http://localhost:4761\n" });
-		emit({ type: "stdout", data: "helmor:url=https://achernar.localhost\n" });
+		emit({ type: "stdout", data: "vexwing:url=https://achernar.localhost\n" });
 
 		expect(seen.at(-1)).toEqual(["https://achernar.localhost"]);
 	});

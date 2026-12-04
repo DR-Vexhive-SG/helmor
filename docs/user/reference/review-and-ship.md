@@ -65,7 +65,7 @@ scripts panel:
 
 Output streams in with color; the sidebar glows on workspaces with active
 scripts. Configure the actions in
-[`helmor.json`](../get-started/configure-your-project.md).
+[`vexwing.json`](../get-started/configure-your-project.md).
 
 ## After the merge
 

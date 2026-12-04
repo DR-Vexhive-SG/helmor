@@ -1590,7 +1590,7 @@ mod tests {
     }
 
     fn setup_test_db(dir: &std::path::Path) {
-        let db_path = dir.join("helmor.db");
+        let db_path = dir.join("vexwing.db");
         let conn = rusqlite::Connection::open(&db_path).unwrap();
         crate::schema::ensure_schema(&conn).unwrap();
         drop(conn);
@@ -1598,7 +1598,7 @@ mod tests {
     }
 
     fn insert_repo(repo_id: &str, root_path: &str) {
-        let db_path = crate::data_dir::data_dir().unwrap().join("helmor.db");
+        let db_path = crate::data_dir::data_dir().unwrap().join("vexwing.db");
         let conn = rusqlite::Connection::open(&db_path).unwrap();
         conn.execute(
             "INSERT INTO repos (id, name, root_path) VALUES (?1, 'test-repo', ?2)",
@@ -1611,7 +1611,7 @@ mod tests {
     fn fallback_resolves_to_repo_root_path() {
         let dir = tempfile::tempdir().unwrap();
         let _guard = crate::data_dir::TEST_ENV_LOCK.lock().unwrap();
-        std::env::set_var("HELMOR_DATA_DIR", dir.path());
+        std::env::set_var("VEXWING_DATA_DIR", dir.path());
 
         setup_test_db(dir.path());
         let repo_root = dir.path().join("repo-root");
@@ -1625,14 +1625,14 @@ mod tests {
             Some(repo_root.to_str().unwrap())
         );
 
-        std::env::remove_var("HELMOR_DATA_DIR");
+        std::env::remove_var("VEXWING_DATA_DIR");
     }
 
     #[test]
     fn fallback_noop_when_repo_root_path_does_not_exist() {
         let dir = tempfile::tempdir().unwrap();
         let _guard = crate::data_dir::TEST_ENV_LOCK.lock().unwrap();
-        std::env::set_var("HELMOR_DATA_DIR", dir.path());
+        std::env::set_var("VEXWING_DATA_DIR", dir.path());
 
         setup_test_db(dir.path());
         // Insert a repo whose root_path points at a directory that doesn't
@@ -1644,14 +1644,14 @@ mod tests {
         let resolved = resolve_repo_fallback_cwd(req);
         assert_eq!(resolved.working_directory, None);
 
-        std::env::remove_var("HELMOR_DATA_DIR");
+        std::env::remove_var("VEXWING_DATA_DIR");
     }
 
     #[test]
     fn fallback_noop_when_repo_not_in_db() {
         let dir = tempfile::tempdir().unwrap();
         let _guard = crate::data_dir::TEST_ENV_LOCK.lock().unwrap();
-        std::env::set_var("HELMOR_DATA_DIR", dir.path());
+        std::env::set_var("VEXWING_DATA_DIR", dir.path());
 
         setup_test_db(dir.path());
         // No insert_repo — DB lookup returns Ok(None).
@@ -1660,14 +1660,14 @@ mod tests {
         let resolved = resolve_repo_fallback_cwd(req);
         assert_eq!(resolved.working_directory, None);
 
-        std::env::remove_var("HELMOR_DATA_DIR");
+        std::env::remove_var("VEXWING_DATA_DIR");
     }
 
     #[test]
     fn detect_title_providers_dedupes_in_priority_order() {
         let dir = tempfile::tempdir().unwrap();
         let _guard = crate::data_dir::TEST_ENV_LOCK.lock().unwrap();
-        std::env::set_var("HELMOR_DATA_DIR", dir.path());
+        std::env::set_var("VEXWING_DATA_DIR", dir.path());
         setup_test_db(dir.path());
 
         // Nothing configured → [claude].
@@ -1703,14 +1703,14 @@ mod tests {
             vec!["claude".to_string(), "cursor".to_string()]
         );
 
-        std::env::remove_var("HELMOR_DATA_DIR");
+        std::env::remove_var("VEXWING_DATA_DIR");
     }
 
     #[test]
     fn detect_title_providers_uses_stored_provider_for_slug_models() {
         let dir = tempfile::tempdir().unwrap();
         let _guard = crate::data_dir::TEST_ENV_LOCK.lock().unwrap();
-        std::env::set_var("HELMOR_DATA_DIR", dir.path());
+        std::env::set_var("VEXWING_DATA_DIR", dir.path());
         setup_test_db(dir.path());
 
         // New JSON form pins the provider → a `/`-slug stored as codex resolves
@@ -1727,14 +1727,14 @@ mod tests {
             .unwrap();
         assert_eq!(detect_title_providers(), vec!["opencode".to_string()]);
 
-        std::env::remove_var("HELMOR_DATA_DIR");
+        std::env::remove_var("VEXWING_DATA_DIR");
     }
 
     #[test]
     fn build_title_attempts_chains_providers_without_custom() {
         let dir = tempfile::tempdir().unwrap();
         let _guard = crate::data_dir::TEST_ENV_LOCK.lock().unwrap();
-        std::env::set_var("HELMOR_DATA_DIR", dir.path());
+        std::env::set_var("VEXWING_DATA_DIR", dir.path());
         setup_test_db(dir.path());
 
         // pr=codex, default=cursor → providers [codex, cursor]; no custom set.
@@ -1751,14 +1751,14 @@ mod tests {
         // No custom configured → no attempt carries an explicit model.
         assert!(attempts.iter().all(|a| a.get("model").is_none()));
 
-        std::env::remove_var("HELMOR_DATA_DIR");
+        std::env::remove_var("VEXWING_DATA_DIR");
     }
 
     #[test]
     fn build_title_attempts_includes_kimi_custom_model() {
         let dir = tempfile::tempdir().unwrap();
         let _guard = crate::data_dir::TEST_ENV_LOCK.lock().unwrap();
-        std::env::set_var("HELMOR_DATA_DIR", dir.path());
+        std::env::set_var("VEXWING_DATA_DIR", dir.path());
         setup_test_db(dir.path());
 
         // Custom kimi provider lives in `$KIMI_CODE_HOME/config.toml`, exactly
@@ -1794,14 +1794,14 @@ mod tests {
         assert_eq!(chain, vec![("kimi", Some("acme/gpt-5.5")), ("kimi", None)]);
 
         std::env::remove_var("KIMI_CODE_HOME");
-        std::env::remove_var("HELMOR_DATA_DIR");
+        std::env::remove_var("VEXWING_DATA_DIR");
     }
 
     #[test]
     fn build_title_attempts_includes_custom_codex_provider() {
         let dir = tempfile::tempdir().unwrap();
         let _guard = crate::data_dir::TEST_ENV_LOCK.lock().unwrap();
-        std::env::set_var("HELMOR_DATA_DIR", dir.path());
+        std::env::set_var("VEXWING_DATA_DIR", dir.path());
         setup_test_db(dir.path());
 
         crate::settings::upsert_setting_value(
@@ -1828,6 +1828,6 @@ mod tests {
         assert_eq!(codex.get("wireApi").unwrap().as_str().unwrap(), "responses");
         assert_eq!(codex.get("model").unwrap().as_str().unwrap(), "gpt-5.5");
 
-        std::env::remove_var("HELMOR_DATA_DIR");
+        std::env::remove_var("VEXWING_DATA_DIR");
     }
 }

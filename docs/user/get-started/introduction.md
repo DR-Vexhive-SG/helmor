@@ -20,7 +20,7 @@ Vexwing turns that queue into a fleet:
   diff, run its tests, and ship its PR. Status indicators in the sidebar tell
   you which workspaces need you.
 - **Everything is local.** Workspaces, sessions, and settings live in a SQLite
-  database and plain directories under `~/helmor/` on your machine. The only
+  database and plain directories under `~/vexwing/` on your machine. The only
   network traffic is the agent API calls and git operations you initiate, with
   your own credentials.
 

@@ -1,4 +1,4 @@
-# @helmor/registry
+# @vexwing/registry
 
 The only Vexwing-operated service in the [mobile browser companion](../../docs/mobile-browser-companion-plan.md)
 architecture. A Cloudflare Worker that writes **one `remote-<random>.helmor.ai`
@@ -10,7 +10,7 @@ It is deliberately minimal-trust:
   limiting) the caller IP.
 - It only **creates/deletes CNAMEs in the `remote-*` namespace**. Even though the
   API token is zone-wide (`helmor.ai`), the Worker refuses to operate on any
-  hostname outside `^remote-…\.helmor\.ai$`, and on revoke it deletes only the
+  hostname outside `^remote-…\.vexwing\.ai$`, and on revoke it deletes only the
   specific record id it stored.
 - KV records carry no identity field (no email, no login).
 

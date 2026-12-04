@@ -61,9 +61,9 @@ describe("deriveWorkspaceDisplay", () => {
 
 	it("subtitle = 'repo › branch' when both present", () => {
 		const display = deriveWorkspaceDisplay(
-			makeRow({ repoName: "helmor", branch: "feature/x" }),
+			makeRow({ repoName: "vexwing", branch: "feature/x" }),
 		);
-		expect(display.subtitle).toBe("helmor › feature/x");
+		expect(display.subtitle).toBe("vexwing › feature/x");
 	});
 
 	it("subtitle falls back to directoryName when repoName missing", () => {
@@ -74,8 +74,8 @@ describe("deriveWorkspaceDisplay", () => {
 	});
 
 	it("subtitle = repo only when branch missing", () => {
-		const display = deriveWorkspaceDisplay(makeRow({ repoName: "helmor" }));
-		expect(display.subtitle).toBe("helmor");
+		const display = deriveWorkspaceDisplay(makeRow({ repoName: "vexwing" }));
+		expect(display.subtitle).toBe("vexwing");
 	});
 
 	it("subtitle = branch only when repo missing", () => {

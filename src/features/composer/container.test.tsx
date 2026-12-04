@@ -3,7 +3,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import type { ComponentProps } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { createVexwingQueryClient, helmorQueryKeys } from "@/lib/query-client";
+import { createVexwingQueryClient, vexwingQueryKeys } from "@/lib/query-client";
 import { DEFAULT_SETTINGS, SettingsContext } from "@/lib/settings";
 
 const apiMockState = vi.hoisted(() => ({
@@ -189,8 +189,8 @@ const WORKSPACE_DETAIL = {
 	id: "workspace-1",
 	title: "Workspace 1",
 	repoId: "repo-1",
-	repoName: "helmor",
-	directoryName: "helmor",
+	repoName: "vexwing",
+	directoryName: "vexwing",
 	state: "ready",
 	hasUnread: false,
 	workspaceUnread: 0,
@@ -208,7 +208,7 @@ const WORKSPACE_DETAIL = {
 	archiveCommit: null,
 	sessionCount: 2,
 	messageCount: 2,
-	rootPath: "/tmp/helmor",
+	rootPath: "/tmp/vexwing",
 };
 
 const WORKSPACE_SESSIONS = [
@@ -299,15 +299,15 @@ describe("WorkspaceComposerContainer", () => {
 	it("does not remount the composer when switching displayed sessions", () => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.agentModelSections,
+			vexwingQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			WORKSPACE_DETAIL,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			WORKSPACE_SESSIONS,
 		);
 
@@ -364,7 +364,7 @@ describe("WorkspaceComposerContainer", () => {
 		const queryClient = createVexwingQueryClient();
 		const handleSelectModel = vi.fn();
 		queryClient.setQueryData(
-			helmorQueryKeys.agentModelSections,
+			vexwingQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
 		);
 
@@ -418,7 +418,7 @@ describe("WorkspaceComposerContainer", () => {
 		const handleChangePermissionMode = vi.fn();
 		const handleChangeFastMode = vi.fn();
 		queryClient.setQueryData(
-			helmorQueryKeys.agentModelSections,
+			vexwingQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
 		);
 
@@ -478,15 +478,15 @@ describe("WorkspaceComposerContainer", () => {
 		const queryClient = createVexwingQueryClient();
 		const handleSubmit = vi.fn();
 		queryClient.setQueryData(
-			helmorQueryKeys.agentModelSections,
+			vexwingQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			WORKSPACE_DETAIL,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			WORKSPACE_SESSIONS,
 		);
 
@@ -532,15 +532,15 @@ describe("WorkspaceComposerContainer", () => {
 		const queryClient = createVexwingQueryClient();
 		const updateSettings = vi.fn();
 		queryClient.setQueryData(
-			helmorQueryKeys.agentModelSections,
+			vexwingQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			WORKSPACE_DETAIL,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			WORKSPACE_SESSIONS,
 		);
 
@@ -600,7 +600,7 @@ describe("WorkspaceComposerContainer", () => {
 		const queryClient = createVexwingQueryClient();
 		const updateSettings = vi.fn();
 		queryClient.setQueryData(
-			helmorQueryKeys.agentModelSections,
+			vexwingQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
 		);
 
@@ -661,7 +661,7 @@ describe("WorkspaceComposerContainer", () => {
 	it("hides the terminal toggle on chat surfaces (no repo to spawn the PTY in)", () => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.agentModelSections,
+			vexwingQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
 		);
 
@@ -714,7 +714,7 @@ describe("WorkspaceComposerContainer", () => {
 		expect(composerMockState.lastOnChangeTerminalMode).toBeNull();
 
 		// Chat workspace: derived from the workspace detail row's mode.
-		queryClient.setQueryData(helmorQueryKeys.workspaceDetail("workspace-1"), {
+		queryClient.setQueryData(vexwingQueryKeys.workspaceDetail("workspace-1"), {
 			...WORKSPACE_DETAIL,
 			mode: "chat",
 			repoId: "",
@@ -757,7 +757,7 @@ describe("WorkspaceComposerContainer", () => {
 			},
 			...MODEL_SECTIONS.slice(1),
 		];
-		queryClient.setQueryData(helmorQueryKeys.agentModelSections, sections);
+		queryClient.setQueryData(vexwingQueryKeys.agentModelSections, sections);
 
 		const settings = {
 			...DEFAULT_SETTINGS,
@@ -822,18 +822,18 @@ describe("WorkspaceComposerContainer", () => {
 	it("auto-submits queued CLI prompts using the model + permission_mode pinned on the session row", async () => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.agentModelSections,
+			vexwingQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			WORKSPACE_DETAIL,
 		);
 		// CLI-send path pins the resolved model + permissionMode onto the
 		// session row before queuing the prompt; the composer reads them off
 		// `currentSession` rather than off the (now prompt-only) handoff.
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			WORKSPACE_SESSIONS.map((session) =>
 				session.id === "session-1"
 					? { ...session, model: "gpt-5.4", permissionMode: "plan" }
@@ -891,15 +891,15 @@ describe("WorkspaceComposerContainer", () => {
 	it("loads slash commands when the composer mounts", async () => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.agentModelSections,
+			vexwingQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			WORKSPACE_DETAIL,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			WORKSPACE_SESSIONS,
 		);
 
@@ -931,7 +931,7 @@ describe("WorkspaceComposerContainer", () => {
 		await waitFor(() =>
 			expect(apiMockState.listSlashCommands).toHaveBeenCalledWith({
 				provider: "claude",
-				workingDirectory: "/tmp/helmor",
+				workingDirectory: "/tmp/vexwing",
 				repoId: "repo-1",
 				workspaceId: "workspace-1",
 			}),
@@ -941,14 +941,14 @@ describe("WorkspaceComposerContainer", () => {
 	it("uses the default fast mode setting for new sessions", () => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.agentModelSections,
+			vexwingQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			WORKSPACE_DETAIL,
 		);
-		queryClient.setQueryData(helmorQueryKeys.workspaceSessions("workspace-1"), [
+		queryClient.setQueryData(vexwingQueryKeys.workspaceSessions("workspace-1"), [
 			...WORKSPACE_SESSIONS,
 			{
 				id: "session-new",
@@ -1021,15 +1021,15 @@ describe("WorkspaceComposerContainer", () => {
 	const renderContainerForState = (workspaceState: string) => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.agentModelSections,
+			vexwingQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
 		);
-		queryClient.setQueryData(helmorQueryKeys.workspaceDetail("workspace-1"), {
+		queryClient.setQueryData(vexwingQueryKeys.workspaceDetail("workspace-1"), {
 			...WORKSPACE_DETAIL,
 			state: workspaceState,
 		});
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			WORKSPACE_SESSIONS,
 		);
 
@@ -1088,15 +1088,15 @@ describe("WorkspaceComposerContainer", () => {
 	it("renders queued follow-ups docked in flow directly above the composer", () => {
 		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
-			helmorQueryKeys.agentModelSections,
+			vexwingQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail("workspace-1"),
+			vexwingQueryKeys.workspaceDetail("workspace-1"),
 			WORKSPACE_DETAIL,
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceSessions("workspace-1"),
+			vexwingQueryKeys.workspaceSessions("workspace-1"),
 			WORKSPACE_SESSIONS,
 		);
 
@@ -1141,7 +1141,7 @@ describe("WorkspaceComposerContainer", () => {
 											...MODEL_SECTIONS[0].options[0].effortLevels,
 										],
 									},
-									workingDirectory: "/tmp/helmor",
+									workingDirectory: "/tmp/vexwing",
 									effortLevel: "medium",
 									permissionMode: "default",
 									fastMode: false,
@@ -1178,15 +1178,15 @@ describe("WorkspaceComposerContainer", () => {
 			apiMockState.listWorkspaceLinkedDirectories.mockResolvedValue(linked);
 			const queryClient = createVexwingQueryClient();
 			queryClient.setQueryData(
-				helmorQueryKeys.agentModelSections,
+				vexwingQueryKeys.agentModelSections,
 				MODEL_SECTIONS,
 			);
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceDetail("workspace-1"),
+				vexwingQueryKeys.workspaceDetail("workspace-1"),
 				WORKSPACE_DETAIL,
 			);
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceSessions("workspace-1"),
+				vexwingQueryKeys.workspaceSessions("workspace-1"),
 				WORKSPACE_SESSIONS,
 			);
 			return render(
@@ -1453,7 +1453,7 @@ describe("WorkspaceComposerContainer", () => {
 		} {
 			const queryClient = createVexwingQueryClient();
 			queryClient.setQueryData(
-				helmorQueryKeys.agentModelSections,
+				vexwingQueryKeys.agentModelSections,
 				MODEL_SECTIONS,
 			);
 			// Explicitly seed the provider-capability table for the steady-
@@ -1462,7 +1462,7 @@ describe("WorkspaceComposerContainer", () => {
 			// `initialData`, which mirrors the Rust default table — that is
 			// the cold-start path the dedicated test below exercises.
 			if (seedCapabilities) {
-				queryClient.setQueryData(helmorQueryKeys.providerCapabilities, [
+				queryClient.setQueryData(vexwingQueryKeys.providerCapabilities, [
 					{
 						provider: "codex",
 						displayName: "Codex",
@@ -1476,15 +1476,15 @@ describe("WorkspaceComposerContainer", () => {
 				]);
 			}
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceDetail("workspace-1"),
+				vexwingQueryKeys.workspaceDetail("workspace-1"),
 				WORKSPACE_DETAIL,
 			);
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceSessions("workspace-1"),
+				vexwingQueryKeys.workspaceSessions("workspace-1"),
 				WORKSPACE_SESSIONS,
 			);
 			queryClient.setQueryData(
-				helmorQueryKeys.sessionCodexGoal("session-2"),
+				vexwingQueryKeys.sessionCodexGoal("session-2"),
 				ACTIVE_GOAL,
 			);
 			return { queryClient };

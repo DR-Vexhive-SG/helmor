@@ -184,7 +184,7 @@ pub(super) struct TurnContext {
 
     /// Vexwing's session id (the DB primary key), if the request had one.
     /// `None` for transient turns that don't persist (e.g., title gen).
-    pub helmor_session_id: Option<String>,
+    pub vexwing_session_id: Option<String>,
 
     /// Provider-issued session id (Claude conversation id, Codex thread id).
     /// Adopted from `system.init` per the rules in
@@ -580,11 +580,11 @@ mod tests {
         TurnContext {
             provider: "claude".into(),
             model_id: "opus-1m".into(),
-            working_directory: "/tmp/helmor".into(),
+            working_directory: "/tmp/vexwing".into(),
             effort_level: None,
             permission_mode: None,
             fast_mode: false,
-            helmor_session_id: Some("session-1".into()),
+            vexwing_session_id: Some("session-1".into()),
             resolved_session_id: None,
             resolved_model: "claude-opus-4".into(),
             persisted_turn_count: 0,

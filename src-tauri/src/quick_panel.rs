@@ -50,7 +50,7 @@ fn create(app: &AppHandle) -> Result<()> {
         // Runs before any page script: lets index.html's CSS make the body
         // transparent for this window only, so the dark main-window background
         // never flashes behind the rounded card.
-        .initialization_script("document.documentElement.classList.add('helmor-quick-window');")
+        .initialization_script("document.documentElement.classList.add('vexwing-quick-window');")
         .build()
         .context("Failed to create quick panel window")?;
     Ok(())

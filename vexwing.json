@@ -1,0 +1,13 @@
+{
+	"scripts": {
+		"setup": "cp \"$VEXWING_ROOT_PATH/.env.local\" \"$VEXWING_WORKSPACE_PATH/.env.local\"\ncp -r \"$VEXWING_ROOT_PATH/sidecar/dist\" \"$VEXWING_WORKSPACE_PATH/sidecar/dist\"\nbun install",
+		"run": [
+			{
+				"name": "Default",
+				"command": "bun run dev",
+				"stopCommand": "",
+				"mode": "non-concurrent"
+			}
+		]
+	}
+}

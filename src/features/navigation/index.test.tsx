@@ -108,7 +108,7 @@ describe("WorkspacesSidebar", () => {
 
 		const initialRow = screen.getByRole("button", { name: "Workspace 1" });
 		expect(
-			initialRow.querySelector('[data-slot="helmor-thinking-indicator"]'),
+			initialRow.querySelector('[data-slot="vexwing-thinking-indicator"]'),
 		).toBeNull();
 
 		rerender(
@@ -124,7 +124,7 @@ describe("WorkspacesSidebar", () => {
 
 		const updatedRow = screen.getByRole("button", { name: "Workspace 1" });
 		expect(
-			updatedRow.querySelector('[data-slot="helmor-thinking-indicator"]'),
+			updatedRow.querySelector('[data-slot="vexwing-thinking-indicator"]'),
 		).not.toBeNull();
 	});
 
@@ -202,7 +202,7 @@ describe("WorkspacesSidebar", () => {
 
 		expect(screen.queryByPlaceholderText("Search repositories")).toBeNull();
 		expect(screen.queryByText("Repositories")).toBeNull();
-		expect(screen.queryByRole("option", { name: /helmor/i })).toBeNull();
+		expect(screen.queryByRole("option", { name: /vexwing/i })).toBeNull();
 		expect(onOpenNewWorkspace).toHaveBeenCalledTimes(1);
 	});
 
@@ -266,7 +266,7 @@ describe("WorkspacesSidebar", () => {
 			</TooltipProvider>,
 		);
 
-		fireEvent(window, new CustomEvent("helmor:open-sidebar-filter"));
+		fireEvent(window, new CustomEvent("vexwing:open-sidebar-filter"));
 
 		expect(screen.getByText("Group by")).toBeInTheDocument();
 		expect(screen.getByText("Sort by")).toBeInTheDocument();
@@ -877,14 +877,14 @@ describe("WorkspacesSidebar", () => {
 		const repoGroups: WorkspaceGroup[] = [
 			{
 				id: "repo:repo-1",
-				label: "helmor",
+				label: "vexwing",
 				tone: "pinned",
 				rows: [
 					{
 						...workspaceRow,
 						id: "ws-1",
 						repoId: "repo-1",
-						repoName: "helmor",
+						repoName: "vexwing",
 					},
 				],
 			},
@@ -906,7 +906,7 @@ describe("WorkspacesSidebar", () => {
 			);
 
 			const addButton = screen.getByRole("button", {
-				name: "New workspace in helmor",
+				name: "New workspace in vexwing",
 			});
 			await user.click(addButton);
 
@@ -930,7 +930,7 @@ describe("WorkspacesSidebar", () => {
 			// `+` button can nest inside it. The header itself shouldn't
 			// surface the rows.length badge.
 			const header = screen
-				.getAllByRole("button", { name: /helmor/i })
+				.getAllByRole("button", { name: /vexwing/i })
 				.find((el) => el.tagName === "DIV");
 			expect(header).toBeDefined();
 			// Row count badge is `1` for this group — assert it's NOT
@@ -957,7 +957,7 @@ describe("WorkspacesSidebar", () => {
 			expect(screen.getByLabelText("Workspace 1")).toBeInTheDocument();
 
 			await user.click(
-				screen.getByRole("button", { name: "New workspace in helmor" }),
+				screen.getByRole("button", { name: "New workspace in vexwing" }),
 			);
 
 			// Row STILL visible — click on `+` did not toggle the section
@@ -983,7 +983,7 @@ describe("WorkspacesSidebar", () => {
 			expect(screen.getByLabelText("Workspace 1")).toBeInTheDocument();
 
 			const header = screen
-				.getAllByRole("button", { name: /helmor/i })
+				.getAllByRole("button", { name: /vexwing/i })
 				.find((el) => el.tagName === "DIV");
 			expect(header).toBeDefined();
 			await user.click(header as HTMLElement);

@@ -7,7 +7,7 @@ import type { ProtocolManagerConfig } from "./session-manager.js";
 export const OPENCODE_SERVER_CONFIG: ProtocolServerConfig = {
 	id: "opencode",
 	readyPrefix: "opencode server listening",
-	binEnvVar: "HELMOR_OPENCODE_BIN_PATH",
+	binEnvVar: "VEXWING_OPENCODE_BIN_PATH",
 	platformPkg: (s) => `opencode-${s}`,
 	binName: "opencode",
 	passwordEnvVar: "OPENCODE_SERVER_PASSWORD",

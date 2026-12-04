@@ -1,5 +1,5 @@
 {
-	"name": "@helmor/registry",
+	"name": "@vexwing/registry",
 	"description": "Vexwing companion device registry — writes remote-*.helmor.ai CNAMEs for paired desktops.",
 	"private": true,
 	"version": "0.0.0",

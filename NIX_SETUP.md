@@ -37,7 +37,7 @@ This project includes a `flake.nix` for reproducible development environments us
 The repository includes a `.envrc` file that automatically loads the Nix environment:
 
 ```bash
-cd /path/to/helmor/calypso
+cd /path/to/vexwing/calypso
 
 # Allow direnv (first time only)
 direnv allow
@@ -57,7 +57,7 @@ bun run dev
 Without direnv, manually enter the Nix shell:
 
 ```bash
-cd /path/to/helmor/calypso
+cd /path/to/vexwing/calypso
 
 # Enter the development shell
 nix develop

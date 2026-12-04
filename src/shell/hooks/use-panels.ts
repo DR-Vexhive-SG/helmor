@@ -67,7 +67,7 @@ export function useShellPanels() {
 			);
 		} catch (error) {
 			console.error(
-				`[helmor] sidebar width save failed for "${SIDEBAR_WIDTH_STORAGE_KEY}"`,
+				`[vexwing] sidebar width save failed for "${SIDEBAR_WIDTH_STORAGE_KEY}"`,
 				error,
 			);
 		}
@@ -81,7 +81,7 @@ export function useShellPanels() {
 			);
 		} catch (error) {
 			console.error(
-				`[helmor] inspector width save failed for "${INSPECTOR_WIDTH_STORAGE_KEY}"`,
+				`[vexwing] inspector width save failed for "${INSPECTOR_WIDTH_STORAGE_KEY}"`,
 				error,
 			);
 		}
@@ -152,7 +152,7 @@ export function useShellPanels() {
 			overlay.style.inset = "0";
 			overlay.style.zIndex = "2147483647";
 			overlay.style.cursor = "ew-resize";
-			overlay.setAttribute("data-helmor-resize-overlay", "");
+			overlay.setAttribute("data-vexwing-resize-overlay", "");
 			overlay.setAttribute("aria-hidden", "true");
 			document.body.appendChild(overlay);
 

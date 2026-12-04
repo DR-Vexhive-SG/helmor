@@ -1,9 +1,9 @@
-// Typed shell event bus. Replaces ad-hoc `window.dispatchEvent("helmor:foo")`
+// Typed shell event bus. Replaces ad-hoc `window.dispatchEvent("vexwing:foo")`
 // strings with a single discriminated union, so emitters and listeners share
 // one source of truth.
 //
 // The transport is still `window.dispatchEvent` so existing
-// `addEventListener("helmor:foo")` callsites in features/* keep working
+// `addEventListener("vexwing:foo")` callsites in features/* keep working
 // during the gradual migration.
 import { useEffect, useRef } from "react";
 import type {
@@ -64,7 +64,7 @@ export type ShellEventOf<T extends ShellEventType> = Extract<
 	{ type: T }
 >;
 
-const EVENT_PREFIX = "helmor:";
+const EVENT_PREFIX = "vexwing:";
 
 export function shellEventName(type: ShellEventType): string {
 	return `${EVENT_PREFIX}${type}`;

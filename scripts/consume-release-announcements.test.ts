@@ -58,7 +58,7 @@ async function createRepo(options?: {
 
 describe("consumeReleaseAnnouncements", () => {
 	beforeEach(async () => {
-		repoRoot = await mkdtemp(join(tmpdir(), "helmor-announcements-"));
+		repoRoot = await mkdtemp(join(tmpdir(), "vexwing-announcements-"));
 	});
 
 	afterEach(async () => {

@@ -819,11 +819,11 @@ pub struct RunAction {
     /// other regardless of mode.
     pub mode: String,
     /// True when this action's name/command/mode come from a
-    /// `helmor.json` declaration (settings UI shows the row read-only).
+    /// `vexwing.json` declaration (settings UI shows the row read-only).
     pub from_project: bool,
     /// Optional graceful-stop command. When set, clicking Stop runs this
     /// shell snippet (same env + cwd as `command`) to completion before
-    /// helmor signals the main process. The user can short-circuit a
+    /// vexwing signals the main process. The user can short-circuit a
     /// long-running cleanup by re-clicking Stop ("Force Stop"). `None`
     /// preserves today's behavior exactly. JSON field name: `stopCommand`.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -836,16 +836,16 @@ pub struct RepoScripts {
     pub setup_script: Option<String>,
     pub archive_script: Option<String>,
     pub setup_from_project: bool,
-    /// True when *any* run action came from `helmor.json` (the entire run
+    /// True when *any* run action came from `vexwing.json` (the entire run
     /// list is project-owned when this is true — we don't mix DB and
     /// project-defined actions in the same response).
     pub run_from_project: bool,
     pub archive_from_project: bool,
     /// Auto-run setup on workspace creation. DB-only — not configurable
-    /// from `helmor.json`. Defaults to true.
+    /// from `vexwing.json`. Defaults to true.
     pub auto_run_setup: bool,
     /// All run actions for this repo, in display order. May come from
-    /// `helmor.json` (locked) or from the `repo_run_actions` table. The
+    /// `vexwing.json` (locked) or from the `repo_run_actions` table. The
     /// list is empty when neither source declares a run script.
     pub run_actions: Vec<RunAction>,
 }
@@ -863,10 +863,10 @@ pub struct RepoPreferences {
 
 /// Resolve repo scripts using a fixed priority:
 ///
-///   1. The workspace's worktree `helmor.json` — highest priority, only
+///   1. The workspace's worktree `vexwing.json` — highest priority, only
 ///      consulted when `workspace_id` is supplied AND the worktree dir
 ///      exists on disk.
-///   2. The source repo root's `helmor.json` — used whenever (1) can't
+///   2. The source repo root's `vexwing.json` — used whenever (1) can't
 ///      apply: no `workspace_id`, unknown workspace, or worktree missing
 ///      (archived / broken / pre-Phase-2 creation).
 ///   3. DB-level config (`repos.setup_script/archive_script` for
@@ -876,24 +876,24 @@ pub struct RepoPreferences {
 /// page, script execution, archive hook) — there is no special-case
 /// branch for "creation in flight" or "no workspace context".
 pub fn load_repo_scripts(repo_id: &str, workspace_id: Option<&str>) -> Result<RepoScripts> {
-    // Priority 1: workspace worktree helmor.json.
+    // Priority 1: workspace worktree vexwing.json.
     let worktree_project = workspace_id.and_then(|ws_id| {
         crate::models::workspaces::load_workspace_record_by_id(ws_id)
             .ok()
             .flatten()
             .and_then(|ws| crate::workspace::helpers::workspace_path(&ws).ok())
             .filter(|dir| dir.is_dir())
-            .and_then(|dir| load_helmor_json_scripts(&dir, repo_id))
+            .and_then(|dir| load_vexwing_json_scripts(&dir, repo_id))
     });
 
-    // Priority 2: source repo root helmor.json (worktree missing or no
+    // Priority 2: source repo root vexwing.json (worktree missing or no
     // workspace context at all).
     let project = worktree_project.or_else(|| {
         load_repository_by_id(repo_id)
             .ok()
             .flatten()
             .and_then(|repo| {
-                load_helmor_json_scripts(&PathBuf::from(repo.root_path.trim()), repo_id)
+                load_vexwing_json_scripts(&PathBuf::from(repo.root_path.trim()), repo_id)
             })
     });
 
@@ -980,8 +980,26 @@ struct VexwingJsonScripts {
     archive: Option<String>,
 }
 
-fn load_helmor_json_scripts(root_path: &Path, repo_id: &str) -> Option<VexwingJsonScripts> {
-    parse_project_config_scripts(&root_path.join("helmor.json"), repo_id)
+/// Project config file name. `helmor.json` is the pre-Vexwing name; it is still
+/// read so a repository that has not been renamed keeps its scripts.
+pub(crate) const PROJECT_CONFIG_FILE: &str = "vexwing.json";
+const LEGACY_PROJECT_CONFIG_FILE: &str = "helmor.json";
+
+/// `vexwing.json` inside `root`, falling back to the legacy `helmor.json`.
+pub(crate) fn project_config_path(root: &Path) -> PathBuf {
+    let current = root.join(PROJECT_CONFIG_FILE);
+    if current.is_file() {
+        return current;
+    }
+    let legacy = root.join(LEGACY_PROJECT_CONFIG_FILE);
+    if legacy.is_file() {
+        return legacy;
+    }
+    current
+}
+
+fn load_vexwing_json_scripts(root_path: &Path, repo_id: &str) -> Option<VexwingJsonScripts> {
+    parse_project_config_scripts(&project_config_path(root_path), repo_id)
 }
 
 fn parse_project_config_scripts(config_path: &Path, repo_id: &str) -> Option<VexwingJsonScripts> {
@@ -1025,7 +1043,7 @@ fn parse_project_config_scripts(config_path: &Path, repo_id: &str) -> Option<Vex
 ///   - `"run": [{"name": "…", "command": "…", "mode"?: "…"}]` — array of
 ///     fully-specified actions. **Both `name` and `command` are required
 ///     and must be non-blank**; entries missing either are skipped. We
-///     deliberately don't synthesise a fallback name here — helmor.json
+///     deliberately don't synthesise a fallback name here — vexwing.json
 ///     is checked-in project config, ambiguity should fail loudly (or at
 ///     least invisibly) rather than land in the UI as "Default 3".
 ///
@@ -1142,7 +1160,7 @@ fn validate_run_mode(mode: &str) -> Result<&str> {
 /// Append a new run action to the end of the repo's list and return the
 /// resulting row. The new id is server-generated so callers can't collide
 /// with the deterministic `legacy:` / `project:` ids reserved for
-/// fallback and helmor.json actions.
+/// fallback and vexwing.json actions.
 pub fn create_repo_run_action(
     repo_id: &str,
     name: &str,

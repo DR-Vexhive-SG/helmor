@@ -25,7 +25,7 @@ import {
 import { BranchPickerPopover } from "@/components/branch-picker";
 import { CachedAvatar } from "@/components/cached-avatar";
 import { TrafficLightSpacer } from "@/components/chrome/traffic-light-spacer";
-import { VexwingThinkingIndicator } from "@/components/helmor-thinking-indicator";
+import { VexwingThinkingIndicator } from "@/components/vexwing-thinking-indicator";
 import {
 	ClaudeIcon,
 	CursorIcon,
@@ -67,7 +67,7 @@ import {
 import { I18nText, useI18n } from "@/lib/i18n";
 import { initialsFor } from "@/lib/initials";
 import {
-	helmorQueryKeys,
+	vexwingQueryKeys,
 	workspaceAccountProfileQueryOptions,
 	workspaceDetailQueryOptions,
 	workspaceForgeActionStatusQueryOptions,
@@ -412,7 +412,7 @@ export const WorkspacePanelHeader = memo(function WorkspacePanelHeader({
 												if (branch === workspace.intendedTargetBranch) {
 													return;
 												}
-												const detailKey = helmorQueryKeys.workspaceDetail(
+												const detailKey = vexwingQueryKeys.workspaceDetail(
 													workspace.id,
 												);
 												const previousDetail =
@@ -432,7 +432,7 @@ export const WorkspacePanelHeader = memo(function WorkspacePanelHeader({
 												// Invalidate changes so diff section shows loading.
 												if (workspace.rootPath) {
 													void queryClient.invalidateQueries({
-														queryKey: helmorQueryKeys.workspaceChanges(
+														queryKey: vexwingQueryKeys.workspaceChanges(
 															workspace.rootPath,
 															workspace.id,
 														),
@@ -445,13 +445,13 @@ export const WorkspacePanelHeader = memo(function WorkspacePanelHeader({
 														// Recompute sync status vs. new target now; don't wait for 10s poll.
 														void queryClient.invalidateQueries({
 															queryKey:
-																helmorQueryKeys.workspaceGitActionStatus(
+																vexwingQueryKeys.workspaceGitActionStatus(
 																	workspace.id,
 																),
 														});
 														if (workspace.rootPath) {
 															void queryClient.invalidateQueries({
-																queryKey: helmorQueryKeys.workspaceChanges(
+																queryKey: vexwingQueryKeys.workspaceChanges(
 																	workspace.rootPath,
 																	workspace.id,
 																),

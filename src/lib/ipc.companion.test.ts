@@ -6,24 +6,24 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // through to the onboarding flow (which shows demo workspaces).
 //
 // `isTauriRuntime()` is false under jsdom (no `__TAURI_INTERNALS__`), so setting
-// `window.__HELMOR_COMPANION__` flips the module onto the HTTP/fetch path.
+// `window.__VEXWING_COMPANION__` flips the module onto the HTTP/fetch path.
 // `vi.resetModules()` re-evaluates the module-level `COMPANION` const per test.
 describe("companion auth state", () => {
-	const TOKEN_KEY = "helmor.companion.pat";
-	type CompanionWindow = { __HELMOR_COMPANION__?: unknown };
+	const TOKEN_KEY = "vexwing.companion.pat";
+	type CompanionWindow = { __VEXWING_COMPANION__?: unknown };
 
 	beforeEach(() => {
 		vi.resetModules();
 		localStorage.clear();
 		sessionStorage.clear();
 		window.history.replaceState(null, "", "/");
-		(window as unknown as CompanionWindow).__HELMOR_COMPANION__ = {
+		(window as unknown as CompanionWindow).__VEXWING_COMPANION__ = {
 			base: "https://companion.test",
 		};
 	});
 
 	afterEach(() => {
-		(window as unknown as CompanionWindow).__HELMOR_COMPANION__ = undefined;
+		(window as unknown as CompanionWindow).__VEXWING_COMPANION__ = undefined;
 		vi.unstubAllGlobals();
 		localStorage.clear();
 		sessionStorage.clear();

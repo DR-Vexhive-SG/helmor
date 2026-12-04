@@ -5,7 +5,7 @@ import {
 } from "@tanstack/react-query";
 import { useCallback } from "react";
 import { getKimiProviderConfig } from "@/lib/api";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import {
 	type KimiCachedModel,
 	type KimiProviderSettings,
@@ -64,10 +64,10 @@ export function useKimiModelSync(): KimiModelSync {
 				updateSettings({ kimiProvider: { ...kimi, ...patch } }),
 			);
 			queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.agentModelSections,
+				queryKey: vexwingQueryKeys.agentModelSections,
 			});
 			queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.kimiProviderConfig,
+				queryKey: vexwingQueryKeys.kimiProviderConfig,
 			});
 		},
 	});

@@ -12,7 +12,7 @@
 	"plugins": {
 		"deep-link": {
 			"desktop": {
-				"schemes": ["helmor", "helmor-dev"]
+				"schemes": ["vexwing", "vexwing-dev"]
 			}
 		},
 		"updater": {
@@ -55,7 +55,7 @@
 		"active": true,
 		"createUpdaterArtifacts": true,
 		"targets": "all",
-		"externalBin": ["../sidecar/dist/helmor-sidecar"],
+		"externalBin": ["../sidecar/dist/vexwing-sidecar"],
 		"resources": {
 			"../sidecar/dist/vendor/": "vendor",
 			"../NOTICE": "NOTICE",

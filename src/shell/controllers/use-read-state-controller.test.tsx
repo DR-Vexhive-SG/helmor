@@ -7,7 +7,7 @@ import type {
 	WorkspaceGroup,
 	WorkspaceSessionSummary,
 } from "@/lib/api";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { resetSidebarMutationGate } from "@/lib/sidebar-mutation-gate";
 import { useReadStateController } from "./use-read-state-controller";
 
@@ -64,7 +64,7 @@ function makeDetail(
 		id,
 		title: `Workspace ${id}`,
 		repoId: "repo-1",
-		repoName: "helmor",
+		repoName: "vexwing",
 		repoInitials: "HE",
 		repoIconSrc: null,
 		remote: "origin",
@@ -108,7 +108,7 @@ function makeGroups(rowOverrides: {
 				{
 					id: rowOverrides.id,
 					title: `Workspace ${rowOverrides.id}`,
-					repoName: "helmor",
+					repoName: "vexwing",
 					repoInitials: "HE",
 					state: "ready",
 					status: "in-progress",
@@ -143,11 +143,11 @@ function seedCacheForWorkspace(
 	detailOverrides: Partial<WorkspaceDetail> = {},
 ) {
 	queryClient.setQueryData<WorkspaceSessionSummary[]>(
-		helmorQueryKeys.workspaceSessions(workspaceId),
+		vexwingQueryKeys.workspaceSessions(workspaceId),
 		sessions,
 	);
 	queryClient.setQueryData<WorkspaceDetail>(
-		helmorQueryKeys.workspaceDetail(workspaceId),
+		vexwingQueryKeys.workspaceDetail(workspaceId),
 		makeDetail(workspaceId, {
 			hasUnread: true,
 			workspaceUnread: 1,
@@ -156,7 +156,7 @@ function seedCacheForWorkspace(
 		}),
 	);
 	queryClient.setQueryData<WorkspaceGroup[]>(
-		helmorQueryKeys.workspaceGroups,
+		vexwingQueryKeys.workspaceGroups,
 		makeGroups({
 			id: workspaceId,
 			hasUnread: true,
@@ -221,12 +221,12 @@ describe("useReadStateController mark-read effect", () => {
 
 		// Optimistic patches applied before the IPC resolved.
 		const sessions = queryClient.getQueryData<WorkspaceSessionSummary[]>(
-			helmorQueryKeys.workspaceSessions("ws-1"),
+			vexwingQueryKeys.workspaceSessions("ws-1"),
 		);
 		expect(sessions?.find((s) => s.id === "session-A")?.unreadCount).toBe(0);
 
 		const detail = queryClient.getQueryData<WorkspaceDetail>(
-			helmorQueryKeys.workspaceDetail("ws-1"),
+			vexwingQueryKeys.workspaceDetail("ws-1"),
 		);
 		expect(detail?.workspaceUnread).toBe(0);
 		expect(detail?.unreadSessionCount).toBe(0);
@@ -248,13 +248,13 @@ describe("useReadStateController mark-read effect", () => {
 		// Capture the exact previous snapshots the controller will save
 		// for rollback — the assertion is "post-rollback === pre-call".
 		const previousSessions = queryClient.getQueryData(
-			helmorQueryKeys.workspaceSessions("ws-1"),
+			vexwingQueryKeys.workspaceSessions("ws-1"),
 		);
 		const previousDetail = queryClient.getQueryData(
-			helmorQueryKeys.workspaceDetail("ws-1"),
+			vexwingQueryKeys.workspaceDetail("ws-1"),
 		);
 		const previousGroups = queryClient.getQueryData(
-			helmorQueryKeys.workspaceGroups,
+			vexwingQueryKeys.workspaceGroups,
 		);
 
 		// Silence the controller's `console.error` so the rejection
@@ -274,12 +274,12 @@ describe("useReadStateController mark-read effect", () => {
 		});
 
 		expect(
-			queryClient.getQueryData(helmorQueryKeys.workspaceSessions("ws-1")),
+			queryClient.getQueryData(vexwingQueryKeys.workspaceSessions("ws-1")),
 		).toEqual(previousSessions);
 		expect(
-			queryClient.getQueryData(helmorQueryKeys.workspaceDetail("ws-1")),
+			queryClient.getQueryData(vexwingQueryKeys.workspaceDetail("ws-1")),
 		).toEqual(previousDetail);
-		expect(queryClient.getQueryData(helmorQueryKeys.workspaceGroups)).toEqual(
+		expect(queryClient.getQueryData(vexwingQueryKeys.workspaceGroups)).toEqual(
 			previousGroups,
 		);
 
@@ -393,7 +393,7 @@ describe("useReadStateController mark-read effect", () => {
 		expect(apiMocks.markSessionRead).not.toHaveBeenCalled();
 		// No optimistic patch landed on the selected workspace's caches.
 		const sessions = queryClient.getQueryData<WorkspaceSessionSummary[]>(
-			helmorQueryKeys.workspaceSessions("ws-1"),
+			vexwingQueryKeys.workspaceSessions("ws-1"),
 		);
 		expect(sessions?.find((s) => s.id === "session-A")?.unreadCount).toBe(2);
 
@@ -407,7 +407,7 @@ describe("useReadStateController mark-read effect", () => {
 			expect(apiMocks.markSessionRead).toHaveBeenCalledWith("session-A"),
 		);
 		const patched = queryClient.getQueryData<WorkspaceSessionSummary[]>(
-			helmorQueryKeys.workspaceSessions("ws-1"),
+			vexwingQueryKeys.workspaceSessions("ws-1"),
 		);
 		expect(patched?.find((s) => s.id === "session-A")?.unreadCount).toBe(0);
 	});
@@ -484,7 +484,7 @@ describe("useReadStateController mark-read effect", () => {
 		await waitFor(() => expect(apiMocks.markSessionRead).toHaveBeenCalled());
 
 		const detail = queryClient.getQueryData<WorkspaceDetail>(
-			helmorQueryKeys.workspaceDetail("ws-1"),
+			vexwingQueryKeys.workspaceDetail("ws-1"),
 		);
 		// session-A is now read but session-B still unread.
 		expect(detail?.unreadSessionCount).toBe(1);

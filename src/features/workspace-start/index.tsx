@@ -758,7 +758,7 @@ export function WorkspaceStartPage({
 								>
 									{repositories.length === 0 ? (
 										// No repos → swap the repo-bound modes for an "Add a
-										// repository" CTA that fires `helmor:open-add-repository`
+										// repository" CTA that fires `vexwing:open-add-repository`
 										// (sidebar listener opens its add-repo sub-menu).
 										<>
 											<DropdownMenuItem

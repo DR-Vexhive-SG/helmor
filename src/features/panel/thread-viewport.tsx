@@ -13,7 +13,7 @@ import {
 	useState,
 } from "react";
 import { useStickToBottom } from "use-stick-to-bottom";
-import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/vexwing-logo-animated";
 import { Button } from "@/components/ui/button";
 import type { ThreadMessageLike } from "@/lib/api";
 import { VexwingProfiler } from "@/lib/dev-react-profiler";

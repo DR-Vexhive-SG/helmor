@@ -13,7 +13,7 @@ import {
 	type WorkspaceSessionSummary,
 } from "@/lib/api";
 import { translateSource } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { requestSidebarReconcile } from "@/lib/sidebar-mutation-gate";
 import {
 	recomputeWorkspaceDetailUnread,
@@ -156,32 +156,32 @@ export function useReadStateController(
 
 		// Snapshot for rollback on IPC failure.
 		const previousGroups = queryClient.getQueryData(
-			helmorQueryKeys.workspaceGroups,
+			vexwingQueryKeys.workspaceGroups,
 		);
 		const previousDetail = workspaceId
-			? queryClient.getQueryData(helmorQueryKeys.workspaceDetail(workspaceId))
+			? queryClient.getQueryData(vexwingQueryKeys.workspaceDetail(workspaceId))
 			: undefined;
 		const previousSessions = workspaceId
-			? queryClient.getQueryData(helmorQueryKeys.workspaceSessions(workspaceId))
+			? queryClient.getQueryData(vexwingQueryKeys.workspaceSessions(workspaceId))
 			: undefined;
 
 		let remainingUnread = 0;
 		if (workspaceId) {
 			const currentSessions = queryClient.getQueryData<
 				WorkspaceSessionSummary[] | undefined
-			>(helmorQueryKeys.workspaceSessions(workspaceId));
+			>(vexwingQueryKeys.workspaceSessions(workspaceId));
 			if (Array.isArray(currentSessions)) {
 				const patched = currentSessions.map((session) =>
 					session.id === sessionId ? { ...session, unreadCount: 0 } : session,
 				);
 				remainingUnread = patched.filter((s) => s.unreadCount > 0).length;
 				queryClient.setQueryData<WorkspaceSessionSummary[]>(
-					helmorQueryKeys.workspaceSessions(workspaceId),
+					vexwingQueryKeys.workspaceSessions(workspaceId),
 					patched,
 				);
 			}
 			queryClient.setQueryData<WorkspaceGroup[] | undefined>(
-				helmorQueryKeys.workspaceGroups,
+				vexwingQueryKeys.workspaceGroups,
 				(current) =>
 					recomputeWorkspaceUnreadInGroups(
 						current,
@@ -190,7 +190,7 @@ export function useReadStateController(
 					),
 			);
 			queryClient.setQueryData<WorkspaceDetail | null | undefined>(
-				helmorQueryKeys.workspaceDetail(workspaceId),
+				vexwingQueryKeys.workspaceDetail(workspaceId),
 				(current) =>
 					current
 						? recomputeWorkspaceDetailUnread(current, remainingUnread)
@@ -205,10 +205,10 @@ export function useReadStateController(
 				if (workspaceId) {
 					invalidations.push(
 						queryClient.invalidateQueries({
-							queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+							queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 						}),
 						queryClient.invalidateQueries({
-							queryKey: helmorQueryKeys.workspaceSessions(workspaceId),
+							queryKey: vexwingQueryKeys.workspaceSessions(workspaceId),
 						}),
 					);
 				}
@@ -216,16 +216,16 @@ export function useReadStateController(
 			})
 			.catch((error) => {
 				queryClient.setQueryData(
-					helmorQueryKeys.workspaceGroups,
+					vexwingQueryKeys.workspaceGroups,
 					previousGroups,
 				);
 				if (workspaceId) {
 					queryClient.setQueryData(
-						helmorQueryKeys.workspaceDetail(workspaceId),
+						vexwingQueryKeys.workspaceDetail(workspaceId),
 						previousDetail,
 					);
 					queryClient.setQueryData(
-						helmorQueryKeys.workspaceSessions(workspaceId),
+						vexwingQueryKeys.workspaceSessions(workspaceId),
 						previousSessions,
 					);
 				}
@@ -258,10 +258,10 @@ export function useReadStateController(
 						requestSidebarReconcile(queryClient);
 						return Promise.all([
 							queryClient.invalidateQueries({
-								queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+								queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 							}),
 							queryClient.invalidateQueries({
-								queryKey: helmorQueryKeys.workspaceSessions(workspaceId),
+								queryKey: vexwingQueryKeys.workspaceSessions(workspaceId),
 							}),
 						]);
 					})
@@ -273,7 +273,7 @@ export function useReadStateController(
 			if (document.hasFocus() && isCurrentSession) return;
 			const name =
 				queryClient.getQueryData<WorkspaceDetail | null>(
-					helmorQueryKeys.workspaceDetail(workspaceId),
+					vexwingQueryKeys.workspaceDetail(workspaceId),
 				)?.title ?? translateSource("workspace");
 			notifyRef.current({
 				title: translateSource("sessionCompleted"),
@@ -295,9 +295,9 @@ export function useReadStateController(
 			if (!detail) return;
 			onSessionCompleted(detail.sessionId, detail.workspaceId);
 		};
-		window.addEventListener("helmor:terminal-session-idle", handler);
+		window.addEventListener("vexwing:terminal-session-idle", handler);
 		return () =>
-			window.removeEventListener("helmor:terminal-session-idle", handler);
+			window.removeEventListener("vexwing:terminal-session-idle", handler);
 	}, [onSessionCompleted]);
 
 	const onSessionAborted = useCallback((sessionId: string) => {
@@ -317,7 +317,7 @@ export function useReadStateController(
 				if (count > prev) {
 					const name =
 						queryClient.getQueryData<WorkspaceDetail | null>(
-							helmorQueryKeys.workspaceDetail(workspaceId),
+							vexwingQueryKeys.workspaceDetail(workspaceId),
 						)?.title ?? translateSource("workspace");
 					notifyRef.current({
 						title: translateSource("inputNeeded"),
@@ -370,10 +370,10 @@ export function useReadStateController(
 			requestSidebarReconcile(queryClient);
 			await Promise.all([
 				queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceDetail(next.workspaceId),
+					queryKey: vexwingQueryKeys.workspaceDetail(next.workspaceId),
 				}),
 				queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceSessions(next.workspaceId),
+					queryKey: vexwingQueryKeys.workspaceSessions(next.workspaceId),
 				}),
 			]);
 			onReopenSelectWorkspaceRef.current(next.workspaceId);

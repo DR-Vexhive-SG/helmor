@@ -283,7 +283,7 @@ export function useWorkspaceInspectorSidebar({
 			);
 		} catch (error) {
 			console.error(
-				`[helmor] actions open save failed for "${INSPECTOR_ACTIONS_OPEN_STORAGE_KEY}"`,
+				`[vexwing] actions open save failed for "${INSPECTOR_ACTIONS_OPEN_STORAGE_KEY}"`,
 				error,
 			);
 		}
@@ -297,7 +297,7 @@ export function useWorkspaceInspectorSidebar({
 			);
 		} catch (error) {
 			console.error(
-				`[helmor] tabs open save failed for "${INSPECTOR_TABS_OPEN_STORAGE_KEY}"`,
+				`[vexwing] tabs open save failed for "${INSPECTOR_TABS_OPEN_STORAGE_KEY}"`,
 				error,
 			);
 		}
@@ -308,7 +308,7 @@ export function useWorkspaceInspectorSidebar({
 			window.localStorage.setItem(INSPECTOR_ACTIVE_TAB_STORAGE_KEY, activeTab);
 		} catch (error) {
 			console.error(
-				`[helmor] active tab save failed for "${INSPECTOR_ACTIVE_TAB_STORAGE_KEY}"`,
+				`[vexwing] active tab save failed for "${INSPECTOR_ACTIVE_TAB_STORAGE_KEY}"`,
 				error,
 			);
 		}
@@ -322,7 +322,7 @@ export function useWorkspaceInspectorSidebar({
 			);
 		} catch (error) {
 			console.error(
-				`[helmor] changes height save failed for "${INSPECTOR_CHANGES_HEIGHT_STORAGE_KEY}"`,
+				`[vexwing] changes height save failed for "${INSPECTOR_CHANGES_HEIGHT_STORAGE_KEY}"`,
 				error,
 			);
 		}
@@ -336,7 +336,7 @@ export function useWorkspaceInspectorSidebar({
 			);
 		} catch (error) {
 			console.error(
-				`[helmor] tabs height save failed for "${INSPECTOR_TABS_HEIGHT_STORAGE_KEY}"`,
+				`[vexwing] tabs height save failed for "${INSPECTOR_TABS_HEIGHT_STORAGE_KEY}"`,
 				error,
 			);
 		}
@@ -374,8 +374,8 @@ export function useWorkspaceInspectorSidebar({
 				startScript(repoId, "run", workspaceId, resolvedActiveId);
 			}
 		};
-		window.addEventListener("helmor:run-script", handler);
-		return () => window.removeEventListener("helmor:run-script", handler);
+		window.addEventListener("vexwing:run-script", handler);
+		return () => window.removeEventListener("vexwing:run-script", handler);
 	}, [repoId, workspaceId, resolvedActiveId]);
 
 	const isResizing = resizeState !== null;
@@ -557,7 +557,7 @@ export function useWorkspaceInspectorSidebar({
 		overlay.style.inset = "0";
 		overlay.style.zIndex = "2147483647";
 		overlay.style.cursor = "ns-resize";
-		overlay.setAttribute("data-helmor-resize-overlay", "");
+		overlay.setAttribute("data-vexwing-resize-overlay", "");
 		overlay.setAttribute("aria-hidden", "true");
 		document.body.appendChild(overlay);
 

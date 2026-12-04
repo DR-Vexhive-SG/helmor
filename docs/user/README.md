@@ -14,7 +14,7 @@ follow [Your first workspace](get-started/your-first-workspace.md).
 | [Introduction](get-started/introduction.md) | What Vexwing is, the core ideas, and a tour of the window |
 | [Install](get-started/install.md) | Download, first-launch setup, updates, and the CLI |
 | [Your first workspace](get-started/your-first-workspace.md) | From adding a repository to merging your first agent-written PR |
-| [Configure your project](get-started/configure-your-project.md) | `helmor.json`: setup, run, and archive scripts; repository settings |
+| [Configure your project](get-started/configure-your-project.md) | `vexwing.json`: setup, run, and archive scripts; repository settings |
 
 ## Concepts
 

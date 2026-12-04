@@ -175,20 +175,20 @@ describe("extractPort", () => {
 describe("extractDeclaredUrls", () => {
 	it("extracts a marker URL with a named host and no port", () => {
 		expect(
-			extractDeclaredUrls("helmor:url=https://achernar.localhost"),
+			extractDeclaredUrls("vexwing:url=https://achernar.localhost"),
 		).toEqual(["https://achernar.localhost"]);
 	});
 
 	it("survives ANSI wrapping and CRLF line endings", () => {
 		expect(
 			extractDeclaredUrls(
-				"\x1b[32mhelmor:url=https://achernar.localhost\x1b[0m\r\nbooting…\r\n",
+				"\x1b[32mvexwing:url=https://achernar.localhost\x1b[0m\r\nbooting…\r\n",
 			),
 		).toEqual(["https://achernar.localhost"]);
 	});
 
 	it("tolerates leading indentation", () => {
-		expect(extractDeclaredUrls("  \thelmor:url=http://app.test\n")).toEqual([
+		expect(extractDeclaredUrls("  \tvexwing:url=http://app.test\n")).toEqual([
 			"http://app.test",
 		]);
 	});
@@ -196,37 +196,37 @@ describe("extractDeclaredUrls", () => {
 	it("collects multiple declarations in order", () => {
 		expect(
 			extractDeclaredUrls(
-				"helmor:url=https://web.localhost\nnoise\nhelmor:url=https://api.localhost\n",
+				"vexwing:url=https://web.localhost\nnoise\nvexwing:url=https://api.localhost\n",
 			),
 		).toEqual(["https://web.localhost", "https://api.localhost"]);
 	});
 
 	it("ignores markers that are not at the start of a line", () => {
 		expect(
-			extractDeclaredUrls("see helmor:url=https://evil.test for details"),
+			extractDeclaredUrls("see vexwing:url=https://evil.test for details"),
 		).toEqual([]);
 	});
 
 	it("ignores non-http schemes", () => {
-		expect(extractDeclaredUrls("helmor:url=ftp://nope.test\n")).toEqual([]);
-		expect(extractDeclaredUrls("helmor:url=nonsense\n")).toEqual([]);
+		expect(extractDeclaredUrls("vexwing:url=ftp://nope.test\n")).toEqual([]);
+		expect(extractDeclaredUrls("vexwing:url=nonsense\n")).toEqual([]);
 	});
 
 	it("strips trailing sentence punctuation", () => {
-		expect(extractDeclaredUrls("helmor:url=https://app.test.\n")).toEqual([
+		expect(extractDeclaredUrls("vexwing:url=https://app.test.\n")).toEqual([
 			"https://app.test",
 		]);
 	});
 
 	it("is stateless across calls despite the shared global regex", () => {
-		const input = "helmor:url=https://app.test\n";
+		const input = "vexwing:url=https://app.test\n";
 		expect(extractDeclaredUrls(input)).toEqual(extractDeclaredUrls(input));
 	});
 });
 
 describe("trailingPartialLine", () => {
 	it("returns text after the last newline", () => {
-		expect(trailingPartialLine("a\nb\nhelmor:url=htt")).toBe("helmor:url=htt");
+		expect(trailingPartialLine("a\nb\nvexwing:url=htt")).toBe("vexwing:url=htt");
 	});
 
 	it("returns the whole input when there is no newline", () => {

@@ -223,11 +223,11 @@ export function AppOnboarding({ onComplete }: AppOnboardingProps) {
 
 	return (
 		<main
-			aria-label={t("helmorOnboarding")}
+			aria-label={t("vexwingOnboarding")}
 			className="relative h-dvh overflow-hidden bg-background font-sans text-foreground antialiased"
 		>
 			<div
-				aria-label={t("helmorOnboardingDragRegion")}
+				aria-label={t("vexwingOnboardingDragRegion")}
 				className="absolute inset-x-0 top-0 z-20 flex h-11 items-center"
 			>
 				<TrafficLightSpacer side="left" width={94} />

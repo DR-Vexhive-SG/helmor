@@ -41,7 +41,7 @@ export type CustomProvider = {
 	/** CLOUD_ML_REGION; empty → "global". */
 	vertexRegion?: string;
 	/** "token" (default — `apiKey` holds the gateway token) | "keychain".
-	 *  Keychain item names are fixed: service `helmor-anthropic-auth-token`,
+	 *  Keychain item names are fixed: service `vexwing-anthropic-auth-token`,
 	 *  account = provider id. */
 	vertexAuthMode?: string;
 	headers?: Record<string, string>;

@@ -122,17 +122,17 @@ describe("isFirstVexwingBoot", () => {
 		vi.restoreAllMocks();
 	});
 
-	it("reports true when no helmor-* keys exist", () => {
+	it("reports true when no vexwing-* keys exist", () => {
 		expect(isFirstVexwingBoot()).toBe(true);
 	});
 
-	it("reports false when helmor-theme is set (existing user)", () => {
-		window.localStorage.setItem("helmor-theme", "dark");
+	it("reports false when vexwing-theme is set (existing user)", () => {
+		window.localStorage.setItem("vexwing-theme", "dark");
 		expect(isFirstVexwingBoot()).toBe(false);
 	});
 
-	it("reports false when helmor-dark-theme is set (existing user)", () => {
-		window.localStorage.setItem("helmor-dark-theme", "midnight");
+	it("reports false when vexwing-dark-theme is set (existing user)", () => {
+		window.localStorage.setItem("vexwing-dark-theme", "midnight");
 		expect(isFirstVexwingBoot()).toBe(false);
 	});
 

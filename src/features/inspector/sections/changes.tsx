@@ -61,7 +61,7 @@ import {
 import { formatSource, I18nText, translateSource, useI18n } from "@/lib/i18n";
 import { openUrl } from "@/lib/platform-bridge";
 import {
-	helmorQueryKeys,
+	vexwingQueryKeys,
 	workspaceForgeActionStatusQueryOptions,
 	workspaceForgeQueryOptions,
 } from "@/lib/query-client";
@@ -192,7 +192,7 @@ function ChangesSectionImpl({
 	});
 	const cachedForgeDetection = workspaceId
 		? queryClient.getQueryData<ForgeDetection>(
-				helmorQueryKeys.workspaceForge(workspaceId),
+				vexwingQueryKeys.workspaceForge(workspaceId),
 			)
 		: null;
 	const forgeDetection = forgeQuery.data ?? cachedForgeDetection ?? null;

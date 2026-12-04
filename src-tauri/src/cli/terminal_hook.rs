@@ -1,9 +1,9 @@
-//! `helmor terminal-hook` — receives an agent CLI's hook callback.
+//! `vexwing terminal-hook` — receives an agent CLI's hook callback.
 //!
 //! Registered as the hook command for Terminal-Mode agents (claude/codex).
 //! The agent runs it on lifecycle events with the hook payload
 //! on stdin; the owning terminal session id arrives via the
-//! `HELMOR_TERMINAL_SESSION_ID` env var (injected when Vexwing spawns the PTY).
+//! `VEXWING_TERMINAL_SESSION_ID` env var (injected when Vexwing spawns the PTY).
 //!
 //! Its job for M4a: persist the agent's real session id into
 //! `sessions.provider_session_id` so a later relaunch can `--resume`. It is a
@@ -18,7 +18,7 @@ use anyhow::Result;
 use super::args::Cli;
 
 pub fn run(agent: &str, _cli: &Cli) -> Result<()> {
-    let Ok(terminal_session_id) = std::env::var("HELMOR_TERMINAL_SESSION_ID") else {
+    let Ok(terminal_session_id) = std::env::var("VEXWING_TERMINAL_SESSION_ID") else {
         return Ok(());
     };
     if terminal_session_id.is_empty() {

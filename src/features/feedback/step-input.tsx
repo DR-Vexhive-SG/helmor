@@ -8,7 +8,7 @@ import {
 import type { ExistingVexwingRepo } from "@/lib/api";
 import { I18nText, useI18n } from "@/lib/i18n";
 
-import { HELMOR_UPSTREAM_SLUG } from "./constants";
+import { VEXWING_UPSTREAM_SLUG } from "./constants";
 
 type StepInputProps = {
 	input: string;
@@ -82,7 +82,7 @@ export function StepInput({
 					{confirming ? (
 						<>
 							{f("willOpenIssueSlug", {
-								slug: HELMOR_UPSTREAM_SLUG,
+								slug: VEXWING_UPSTREAM_SLUG,
 							})}{" "}
 							<I18nText source="confirm2" />
 						</>

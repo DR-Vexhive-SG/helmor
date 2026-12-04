@@ -52,8 +52,8 @@ Parallelism composes with your shell. The CLI can create workspaces and send
 prompts without touching the GUI:
 
 ```bash
-helmor workspace new --repo myapp
-helmor send --workspace myapp/refactor-auth "Extract the session logic into its own module."
+vexwing workspace new --repo myapp
+vexwing send --workspace myapp/refactor-auth "Extract the session logic into its own module."
 ```
 
 See [CLI & MCP](../reference/cli-and-mcp.md).

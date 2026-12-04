@@ -9,7 +9,7 @@ import {
 	type WorkspaceSessionSummary,
 } from "@/lib/api";
 import { translateSource } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { isNewSession } from "@/lib/workspace-helpers";
 import type { PushWorkspaceToast } from "@/lib/workspace-toast-context";
 import { buildOptimisticSession } from "./session-cache";
@@ -75,11 +75,11 @@ export async function closeWorkspaceSession({
 				now,
 			);
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.repoScripts(workspace.repoId, workspace.id),
+				queryKey: vexwingQueryKeys.repoScripts(workspace.repoId, workspace.id),
 			});
 
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceDetail(workspace.id),
+				vexwingQueryKeys.workspaceDetail(workspace.id),
 				(current: WorkspaceDetail | null | undefined) => {
 					const base = current ?? workspace;
 					if (!base) {
@@ -97,11 +97,11 @@ export async function closeWorkspaceSession({
 				},
 			);
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceSessions(workspace.id),
+				vexwingQueryKeys.workspaceSessions(workspace.id),
 				() => [optimisticSession],
 			);
 			queryClient.setQueryData(
-				[...helmorQueryKeys.sessionMessages(replacementSessionId), "thread"],
+				[...vexwingQueryKeys.sessionMessages(replacementSessionId), "thread"],
 				[],
 			);
 
@@ -129,7 +129,7 @@ export async function closeWorkspaceSession({
 				sessions.find((session) => session.id === adjacentSessionId) ?? null;
 
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceDetail(workspace.id),
+				vexwingQueryKeys.workspaceDetail(workspace.id),
 				(current: WorkspaceDetail | null | undefined) => {
 					const base = current ?? workspace;
 					if (!base) {
@@ -147,7 +147,7 @@ export async function closeWorkspaceSession({
 				},
 			);
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceSessions(workspace.id),
+				vexwingQueryKeys.workspaceSessions(workspace.id),
 				(current: WorkspaceSessionSummary[] | undefined) =>
 					(current ?? sessions)
 						.filter((session) => session.id !== sessionId)

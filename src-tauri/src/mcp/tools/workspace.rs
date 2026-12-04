@@ -187,7 +187,7 @@ pub(super) fn tool_workspace_permanently_delete(args: &Value) -> Result<String> 
         .unwrap_or(false);
     if !confirmed {
         anyhow::bail!(
-            "helmor_workspace_permanently_delete: `confirmed` must be true. \
+            "vexwing_workspace_permanently_delete: `confirmed` must be true. \
              This deletes the worktree and history; ask the user to confirm first."
         );
     }

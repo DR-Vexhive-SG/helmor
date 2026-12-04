@@ -47,7 +47,7 @@ export function resolveTargetTriple(options = {}) {
 }
 
 export function cliBinaryNameForPlatform(platform = process.platform) {
-	return platform === "win32" ? "helmor-cli.exe" : "helmor-cli";
+	return platform === "win32" ? "vexwing-cli.exe" : "vexwing-cli";
 }
 
 export function resolveBundleArtifacts(options) {
@@ -69,18 +69,18 @@ export function resolveBundleArtifacts(options) {
 	return {
 		targetTriple,
 		profile,
-		sidecarSource: resolve(sidecarDir, "dist", `helmor-sidecar${exe}`),
+		sidecarSource: resolve(sidecarDir, "dist", `vexwing-sidecar${exe}`),
 		sidecarExternalBin: resolve(
 			sidecarDir,
 			"dist",
-			`helmor-sidecar-${targetTriple}${exe}`,
+			`vexwing-sidecar-${targetTriple}${exe}`,
 		),
 		cliSource,
 		cliExternalBin: resolve(
 			srcTauriDir,
 			"target",
 			"bundled",
-			`helmor-cli-${targetTriple}${exe}`,
+			`vexwing-cli-${targetTriple}${exe}`,
 		),
 	};
 }

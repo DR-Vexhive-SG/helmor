@@ -4,7 +4,7 @@ import {
 	CircleQuestionMark,
 	CircleX,
 } from "lucide-react";
-import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/vexwing-logo-animated";
 import { cn } from "@/lib/utils";
 import type { ScriptIconState } from "./hooks/use-script-status";
 

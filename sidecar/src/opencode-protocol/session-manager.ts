@@ -54,7 +54,7 @@ interface TurnSettle {
 }
 
 interface SessionCtx {
-	readonly helmorSessionId: string;
+	readonly vexwingSessionId: string;
 	openCodeSessionId: string;
 	directory: string;
 	activeRequestId: string | null;
@@ -535,7 +535,7 @@ export class OpencodeProtocolSessionManager implements SessionManager {
 				return;
 			}
 			ctx = {
-				helmorSessionId: params.sessionId,
+				vexwingSessionId: params.sessionId,
 				openCodeSessionId,
 				directory,
 				activeRequestId: null,
@@ -902,7 +902,7 @@ export class OpencodeProtocolSessionManager implements SessionManager {
 		}
 		emitter.contextUsageUpdated(
 			requestId,
-			ctx.helmorSessionId,
+			ctx.vexwingSessionId,
 			buildContextUsageMeta({
 				modelId,
 				usedTokens: ctx.contextTokens,
@@ -1287,7 +1287,7 @@ export class OpencodeProtocolSessionManager implements SessionManager {
 
 	async shutdown(): Promise<void> {
 		for (const ctx of this.byOpencodeId.values()) {
-			this.turns.requestStop(ctx.helmorSessionId);
+			this.turns.requestStop(ctx.vexwingSessionId);
 		}
 		this.sessions.clear();
 		this.byOpencodeId.clear();

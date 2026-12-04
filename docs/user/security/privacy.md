@@ -5,11 +5,11 @@ create, and no server your code passes through.
 
 ## What stays on your machine
 
-Everything Vexwing manages lives under `~/helmor/`:
+Everything Vexwing manages lives under `~/vexwing/`:
 
 | Path | Contents |
 | --- | --- |
-| `helmor.db` | SQLite database: repositories, workspaces, sessions, full conversation history, settings |
+| `vexwing.db` | SQLite database: repositories, workspaces, sessions, full conversation history, settings |
 | `workspaces/` | Workspace worktrees — your code |
 | `chats/` | Scratch directories for chat-only workspaces |
 | `logs/` | Application logs (JSONL) |
@@ -17,7 +17,7 @@ Everything Vexwing manages lives under `~/helmor/`:
 | `local-llm/` | Downloaded on-device model files |
 
 Conversation history is never uploaded. Settings are never synced. Deleting
-`~/helmor/` removes everything Vexwing knows (your repositories' original
+`~/vexwing/` removes everything Vexwing knows (your repositories' original
 clones are untouched — Vexwing never moves or modifies them).
 
 ## What leaves your machine, and when
@@ -56,6 +56,6 @@ run entirely on-device.
 
 ## Taking your data with you
 
-It's a SQLite file and plain directories. Back up `~/helmor/`, move it to a
-new machine, or point Vexwing elsewhere with the `HELMOR_DATA_DIR` environment
-variable. The CLI (`helmor data info`) shows exactly where everything is.
+It's a SQLite file and plain directories. Back up `~/vexwing/`, move it to a
+new machine, or point Vexwing elsewhere with the `VEXWING_DATA_DIR` environment
+variable. The CLI (`vexwing data info`) shows exactly where everything is.

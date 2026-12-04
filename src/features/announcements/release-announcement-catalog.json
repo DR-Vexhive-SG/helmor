@@ -254,7 +254,7 @@
 					}
 				},
 				{
-					"text": "You can now build stacked PRs — a chain of small, dependent PRs. Plan one with /helmor-cli stack, or split a change you've already written with /helmor-cli break; the sidebar groups each stack together."
+					"text": "You can now build stacked PRs — a chain of small, dependent PRs. Plan one with /vexwing-cli stack, or split a change you've already written with /vexwing-cli break; the sidebar groups each stack together."
 				}
 			]
 		},

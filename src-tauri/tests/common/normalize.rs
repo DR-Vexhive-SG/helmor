@@ -4,11 +4,11 @@
 //! exact text content. Strips IDs/timestamps, lowercases the role enum,
 //! truncates long strings, and reports tool args as sorted key sets.
 
-use helmor_lib::pipeline::types::{
-    ExtendedMessagePart, ImageSource, MessagePart, MessageRole, StreamingStatus, ThreadMessageLike,
-};
 use serde::Serialize;
 use serde_json::Value;
+use vexwing_lib::pipeline::types::{
+    ExtendedMessagePart, ImageSource, MessagePart, MessageRole, StreamingStatus, ThreadMessageLike,
+};
 
 #[derive(Debug, Serialize)]
 pub struct NormThreadMessage {
@@ -361,7 +361,7 @@ pub fn normalize_part(part: &ExtendedMessagePart) -> NormPart {
     }
 }
 
-fn normalize_task_state(task: &helmor_lib::pipeline::types::TaskState) -> NormTaskState {
+fn normalize_task_state(task: &vexwing_lib::pipeline::types::TaskState) -> NormTaskState {
     NormTaskState {
         id: task.id.clone(),
         tool_use_id: task.tool_use_id.clone(),

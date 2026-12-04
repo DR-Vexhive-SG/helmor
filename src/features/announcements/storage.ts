@@ -5,17 +5,17 @@ import { compareSemver } from "./announcements";
  * announcements for. Anything ≤ this is treated as dismissed.
  */
 export const LAST_DISMISSED_RELEASE_VERSION_STORAGE_KEY =
-	"helmor:last-dismissed-release-version";
+	"vexwing:last-dismissed-release-version";
 
 export const LAST_SEEN_INSTALL_VERSION_STORAGE_KEY =
-	"helmor:last-seen-install-version";
+	"vexwing:last-seen-install-version";
 
 /**
  * Best-effort detection of "this device has never run Vexwing before".
  * We can't ask `LAST_SEEN_INSTALL_VERSION_STORAGE_KEY` directly — it's a
  * brand-new key, so existing users look identical to new users from its
  * point of view. Instead we look for older Vexwing keys that pre-date
- * the announcement system: `helmor-theme` is the most reliable signal
+ * the announcement system: `vexwing-theme` is the most reliable signal
  * because it's read synchronously on every boot to avoid splash flash,
  * so any user who has opened a recent Vexwing build has it set.
  *
@@ -26,8 +26,8 @@ export const LAST_SEEN_INSTALL_VERSION_STORAGE_KEY =
 export function isFirstVexwingBoot(): boolean {
 	try {
 		return (
-			window.localStorage.getItem("helmor-theme") === null &&
-			window.localStorage.getItem("helmor-dark-theme") === null
+			window.localStorage.getItem("vexwing-theme") === null &&
+			window.localStorage.getItem("vexwing-dark-theme") === null
 		);
 	} catch {
 		// Storage access blocked — fail closed (assume not fresh) so we
@@ -57,7 +57,7 @@ export function dismissReleaseAnnouncement(releaseVersion: string): void {
 		);
 	} catch (error) {
 		console.error(
-			"[helmor] failed to save release announcement dismissal",
+			"[vexwing] failed to save release announcement dismissal",
 			error,
 		);
 	}
@@ -78,6 +78,6 @@ export function writeLastSeenInstallVersion(version: string): void {
 	try {
 		window.localStorage.setItem(LAST_SEEN_INSTALL_VERSION_STORAGE_KEY, version);
 	} catch (error) {
-		console.error("[helmor] failed to save last seen install version", error);
+		console.error("[vexwing] failed to save last seen install version", error);
 	}
 }

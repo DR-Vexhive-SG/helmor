@@ -14,21 +14,21 @@ fn tool_catalog_lists_expected_names() {
         .collect();
     // Frozen list — drift between this and `dispatch_tool` would be a bug.
     let expected = vec![
-        "helmor_data_info",
-        "helmor_repo_list",
-        "helmor_repo_add",
-        "helmor_workspace_list",
-        "helmor_workspace_show",
-        "helmor_workspace_create",
-        "helmor_workspace_set_status",
-        "helmor_workspace_archive",
-        "helmor_workspace_permanently_delete",
-        "helmor_workspace_run_action",
-        "helmor_session_list",
-        "helmor_session_create",
-        "helmor_session_search",
-        "helmor_session_get_messages",
-        "helmor_send",
+        "vexwing_data_info",
+        "vexwing_repo_list",
+        "vexwing_repo_add",
+        "vexwing_workspace_list",
+        "vexwing_workspace_show",
+        "vexwing_workspace_create",
+        "vexwing_workspace_set_status",
+        "vexwing_workspace_archive",
+        "vexwing_workspace_permanently_delete",
+        "vexwing_workspace_run_action",
+        "vexwing_session_list",
+        "vexwing_session_create",
+        "vexwing_session_search",
+        "vexwing_session_get_messages",
+        "vexwing_send",
     ];
     assert_eq!(names, expected);
 }
@@ -57,8 +57,8 @@ fn workspace_list_schema_advertises_filter_props() {
     let catalog = tool_catalog();
     let list = catalog
         .iter()
-        .find(|t| t["name"] == "helmor_workspace_list")
-        .expect("helmor_workspace_list present");
+        .find(|t| t["name"] == "vexwing_workspace_list")
+        .expect("vexwing_workspace_list present");
     let props = &list["inputSchema"]["properties"];
     assert!(props.get("status").is_some());
     assert!(props.get("repo").is_some());
@@ -87,7 +87,7 @@ fn every_tool_schema_advertises_response_options() {
 fn compact_response_strips_icons_and_filters_fields() {
     let data = json!([{
         "id": "repo-1",
-        "name": "helmor",
+        "name": "vexwing",
         "remoteUrl": "git@github.com:dohooo/helmor.git",
         "repoIconSrc": "data:image/png;base64,AAAA",
         "unused": "drop-me"
@@ -100,7 +100,7 @@ fn compact_response_strips_icons_and_filters_fields() {
         Some(REPO_COMPACT_FIELDS),
     )
     .unwrap();
-    assert!(rendered.contains("helmor"));
+    assert!(rendered.contains("vexwing"));
     assert!(rendered.contains("remoteUrl"));
     assert!(!rendered.contains("repoIconSrc"));
     assert!(!rendered.contains("drop-me"));

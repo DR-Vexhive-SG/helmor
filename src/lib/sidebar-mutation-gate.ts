@@ -1,5 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { helmorQueryKeys } from "./query-client";
+import { vexwingQueryKeys } from "./query-client";
 
 // Module-level counter shared across the app. Any code path about to
 // mutate the sidebar lists (archive, restore, create, delete, pin,
@@ -124,10 +124,10 @@ export function requestSidebarReconcile(queryClient: QueryClient): void {
 
 function reconcileSidebarListsInternal(queryClient: QueryClient): void {
 	void queryClient.invalidateQueries({
-		queryKey: helmorQueryKeys.workspaceGroups,
+		queryKey: vexwingQueryKeys.workspaceGroups,
 	});
 	void queryClient.invalidateQueries({
-		queryKey: helmorQueryKeys.archivedWorkspaces,
+		queryKey: vexwingQueryKeys.archivedWorkspaces,
 	});
 }
 

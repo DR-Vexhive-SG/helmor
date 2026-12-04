@@ -28,7 +28,7 @@ On first launch, Vexwing walks you through a short onboarding:
    [Agents & models](../concepts/agents-and-models.md) for what each provider
    needs.
 3. **Add a repository.** Point Vexwing at a local clone, or clone from a URL.
-4. **Optional extras.** Install recommended skills and the `helmor`
+4. **Optional extras.** Install recommended skills and the `vexwing`
    command-line tool.
 
 That's it — you are ready for
@@ -36,9 +36,9 @@ That's it — you are ready for
 
 ## Where your data lives
 
-Vexwing stores everything under `~/helmor/`:
+Vexwing stores everything under `~/vexwing/`:
 
-- `helmor.db` — the SQLite database (workspaces, sessions, settings)
+- `vexwing.db` — the SQLite database (workspaces, sessions, settings)
 - `workspaces/<repo>/<name>/` — one directory per workspace (a git worktree)
 - `chats/` — scratch directories for chat-only workspaces
 - `logs/` — application logs
@@ -55,12 +55,12 @@ trigger a check manually in **Settings → App Updates**. After an update, a
 
 ## Installing the CLI
 
-The `helmor` terminal command is optional but recommended:
+The `vexwing` terminal command is optional but recommended:
 
 **Settings → Experimental → Command Line Tool → Install**
 
-This installs a small launcher (to `/usr/local/bin/helmor` on macOS, or
-`%LOCALAPPDATA%\Vexwing\bin\helmor.cmd` on Windows) that always points at your
+This installs a small launcher (to `/usr/local/bin/vexwing` on macOS, or
+`%LOCALAPPDATA%\Vexwing\bin\vexwing.cmd` on Windows) that always points at your
 installed app, so the CLI and the app never drift apart. On Windows, open a
 new terminal afterwards so the updated `PATH` is picked up.
 

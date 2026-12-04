@@ -7,7 +7,7 @@ import {
 	slackSearchMessages,
 } from "@/lib/api";
 import { translateSource } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { useWorkspaceToast } from "@/lib/workspace-toast-context";
 import type { UseSlackInboxItemsResult } from "./use-slack-inbox-items";
 
@@ -34,7 +34,7 @@ export function useSlackSearch(
 	const enabled = teamId !== null && trimmedQuery.length > 0;
 	const result = useInfiniteQuery<SlackInboxPage, Error>({
 		queryKey: enabled
-			? helmorQueryKeys.slackSearch(teamId, trimmedQuery, sort)
+			? vexwingQueryKeys.slackSearch(teamId, trimmedQuery, sort)
 			: ["slackSearch", "__disabled__"],
 		enabled,
 		initialPageParam: null as string | null,

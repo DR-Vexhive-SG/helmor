@@ -19,8 +19,8 @@ vi.mock("@tauri-apps/plugin-dialog", () => ({
 	open: vi.fn(),
 }));
 
-const SIDEBAR_WIDTH_STORAGE_KEY = "helmor.workspaceSidebarWidth";
-const INSPECTOR_WIDTH_STORAGE_KEY = "helmor.workspaceInspectorWidth";
+const SIDEBAR_WIDTH_STORAGE_KEY = "vexwing.workspaceSidebarWidth";
+const INSPECTOR_WIDTH_STORAGE_KEY = "vexwing.workspaceInspectorWidth";
 
 // `use-panels.ts` writes inline `style.width` directly on the pane element
 // (not as a CSS custom property) so the per-frame drag work doesn't trigger a
@@ -478,7 +478,7 @@ describe("App", () => {
 					{
 						id: "repo-avatar",
 						title: "Investigate repo avatar fallback",
-						repoName: "helmor-core",
+						repoName: "vexwing-core",
 					},
 				],
 			},
@@ -509,7 +509,7 @@ describe("App", () => {
 						id: "archived-workspace",
 						title: "Archived workspace",
 						state: "archived",
-						repoName: "helmor-core",
+						repoName: "vexwing-core",
 					},
 				]}
 				onRestoreWorkspace={onRestoreWorkspace}
@@ -538,7 +538,7 @@ describe("App", () => {
 								id: "ready-workspace",
 								title: "Ready workspace",
 								state: "ready",
-								repoName: "helmor-core",
+								repoName: "vexwing-core",
 							},
 						],
 					},
@@ -593,7 +593,7 @@ describe("App", () => {
 								id: "ready-workspace",
 								title: "Ready workspace",
 								state: "ready",
-								repoName: "helmor-core",
+								repoName: "vexwing-core",
 								hasUnread: false,
 							},
 						],
@@ -628,7 +628,7 @@ describe("App", () => {
 								id: "selected-workspace",
 								title: "Selected workspace",
 								state: "ready",
-								repoName: "helmor-core",
+								repoName: "vexwing-core",
 								hasUnread: false,
 							},
 						],
@@ -661,14 +661,14 @@ describe("App", () => {
 								id: "selected-read",
 								title: "Selected read",
 								state: "ready",
-								repoName: "helmor-core",
+								repoName: "vexwing-core",
 								hasUnread: false,
 							},
 							{
 								id: "unselected-unread",
 								title: "Unselected unread",
 								state: "ready",
-								repoName: "helmor-core",
+								repoName: "vexwing-core",
 								hasUnread: true,
 							},
 						],
@@ -706,7 +706,7 @@ describe("App", () => {
 						id: "review-workspace",
 						title: "Review workspace",
 						state: "ready",
-						repoName: "helmor-core",
+						repoName: "vexwing-core",
 					},
 				],
 			},
@@ -719,7 +719,7 @@ describe("App", () => {
 						id: "progress-workspace",
 						title: "Progress workspace",
 						state: "ready",
-						repoName: "helmor-core",
+						repoName: "vexwing-core",
 					},
 				],
 			},
@@ -759,7 +759,7 @@ describe("App", () => {
 				id: "archived-workspace",
 				title: "Archived workspace",
 				state: "archived" as const,
-				repoName: "helmor-core",
+				repoName: "vexwing-core",
 			},
 		];
 
@@ -794,7 +794,7 @@ describe("App", () => {
 						id: "archived-workspace",
 						title: "Archived workspace",
 						state: "archived",
-						repoName: "helmor-core",
+						repoName: "vexwing-core",
 					},
 				]}
 				onRestoreWorkspace={onRestoreWorkspace}
@@ -828,7 +828,7 @@ describe("App", () => {
 								id: "ready-workspace",
 								title: "Ready workspace",
 								state: "ready",
-								repoName: "helmor-core",
+								repoName: "vexwing-core",
 							},
 						],
 					},

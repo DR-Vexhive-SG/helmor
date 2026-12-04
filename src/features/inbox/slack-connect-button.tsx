@@ -9,7 +9,7 @@ import {
 } from "@/lib/api";
 import { formatSource, I18nText, translateSource } from "@/lib/i18n";
 import { isMac } from "@/lib/platform";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { cn } from "@/lib/utils";
 import { useWorkspaceToast } from "@/lib/workspace-toast-context";
 
@@ -167,10 +167,10 @@ export function useSlackImportMutation(opts?: {
 			for (const w of result.alreadyConnected) teamsToRefresh.add(w.teamId);
 			for (const teamId of teamsToRefresh) {
 				void queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.slackInbox(teamId),
+					queryKey: vexwingQueryKeys.slackInbox(teamId),
 				});
 				void queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.slackEmojiMap(teamId),
+					queryKey: vexwingQueryKeys.slackEmojiMap(teamId),
 				});
 			}
 			// `SlackWorkspacesChanged` already invalidates `slackWorkspaces`
@@ -178,7 +178,7 @@ export function useSlackImportMutation(opts?: {
 			// the success path self-contained regardless of event-bridge
 			// timing.
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.slackWorkspaces,
+				queryKey: vexwingQueryKeys.slackWorkspaces,
 			});
 			const first = result.imported[0] ?? result.alreadyConnected[0];
 			if (first) opts?.onImported?.(first);

@@ -120,7 +120,7 @@ describe("QuickSwitchOverlay", () => {
 			[
 				"a",
 				row("a", "Cmd Tab Switcher", {
-					repoName: "helmor",
+					repoName: "vexwing",
 					branch: "feature/cmd-tab-switcher",
 					primarySessionTitle: "Designing the overlay",
 				}),
@@ -138,7 +138,7 @@ describe("QuickSwitchOverlay", () => {
 		// Title comes from the session, not the redundant row.title.
 		expect(screen.getByText("Designing the overlay")).toBeTruthy();
 		// Subtitle: repo › branch.
-		expect(screen.getByText("helmor › feature/cmd-tab-switcher")).toBeTruthy();
+		expect(screen.getByText("vexwing › feature/cmd-tab-switcher")).toBeTruthy();
 	});
 
 	it("falls back to humanized branch when no PR / session title is available", () => {

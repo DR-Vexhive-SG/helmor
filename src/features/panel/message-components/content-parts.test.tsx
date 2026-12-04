@@ -38,11 +38,11 @@ describe("WorkflowCard", () => {
 		const { container: runningC } = render(
 			<WorkflowCard part={workflow({ status: "running" })} />,
 		);
-		expect(runningC.querySelector(".helmor-shimmer-text")).not.toBeNull();
+		expect(runningC.querySelector(".vexwing-shimmer-text")).not.toBeNull();
 
 		const { container: doneC } = render(<WorkflowCard part={workflow()} />);
 		// A completed run is a static label — no looping shimmer animation.
-		expect(doneC.querySelector(".helmor-shimmer-text")).toBeNull();
+		expect(doneC.querySelector(".vexwing-shimmer-text")).toBeNull();
 	});
 
 	it("shows the status word for the run", () => {

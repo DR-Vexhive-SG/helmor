@@ -5,11 +5,11 @@
 mod common;
 
 use common::*;
-use helmor_lib::agents::{bridge_user_input_request_event, AgentStreamEvent};
-use helmor_lib::pipeline::PipelineEmit;
 use insta::assert_yaml_snapshot;
 use serde::Serialize;
 use serde_json::{json, Value};
+use vexwing_lib::agents::{bridge_user_input_request_event, AgentStreamEvent};
+use vexwing_lib::pipeline::PipelineEmit;
 
 #[derive(Debug, Serialize)]
 struct StreamBridgeSnapshot {
@@ -35,7 +35,7 @@ fn replay_stream(lines: &[Value]) -> StreamBridgeSnapshot {
                 "opus-1m",
                 "claude-opus-4-20250514",
                 Some("provider-session-1".to_string()),
-                "/tmp/helmor",
+                "/tmp/vexwing",
                 None,
                 value,
             )));

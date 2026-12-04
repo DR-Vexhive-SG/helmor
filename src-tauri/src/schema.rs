@@ -697,7 +697,7 @@ fn run_migrations(connection: &Connection) -> Result<()> {
         .context("Failed to create repo_run_actions table")?;
 
     // Optional graceful-stop command per run action. `stop_command` is a
-    // shell snippet helmor runs when the user clicks Stop, blocking the
+    // shell snippet vexwing runs when the user clicks Stop, blocking the
     // SIGTERM/SIGKILL of the main process until it exits (Force Stop
     // re-click short-circuits). Nullable — existing rows are unaffected
     // and continue to use today's `escalating_kill` flow.

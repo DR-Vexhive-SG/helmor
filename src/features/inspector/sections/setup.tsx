@@ -7,7 +7,7 @@ import {
 } from "@/components/terminal-output";
 import { Button } from "@/components/ui/button";
 import { I18nText, useI18n } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { useSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 import { TABS_EASING, TABS_HOVER_TRANSITION_MS, useTabsZoom } from "../layout";
@@ -89,7 +89,7 @@ export function SetupTab({
 					const state = getScriptState(workspaceId, "setup");
 					if (state?.exitCode === 0) {
 						queryClient.invalidateQueries({
-							queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+							queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 						});
 					}
 				}

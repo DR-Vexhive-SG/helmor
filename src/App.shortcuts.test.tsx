@@ -263,7 +263,7 @@ function createWorkspaceDetail(
 		id: workspaceId,
 		title: workspaceId,
 		repoId: `repo-${workspaceId}`,
-		repoName: "helmor",
+		repoName: "vexwing",
 		directoryName: workspaceId,
 		state: archived ? "archived" : "ready",
 		hasUnread: false,
@@ -489,7 +489,7 @@ describe("App global navigation shortcuts", () => {
 					{
 						id: WORKSPACE_IDS.done,
 						title: "Done workspace",
-						repoName: "helmor",
+						repoName: "vexwing",
 						state: "ready",
 					},
 				],
@@ -502,7 +502,7 @@ describe("App global navigation shortcuts", () => {
 					{
 						id: WORKSPACE_IDS.review,
 						title: "Review workspace",
-						repoName: "helmor",
+						repoName: "vexwing",
 						state: "ready",
 					},
 				],
@@ -515,7 +515,7 @@ describe("App global navigation shortcuts", () => {
 					{
 						id: WORKSPACE_IDS.progress,
 						title: "Progress workspace",
-						repoName: "helmor",
+						repoName: "vexwing",
 						state: "ready",
 					},
 				],
@@ -538,7 +538,7 @@ describe("App global navigation shortcuts", () => {
 				id: WORKSPACE_IDS.archived1,
 				title: "Archived workspace 1",
 				directoryName: "archived-workspace-1",
-				repoName: "helmor",
+				repoName: "vexwing",
 				repoIconSrc: null,
 				repoInitials: "H",
 				state: "archived",
@@ -559,7 +559,7 @@ describe("App global navigation shortcuts", () => {
 				id: WORKSPACE_IDS.archived2,
 				title: "Archived workspace 2",
 				directoryName: "archived-workspace-2",
-				repoName: "helmor",
+				repoName: "vexwing",
 				repoIconSrc: null,
 				repoInitials: "H",
 				state: "archived",
@@ -594,7 +594,7 @@ describe("App global navigation shortcuts", () => {
 		apiMocks.listRepositories.mockResolvedValue([
 			{
 				id: "repo-1",
-				name: "helmor",
+				name: "vexwing",
 				defaultBranch: "main",
 				repoInitials: "H",
 			},
@@ -1157,8 +1157,8 @@ describe("App global navigation shortcuts", () => {
 		apiMocks.requestQuit.mockReset();
 		await renderAppReady();
 
-		await waitForTauriEventListener("helmor://quit-requested");
-		emitTauriEvent("helmor://quit-requested");
+		await waitForTauriEventListener("vexwing://quit-requested");
+		emitTauriEvent("vexwing://quit-requested");
 
 		await waitFor(() => {
 			expect(apiMocks.requestQuit).toHaveBeenCalledWith(false);
@@ -1184,8 +1184,8 @@ describe("App global navigation shortcuts", () => {
 			render(<App />);
 			await screen.findByLabelText("Vexwing onboarding");
 
-			await waitForTauriEventListener("helmor://quit-requested");
-			emitTauriEvent("helmor://quit-requested");
+			await waitForTauriEventListener("vexwing://quit-requested");
+			emitTauriEvent("vexwing://quit-requested");
 
 			await waitFor(() => {
 				expect(apiMocks.requestQuit).toHaveBeenCalledWith(false);
@@ -1198,8 +1198,8 @@ describe("App global navigation shortcuts", () => {
 	it("closes the current session when macOS emits the close-current-session event", async () => {
 		await renderAppReady();
 
-		await waitForTauriEventListener("helmor://close-current-session");
-		emitTauriEvent("helmor://close-current-session");
+		await waitForTauriEventListener("vexwing://close-current-session");
+		emitTauriEvent("vexwing://close-current-session");
 
 		await waitFor(() => {
 			expectSelectedSession("Done session 2");

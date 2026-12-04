@@ -2,7 +2,7 @@
 
 ## First stop: the logs
 
-Vexwing writes structured JSONL logs to `~/helmor/logs/`. When something
+Vexwing writes structured JSONL logs to `~/vexwing/logs/`. When something
 misbehaves, the most recent file there usually says why. Attach the relevant
 lines when reporting a bug.
 
@@ -28,7 +28,7 @@ Symptoms: PR status missing, *Create PR* / *Merge* failing with auth errors.
 ## Setup script failed
 
 The workspace is created anyway, in a *setup pending* state. Fix the script
-(repository settings → Scripts, or `helmor.json`) and re-run setup from the
+(repository settings → Scripts, or `vexwing.json`) and re-run setup from the
 workspace. Remember setup runs in a fresh worktree: untracked files from your
 main clone (like `.env.local`) aren't there unless your script copies them —
 see [Configure your project](../get-started/configure-your-project.md).
@@ -53,12 +53,12 @@ restores the stash. Two things can conflict:
 - Behind a proxy? Configure it in Settings — agent processes inherit the
   system or custom proxy you set there.
 
-## The `helmor` CLI isn't found
+## The `vexwing` CLI isn't found
 
 - Install it via **Settings → Experimental → Command Line Tool**.
 - On Windows, open a *new* terminal after installing so the updated `PATH` is
   visible.
-- `helmor cli-status` reports what's installed and which data directory it
+- `vexwing cli-status` reports what's installed and which data directory it
   points at.
 
 ## Updates won't install
@@ -66,13 +66,13 @@ restores the stash. Two things can conflict:
 Check **Settings → App Updates** for state, then the logs. As a fallback,
 download the latest release from
 [GitHub releases](https://github.com/dohooo/helmor/releases) and install over
-the existing app — your data in `~/helmor/` is untouched.
+the existing app — your data in `~/vexwing/` is untouched.
 
 ## Disk usage creeping up
 
 Worktrees are full checkouts. Archive workspaces you're done with — that
 removes their directories while keeping history. The sidebar's right-click
-menu and `helmor workspace archive` both work.
+menu and `vexwing workspace archive` both work.
 
 ## Still stuck?
 

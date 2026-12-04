@@ -66,15 +66,15 @@ const TABS_WRAPPER_COLLAPSED_MIN_HEIGHT_PX = INSPECTOR_SECTION_HEADER_HEIGHT;
 
 // Inspector layout persistence
 export const INSPECTOR_ACTIONS_OPEN_STORAGE_KEY =
-	"helmor.workspaceInspectorActionsOpen";
+	"vexwing.workspaceInspectorActionsOpen";
 export const INSPECTOR_TABS_OPEN_STORAGE_KEY =
-	"helmor.workspaceInspectorTabsOpen";
+	"vexwing.workspaceInspectorTabsOpen";
 export const INSPECTOR_ACTIVE_TAB_STORAGE_KEY =
-	"helmor.workspaceInspectorActiveTab";
+	"vexwing.workspaceInspectorActiveTab";
 export const INSPECTOR_CHANGES_HEIGHT_STORAGE_KEY =
-	"helmor.workspaceInspectorChangesHeight";
+	"vexwing.workspaceInspectorChangesHeight";
 export const INSPECTOR_TABS_HEIGHT_STORAGE_KEY =
-	"helmor.workspaceInspectorTabsHeight";
+	"vexwing.workspaceInspectorTabsHeight";
 
 export function getInitialActionsOpen(): boolean {
 	if (typeof window === "undefined") {
@@ -233,7 +233,7 @@ type InspectorTabsSectionProps = {
 	 * dropdown then renders each item without a status icon. */
 	workspaceId: string | null;
 	/**
-	 * All run actions configured for the current repo (DB + helmor.json
+	 * All run actions configured for the current repo (DB + vexwing.json
 	 * merged). Empty when none configured — the Run-tab dropdown still
 	 * renders, but only carries the "Create new" entry.
 	 */
@@ -528,7 +528,7 @@ export function InspectorTabsSection({
 									>
 										<ScriptStatusIcon state={runScriptState} />
 										{/* Capped width + truncate so a long custom action
-										    name (helmor.json) can't push the dropdown chevron
+										    name (vexwing.json) can't push the dropdown chevron
 										    off-screen or stretch the tab past its neighbours. */}
 										<span className="max-w-[8rem] truncate">{runTabLabel}</span>
 									</button>

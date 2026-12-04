@@ -59,7 +59,7 @@ export function ComponentsPanel() {
 			const next = await recheckVexwingComponents();
 			setSnapshot(next);
 			if (!next.cliError && !next.skillsError) {
-				toast.success(t("helmorComponentsUpDate"));
+				toast.success(t("vexwingComponentsUpDate"));
 			}
 		} catch (error) {
 			toast.error(t("reCheckFailed"), {
@@ -111,12 +111,12 @@ export function ComponentsPanel() {
 		if (cliOk && skillsOk) {
 			const checked = snapshot.lastCheckedVersion;
 			if (checked === snapshot.currentVersion) {
-				return t("helmorCliSkillsUpDateVersion").replace(
+				return t("vexwingCliSkillsUpDateVersion").replace(
 					"{version}",
 					snapshot.currentVersion,
 				);
 			}
-			return t("helmorCliSkillsLookHealthy");
+			return t("vexwingCliSkillsLookHealthy");
 		}
 		return t("oneMoreComponentsNeedAttention");
 	})();
@@ -124,14 +124,14 @@ export function ComponentsPanel() {
 	return (
 		<SettingsRow
 			align="start"
-			title="helmorComponents"
+			title="vexwingComponents"
 			description={
 				<>
 					<div>{summary}</div>
 					{snapshot ? (
 						<div className="mt-3 grid gap-2">
 							<ComponentLine
-								label="helmorCli"
+								label="vexwingCli"
 								ok={cliOk}
 								busy={cliBusy}
 								onRetry={handleRetryCli}
@@ -139,7 +139,7 @@ export function ComponentsPanel() {
 								state={describeCliState(snapshot, t)}
 							/>
 							<ComponentLine
-								label="helmorSkills"
+								label="vexwingSkills"
 								ok={skillsOk}
 								busy={skillsBusy}
 								onRetry={handleRetrySkills}

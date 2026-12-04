@@ -34,7 +34,7 @@ export interface ProtocolServerConfig {
 	 *  (e.g. "opencode server listening"). */
 	readonly readyPrefix: string;
 	/** Release env var holding the bundled binary path
-	 *  (e.g. HELMOR_OPENCODE_BIN_PATH). */
+	 *  (e.g. VEXWING_OPENCODE_BIN_PATH). */
 	readonly binEnvVar: string;
 	/** npm platform sub-package for a `darwin-arm64`-style suffix
 	 *  (e.g. s => `opencode-${s}`). */
@@ -79,11 +79,11 @@ export function resolveBinPath(config: ProtocolServerConfig): string {
 // Session DB MUST be isolated from the user's global install: its schema
 // migrates forward and a newer-written DB is unwritable by our bundled binary.
 // (auth.json + the provider's jsonc config stay shared.) Parent of
-// HELMOR_LOG_DIR is the Vexwing data dir; fall back to home for
+// VEXWING_LOG_DIR is the Vexwing data dir; fall back to home for
 // standalone/test runs.
 function resolveDbPath(id: string): string {
-	const logDir = process.env.HELMOR_LOG_DIR;
-	const base = logDir ? dirname(logDir) : join(homedir(), ".helmor");
+	const logDir = process.env.VEXWING_LOG_DIR;
+	const base = logDir ? dirname(logDir) : join(homedir(), ".vexwing");
 	return join(base, id, `${id}.db`);
 }
 

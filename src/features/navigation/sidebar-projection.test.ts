@@ -42,7 +42,7 @@ function makeArchivedSummary(id: string): WorkspaceSummary {
 		title: `Archived ${id}`,
 		directoryName: id,
 		repoId: "repo-1",
-		repoName: "helmor",
+		repoName: "vexwing",
 		state: "archived",
 		hasUnread: false,
 		workspaceUnread: 0,
@@ -87,7 +87,7 @@ function makePendingCreation(
 		repoId: "repo-1",
 		row: {
 			id: resolvedWorkspaceId ?? workspaceId,
-			title: "Creating helmor",
+			title: "Creating vexwing",
 			state: "initializing",
 			status: "in-progress",
 		},

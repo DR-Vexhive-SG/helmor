@@ -4,7 +4,7 @@
 // in the navigation sidebar groups. Pure function — no React state.
 import type { QueryClient } from "@tanstack/react-query";
 import { translateSource } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 
 /** Provisional session title from a prompt: first line, whitespace-collapsed,
  * clamped to 36 chars. Shared by the GUI send path and Terminal Mode so both
@@ -34,7 +34,7 @@ export function seedSessionTitle(
 	title: string,
 ): void {
 	queryClient.setQueryData(
-		helmorQueryKeys.workspaceSessions(workspaceId ?? "__none__"),
+		vexwingQueryKeys.workspaceSessions(workspaceId ?? "__none__"),
 		(current: Array<Record<string, unknown>> | undefined) =>
 			(current ?? []).map((session) =>
 				session.id === sessionId ? { ...session, title } : session,
@@ -42,7 +42,7 @@ export function seedSessionTitle(
 	);
 	if (workspaceId) {
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceDetail(workspaceId),
+			vexwingQueryKeys.workspaceDetail(workspaceId),
 			(current: Record<string, unknown> | undefined) => {
 				if (!current || current.activeSessionId !== sessionId) {
 					return current;
@@ -54,7 +54,7 @@ export function seedSessionTitle(
 			},
 		);
 		queryClient.setQueryData(
-			helmorQueryKeys.workspaceGroups,
+			vexwingQueryKeys.workspaceGroups,
 			(current: Array<Record<string, unknown>> | undefined) =>
 				(current ?? []).map((group) => ({
 					...group,

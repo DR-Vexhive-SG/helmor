@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vexwing Debug Loop"
+  short_description: "Autonomous Vexwing local-dev bug loop."
+  default_prompt: "Use $vexwing-debug-loop to reproduce, instrument, inspect, fix, and verify a Vexwing local-dev bug."

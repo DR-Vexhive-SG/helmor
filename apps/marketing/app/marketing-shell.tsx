@@ -6,7 +6,7 @@ import { DownloadDropdown } from "./download-dropdown";
 
 type Theme = "light" | "dark";
 
-const STORAGE_KEY = "helmor-marketing-theme";
+const STORAGE_KEY = "vexwing-marketing-theme";
 // Keep the product preview tilt subtle so it reads as ambient polish.
 const MAX_TILT_DEG = 4;
 // Atmospheric FX — backlit dust mote count. 18 is the sweet spot from the
@@ -219,14 +219,14 @@ export function MarketingShell({ data }: { data: RepoData }) {
 					{/* eslint-disable-next-line @next/next/no-img-element */}
 					<img
 						className="brand-mark-dark"
-						src="/helmor-logo-dark.svg"
+						src="/vexwing-logo-dark.svg"
 						alt=""
 						aria-hidden="true"
 					/>
 					{/* eslint-disable-next-line @next/next/no-img-element */}
 					<img
 						className="brand-mark-light"
-						src="/helmor-logo-light.svg"
+						src="/vexwing-logo-light.svg"
 						alt=""
 						aria-hidden="true"
 					/>
@@ -344,7 +344,7 @@ export function MarketingShell({ data }: { data: RepoData }) {
 						<div className="shot dark-layer">
 							{/* eslint-disable-next-line @next/next/no-img-element */}
 							<img
-								src="/helmor-screenshot-dark.png"
+								src="/vexwing-screenshot-dark.png"
 								alt="Vexwing (dark)"
 								draggable={false}
 							/>
@@ -352,7 +352,7 @@ export function MarketingShell({ data }: { data: RepoData }) {
 						<div className="shot light-layer">
 							{/* eslint-disable-next-line @next/next/no-img-element */}
 							<img
-								src="/helmor-screenshot-light.png"
+								src="/vexwing-screenshot-light.png"
 								alt="Vexwing (light)"
 								draggable={false}
 							/>

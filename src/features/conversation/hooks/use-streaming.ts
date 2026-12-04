@@ -39,7 +39,7 @@ import { extractError, isRecoverableByPurge } from "@/lib/errors";
 import { translateSource } from "@/lib/i18n";
 import {
 	agentModelSectionsQueryOptions,
-	helmorQueryKeys,
+	vexwingQueryKeys,
 	providerCapabilitiesQueryOptions,
 	sessionThreadMessagesQueryOptions,
 } from "@/lib/query-client";
@@ -424,7 +424,7 @@ export function useConversationStreaming({
 		);
 		if (caps?.supportsActiveGoal) {
 			const goal = queryClient.getQueryData<CodexGoalState | null>(
-				helmorQueryKeys.sessionCodexGoal(sessionId),
+				vexwingQueryKeys.sessionCodexGoal(sessionId),
 			);
 			if (goal && goal.status === "active") {
 				try {
@@ -456,7 +456,7 @@ export function useConversationStreaming({
 		) => {
 			storeActions.removePendingPermission(composerContextKey, permissionId);
 			respondToPermissionRequest(permissionId, behavior, options).catch((err) =>
-				console.error("[helmor] permission response:", err),
+				console.error("[vexwing] permission response:", err),
 			);
 		},
 		[composerContextKey, storeActions],
@@ -499,10 +499,10 @@ export function useConversationStreaming({
 			if (workspaceId) {
 				invalidations.push(
 					queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+						queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 					}),
 					queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.workspaceSessions(workspaceId),
+						queryKey: vexwingQueryKeys.workspaceSessions(workspaceId),
 					}),
 				);
 			}
@@ -510,7 +510,7 @@ export function useConversationStreaming({
 			if (sessionId) {
 				invalidations.push(
 					queryClient.invalidateQueries({
-						queryKey: [...helmorQueryKeys.sessionMessages(sessionId), "thread"],
+						queryKey: [...vexwingQueryKeys.sessionMessages(sessionId), "thread"],
 					}),
 				);
 			}
@@ -821,7 +821,7 @@ export function useConversationStreaming({
 			const currentThread = readSessionThread(queryClient, cacheSessionId);
 			const currentSessions = targetWorkspaceId
 				? queryClient.getQueryData<Array<Record<string, unknown>>>(
-						helmorQueryKeys.workspaceSessions(targetWorkspaceId),
+						vexwingQueryKeys.workspaceSessions(targetWorkspaceId),
 					)
 				: undefined;
 			const currentSession = currentSessions?.find(
@@ -915,13 +915,13 @@ export function useConversationStreaming({
 								targetWorkspaceId
 									? queryClient.invalidateQueries({
 											queryKey:
-												helmorQueryKeys.workspaceSessions(targetWorkspaceId),
+												vexwingQueryKeys.workspaceSessions(targetWorkspaceId),
 										})
 									: undefined,
 								targetWorkspaceId
 									? queryClient.invalidateQueries({
 											queryKey:
-												helmorQueryKeys.workspaceDetail(targetWorkspaceId),
+												vexwingQueryKeys.workspaceDetail(targetWorkspaceId),
 										})
 									: undefined,
 							]);
@@ -951,7 +951,7 @@ export function useConversationStreaming({
 				const refreshChanges = () => {
 					if (!workingDirectory) return;
 					void queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.workspaceChanges(
+						queryKey: vexwingQueryKeys.workspaceChanges(
 							workingDirectory,
 							targetWorkspaceId,
 						),
@@ -982,7 +982,7 @@ export function useConversationStreaming({
 						prompt: trimmedPrompt,
 						promptPrefix,
 						sessionId: providerSessionId,
-						helmorSessionId: targetSessionId,
+						vexwingSessionId: targetSessionId,
 						workingDirectory,
 						effortLevel,
 						permissionMode,

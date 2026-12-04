@@ -21,7 +21,7 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { VexwingThinkingIndicator } from "@/components/helmor-thinking-indicator";
+import { VexwingThinkingIndicator } from "@/components/vexwing-thinking-indicator";
 import { Button } from "@/components/ui/button";
 import {
 	ContextMenu,

@@ -46,7 +46,7 @@ export function FeedbackDialog({
 	// `gh api /user` round-trip every time the dialog opens.
 	const [existing, setExisting] = useState<ExistingVexwingRepo | null>(null);
 	// `existingLoaded` gates Quick fix: clicking it before the lookup
-	// settles would force the fork+clone path even when a local helmor
+	// settles would force the fork+clone path even when a local vexwing
 	// repo already exists. The lookup hits local SQLite + package.json,
 	// usually ~50ms, but a fast typer can outrun it.
 	const [existingLoaded, setExistingLoaded] = useState(false);

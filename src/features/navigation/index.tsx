@@ -745,7 +745,7 @@ export const WorkspacesSidebar = memo(function WorkspacesSidebar({
 		(workspaceId: string | null) => {
 			// Root stays the sidebar's own scroll container (NOT a document-wide
 			// query) so standalone renders — and the pointerdown preview they
-			// test — keep working without `[data-helmor-sidebar-root]`.
+			// test — keep working without `[data-vexwing-sidebar-root]`.
 			applyImmediateWorkspaceHighlight(scrollContainerRef.current, workspaceId);
 		},
 		[],
@@ -789,12 +789,12 @@ export const WorkspacesSidebar = memo(function WorkspacesSidebar({
 		};
 
 		window.addEventListener(
-			"helmor:open-new-workspace",
+			"vexwing:open-new-workspace",
 			handleOpenNewWorkspace,
 		);
 		return () =>
 			window.removeEventListener(
-				"helmor:open-new-workspace",
+				"vexwing:open-new-workspace",
 				handleOpenNewWorkspace,
 			);
 	}, [addRepositoryBusy, createBusy, onOpenNewWorkspace, workspaceActionsBusy]);
@@ -806,12 +806,12 @@ export const WorkspacesSidebar = memo(function WorkspacesSidebar({
 		};
 
 		window.addEventListener(
-			"helmor:open-add-repository",
+			"vexwing:open-add-repository",
 			handleOpenAddRepository,
 		);
 		return () =>
 			window.removeEventListener(
-				"helmor:open-add-repository",
+				"vexwing:open-add-repository",
 				handleOpenAddRepository,
 			);
 	}, [addRepositoryBusy, createBusy, workspaceActionsBusy]);

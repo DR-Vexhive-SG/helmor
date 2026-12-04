@@ -71,16 +71,16 @@ function buildFakeKimiBin(): string {
 }
 
 const fakeKimiBin = buildFakeKimiBin();
-const previousBinPath = process.env.HELMOR_KIMI_BIN_PATH;
+const previousBinPath = process.env.VEXWING_KIMI_BIN_PATH;
 const connections: KimiAcpConnection[] = [];
 
 beforeAll(() => {
-	process.env.HELMOR_KIMI_BIN_PATH = fakeKimiBin;
+	process.env.VEXWING_KIMI_BIN_PATH = fakeKimiBin;
 });
 
 afterAll(() => {
-	if (previousBinPath === undefined) delete process.env.HELMOR_KIMI_BIN_PATH;
-	else process.env.HELMOR_KIMI_BIN_PATH = previousBinPath;
+	if (previousBinPath === undefined) delete process.env.VEXWING_KIMI_BIN_PATH;
+	else process.env.VEXWING_KIMI_BIN_PATH = previousBinPath;
 });
 
 afterEach(() => {

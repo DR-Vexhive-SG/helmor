@@ -18,7 +18,7 @@ macOS (Apple Silicon and Intel) and Windows (x64).
 
 ### Where is my data?
 
-`~/helmor/` — a SQLite database plus one directory per workspace. Nothing is
+`~/vexwing/` — a SQLite database plus one directory per workspace. Nothing is
 synced anywhere. See [Privacy](../security/privacy.md).
 
 ### Can several agents really work on the same repo at once?
@@ -51,8 +51,8 @@ need your remotes.
 
 ### Can I drive Vexwing without the GUI?
 
-Yes — the `helmor` CLI covers repositories, workspaces, sessions, prompts, and
-ship actions, and `helmor mcp` exposes Vexwing to other agents over MCP. See
+Yes — the `vexwing` CLI covers repositories, workspaces, sessions, prompts, and
+ship actions, and `vexwing mcp` exposes Vexwing to other agents over MCP. See
 [CLI & MCP](../reference/cli-and-mcp.md).
 
 ### A keyboard shortcut clashes with another app

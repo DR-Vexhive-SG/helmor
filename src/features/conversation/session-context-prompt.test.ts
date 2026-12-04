@@ -20,12 +20,12 @@ describe("buildSessionContextPrompt", () => {
 			},
 		]);
 
-		expect(prompt).toContain("<helmor-session-context>");
+		expect(prompt).toContain("<vexwing-session-context>");
 		expect(prompt).toContain(
-			'<helmor-session-ref session-id="session-1" workspace-id="workspace-1" title="Plan cache fix">',
+			'<vexwing-session-ref session-id="session-1" workspace-id="workspace-1" title="Plan cache fix">',
 		);
 		expect(prompt).toContain(
-			'<helmor-session-ref session-id="session-2" workspace-id="workspace-1" title="Review tests">',
+			'<vexwing-session-ref session-id="session-2" workspace-id="workspace-1" title="Review tests">',
 		);
 		expect(prompt).toContain(
 			"session get-messages session-1 --position tail --limit 12 --body-limit 2000 --json",
@@ -57,7 +57,7 @@ describe("buildSessionContextPrompt", () => {
 			},
 		]);
 
-		expect(prompt?.match(/<helmor-session-ref/g)).toHaveLength(1);
+		expect(prompt?.match(/<vexwing-session-ref/g)).toHaveLength(1);
 		expect(prompt).toContain('title="Auth &lt;fix&gt; &quot;final&quot;"');
 		expect(prompt).toContain('prior session "Auth &lt;fix&gt; "final""');
 	});

@@ -190,7 +190,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         run(dir.path(), &["init"]);
         run(dir.path(), &["checkout", "-b", "main"]);
-        run(dir.path(), &["config", "user.email", "helmor@example.com"]);
+        run(dir.path(), &["config", "user.email", "vexwing@example.com"]);
         run(dir.path(), &["config", "user.name", "Vexwing Test"]);
         run(dir.path(), &["config", "commit.gpgsign", "false"]);
         std::fs::write(dir.path().join("file.txt"), "base\n").unwrap();

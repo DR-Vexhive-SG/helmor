@@ -7,14 +7,14 @@
 	//   wrangler secret put CF_API_TOKEN
 	// account_id is read from the CLOUDFLARE_ACCOUNT_ID env var.
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "helmor-registry",
+	"name": "vexwing-registry",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-06-01",
 	"workers_dev": false,
 	"routes": [{ "pattern": "registry.helmor.ai", "custom_domain": true }],
 	"kv_namespaces": [{ "binding": "DEVICES", "id": "<YOUR_KV_NAMESPACE_ID>" }],
 	"vars": {
-		"CF_ZONE_ID": "<YOUR_HELMOR_AI_ZONE_ID>",
+		"CF_ZONE_ID": "<YOUR_VEXWING_AI_ZONE_ID>",
 		"ROOT_DOMAIN": "helmor.ai",
 		"HOSTNAME_PREFIX": "remote-",
 		"REGISTER_RATE_LIMIT": "10"

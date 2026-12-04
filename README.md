@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/assets/helmor-logo-light.png" alt="Vexwing logo" width="120" />
+  <img src="src/assets/vexwing-logo-light.png" alt="Vexwing logo" width="120" />
 </p>
 
 <h1 align="center">Vexwing</h1>
@@ -21,8 +21,8 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="src/assets/helmor-screenshot-dark.png" />
-  <img src="src/assets/helmor-screenshot-light.png" alt="Vexwing screenshot" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="src/assets/vexwing-screenshot-dark.png" />
+  <img src="src/assets/vexwing-screenshot-light.png" alt="Vexwing screenshot" width="100%" />
 </picture>
 
 > AI made coding faster.
@@ -32,7 +32,7 @@
 
 Vexwing runs many coding agents in parallel, each in its own isolated git
 workspace — conversation, diffs, editor, terminals, and one-click PR actions
-in one window. Everything lives locally under `~/helmor/`.
+in one window. Everything lives locally under `~/vexwing/`.
 
 ## Features
 
@@ -42,7 +42,7 @@ in one window. Everything lives locally under `~/helmor/`.
 - **Ship from one button** — create PR/MR, merge, fix CI, resolve conflicts, stacked PRs; GitHub and GitLab.
 - **Terminal Mode** — run prompts in the agent's native TUI, or resume a GUI chat in the terminal.
 - **Quick panel** — ⇧⌥Space opens a floating window to start a workspace and chat from anywhere.
-- **Scriptable** — `helmor` CLI and MCP server; your terminal or another agent can drive Vexwing.
+- **Scriptable** — `vexwing` CLI and MCP server; your terminal or another agent can drive Vexwing.
 - **Skills** — install from onboarding or **Settings → Vexwing Components**; browse with `/` in the composer.
 - **Mobile companion** *(experimental)* — Cloudflare tunnel to your desktop; start tasks from your phone's browser.
 
@@ -59,7 +59,7 @@ flowchart LR
 ```
 
 1. **Add a repository** — link a local clone, or clone from a URL.
-2. **Create a workspace** — fresh git worktree and branch under `~/helmor/workspaces/`.
+2. **Create a workspace** — fresh git worktree and branch under `~/vexwing/workspaces/`.
 3. **Prompt an agent** — describe the task and move on while it runs.
 4. **Review and ship** — read the diff, run tests, create and merge the PR.
 
@@ -80,25 +80,25 @@ Install from **Settings → Experimental → Command Line Tool**. Works against 
 same local database as the app — even while it is running.
 
 ```bash
-helmor repo add /path/to/repo
-helmor workspace new --repo myapp
-helmor workspace list
-helmor send --workspace myapp/feature-x "Add a test for the parser edge case."
-helmor workspace status myapp/feature-x
-helmor workspace run-action myapp/feature-x   # create PR, merge, fix CI, …
-helmor mcp                                    # MCP server over stdio
+vexwing repo add /path/to/repo
+vexwing workspace new --repo myapp
+vexwing workspace list
+vexwing send --workspace myapp/feature-x "Add a test for the parser edge case."
+vexwing workspace status myapp/feature-x
+vexwing workspace run-action myapp/feature-x   # create PR, merge, fix CI, …
+vexwing mcp                                    # MCP server over stdio
 ```
 
 Workspaces use `repo-name/directory-name` shorthand. Every command supports
-`--json`. Run `helmor --help` for the full reference.
+`--json`. Run `vexwing --help` for the full reference.
 
 **Example — an agent ships a fix:**
 
 ```bash
-helmor workspace new --repo myapp --name fix-auth
-helmor send --workspace myapp/fix-auth "Add tests for the token refresh path."
-helmor workspace status myapp/fix-auth
-helmor workspace run-action myapp/fix-auth
+vexwing workspace new --repo myapp --name fix-auth
+vexwing send --workspace myapp/fix-auth "Add tests for the token refresh path."
+vexwing workspace status myapp/fix-auth
+vexwing workspace run-action myapp/fix-auth
 ```
 
 ## Contributing

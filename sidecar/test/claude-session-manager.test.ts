@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { createSidecarEmitter, type SidecarEmitter } from "../src/emitter.js";
 
-process.env.HELMOR_LOG_DIR = resolve(tmpdir(), "helmor-sidecar-test-logs");
+process.env.VEXWING_LOG_DIR = resolve(tmpdir(), "vexwing-sidecar-test-logs");
 
 async function withPlatform<T>(
 	platform: NodeJS.Platform,
@@ -233,7 +233,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		await manager.sendMessage(
 			"REQ-1",
 			{
-				sessionId: "helmor-sess-1",
+				sessionId: "vexwing-sess-1",
 				prompt: "what is this code",
 				model: undefined,
 				cwd: undefined,
@@ -281,7 +281,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		await manager.sendMessage(
 			"REQ-ctx",
 			{
-				sessionId: "helmor-sess-ctx",
+				sessionId: "vexwing-sess-ctx",
 				prompt: "hi",
 				model: "claude-opus-4-7[1m]",
 				cwd: undefined,
@@ -297,7 +297,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		const ctxUsage = captured.find((e) => e.type === "contextUsageUpdated");
 		expect(ctxUsage).toBeDefined();
 		expect(ctxUsage?.id).toBe("REQ-ctx");
-		expect(ctxUsage?.sessionId).toBe("helmor-sess-ctx");
+		expect(ctxUsage?.sessionId).toBe("vexwing-sess-ctx");
 		const meta = JSON.parse(ctxUsage?.meta as string);
 		expect(meta).toEqual({
 			modelId: "claude-opus-4-7[1m]",
@@ -358,7 +358,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		void manager.sendMessage(
 			"REQ-live",
 			{
-				sessionId: "helmor-live",
+				sessionId: "vexwing-live",
 				prompt: "hi",
 				model: undefined,
 				cwd: undefined,
@@ -380,7 +380,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		);
 
 		const json = await manager.getContextUsage({
-			helmorSessionId: "helmor-live",
+			vexwingSessionId: "vexwing-live",
 			providerSessionId: null,
 			model: "claude-opus-4-7",
 			cwd: undefined,
@@ -402,7 +402,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 	});
 
 	test("getContextUsage slow path spawns a transient Query + returns rich meta", async () => {
-		// No live session for this helmor id — slow path kicks in. The
+		// No live session for this vexwing id — slow path kicks in. The
 		// mock query is reused for the transient spawn; `getContextUsage`
 		// resolves immediately so no real 30s timer ever fires.
 		mockQueryImpl = () =>
@@ -420,7 +420,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 			});
 
 		const json = await manager.getContextUsage({
-			helmorSessionId: "no-live-session",
+			vexwingSessionId: "no-live-session",
 			providerSessionId: "provider-xyz",
 			model: "claude-opus-4-7",
 			cwd: undefined,
@@ -466,7 +466,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		await manager.sendMessage(
 			"REQ-err",
 			{
-				sessionId: "helmor-sess-err",
+				sessionId: "vexwing-sess-err",
 				prompt: "hi",
 				model: "claude-sonnet-4-5",
 				cwd: undefined,
@@ -507,7 +507,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		await manager.sendMessage(
 			"REQ-fast-sonnet",
 			{
-				sessionId: "helmor-sess-fast-sonnet",
+				sessionId: "vexwing-sess-fast-sonnet",
 				prompt: "test",
 				model: "claude-sonnet-4-7",
 				cwd: undefined,
@@ -538,7 +538,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		await manager.sendMessage(
 			`REQ-effort-${level}`,
 			{
-				sessionId: `helmor-sess-effort-${level}`,
+				sessionId: `vexwing-sess-effort-${level}`,
 				prompt: "test",
 				model: "claude-opus-4-8[1m]",
 				cwd: undefined,
@@ -561,7 +561,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		await manager.sendMessage(
 			"REQ-effort-bogus",
 			{
-				sessionId: "helmor-sess-effort-bogus",
+				sessionId: "vexwing-sess-effort-bogus",
 				prompt: "test",
 				model: "claude-opus-4-8[1m]",
 				cwd: undefined,
@@ -584,7 +584,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		await manager.sendMessage(
 			"REQ-mcp-blocking",
 			{
-				sessionId: "helmor-sess-mcp-blocking",
+				sessionId: "vexwing-sess-mcp-blocking",
 				prompt: "test",
 				model: "claude-opus-4-8[1m]",
 				cwd: undefined,
@@ -636,7 +636,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		await manager.sendMessage(
 			"REQ-fm-off",
 			{
-				sessionId: "helmor-sess-fm",
+				sessionId: "vexwing-sess-fm",
 				prompt: "hi",
 				model: "claude-opus-4-8[1m]",
 				cwd: undefined,
@@ -655,7 +655,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		expect(notice).toBeDefined();
 		expect(notice?.type).toBe("system");
 		expect(notice?.id).toBe("REQ-fm-off");
-		expect(notice?.session_id).toBe("helmor-sess-fm");
+		expect(notice?.session_id).toBe("vexwing-sess-fm");
 		expect(notice?.fastModeState).toBe("off");
 		expect(String(notice?.reason)).toContain("extra usage");
 	});
@@ -678,7 +678,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		await manager.sendMessage(
 			"REQ-fm-init",
 			{
-				sessionId: "helmor-sess-fm-init",
+				sessionId: "vexwing-sess-fm-init",
 				prompt: "hi",
 				model: "claude-opus-4-8[1m]",
 				cwd: undefined,
@@ -717,7 +717,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		await manager.sendMessage(
 			"REQ-fm-on",
 			{
-				sessionId: "helmor-sess-fm-on",
+				sessionId: "vexwing-sess-fm-on",
 				prompt: "hi",
 				model: "claude-opus-4-8[1m]",
 				cwd: undefined,
@@ -771,7 +771,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		await manager.sendMessage(
 			"REQ-2",
 			{
-				sessionId: "helmor-sess",
+				sessionId: "vexwing-sess",
 				prompt: "x",
 				model: undefined,
 				cwd: undefined,
@@ -867,8 +867,8 @@ describe("ClaudeSessionManager.sendMessage", () => {
 	});
 
 	test("forwards only user-linked directories to Claude query options", async () => {
-		const userDirA = makeTempDir("helmor-claude-user-a-");
-		const userDirB = makeTempDir("helmor-claude-user-b-");
+		const userDirA = makeTempDir("vexwing-claude-user-a-");
+		const userDirB = makeTempDir("vexwing-claude-user-b-");
 
 		mockQueryImpl = () => asyncIterableFrom([{ type: "result", result: "ok" }]);
 
@@ -938,8 +938,8 @@ describe("ClaudeSessionManager.sendMessage", () => {
 	});
 
 	test("prepends the linked-directories preamble to Claude's first user message", async () => {
-		const linkedDirA = makeTempDir("helmor-claude-prompt-a-");
-		const linkedDirB = makeTempDir("helmor-claude-prompt-b-");
+		const linkedDirA = makeTempDir("vexwing-claude-prompt-a-");
+		const linkedDirB = makeTempDir("vexwing-claude-prompt-b-");
 
 		mockQueryImpl = () => asyncIterableFrom([{ type: "result", result: "ok" }]);
 
@@ -979,12 +979,12 @@ describe("ClaudeSessionManager.sendMessage", () => {
 	});
 
 	test("preserves process.env when /add-dir adds an env override", async () => {
-		const userDir = makeTempDir("helmor-claude-env-preserve-");
+		const userDir = makeTempDir("vexwing-claude-env-preserve-");
 		// Sentinel set in the parent (sidecar) env that the spawned
 		// claude-code child must inherit. Without ...process.env in the
 		// merge, the SDK passes only { CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD: "1" }
 		// and the child loses HOME/credentials → "Not logged in".
-		const sentinelKey = "HELMOR_TEST_ENV_SENTINEL";
+		const sentinelKey = "VEXWING_TEST_ENV_SENTINEL";
 		const sentinelValue = `sentinel-${Date.now()}`;
 		const prevSentinel = process.env[sentinelKey];
 		process.env[sentinelKey] = sentinelValue;
@@ -1023,8 +1023,8 @@ describe("ClaudeSessionManager.sendMessage", () => {
 	});
 
 	test("listSlashCommands forwards additionalDirectories and env", async () => {
-		const workspaceDir = makeTempDir("helmor-claude-slash-");
-		const linkedDir = makeTempDir("helmor-claude-slash-linked-");
+		const workspaceDir = makeTempDir("vexwing-claude-slash-");
+		const linkedDir = makeTempDir("vexwing-claude-slash-linked-");
 
 		mockQueryImpl = () =>
 			makeMockQuery({
@@ -1112,7 +1112,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		const sending = manager.sendMessage(
 			"REQ-DEFER",
 			{
-				sessionId: "helmor-sess-defer",
+				sessionId: "vexwing-sess-defer",
 				prompt: "x",
 				model: undefined,
 				cwd: undefined,
@@ -1238,7 +1238,7 @@ describe("ClaudeSessionManager.sendMessage", () => {
 		await manager.sendMessage(
 			"REQ-RESULT-END",
 			{
-				sessionId: "helmor-sess-result",
+				sessionId: "vexwing-sess-result",
 				prompt: "x",
 				model: undefined,
 				cwd: undefined,
@@ -1844,7 +1844,7 @@ describe("Claude full-fixture round-trip", () => {
 			await manager.sendMessage(
 				`REQ-${fixture}`,
 				{
-					sessionId: `helmor-${fixture}`,
+					sessionId: `vexwing-${fixture}`,
 					prompt: "fixture replay",
 					model: undefined,
 					cwd: undefined,

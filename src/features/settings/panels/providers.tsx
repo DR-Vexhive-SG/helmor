@@ -10,7 +10,7 @@ import {
 } from "@/components/icons";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { getAgentLoginStatus, getAgentVersions } from "@/lib/api";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { SettingsGroup } from "../components/settings-row";
 import { AgentProxyPanel } from "./model-providers";
 import {
@@ -39,13 +39,13 @@ import { useKimiModelSync } from "./providers/use-kimi-model-sync";
 // SettingsDialog renders outside AppShell's TooltipProvider, so wrap our own.
 export function ProvidersPanel() {
 	const statusQuery = useQuery({
-		queryKey: helmorQueryKeys.agentLoginStatus,
+		queryKey: vexwingQueryKeys.agentLoginStatus,
 		queryFn: getAgentLoginStatus,
 	});
 	const status = statusQuery.data;
 	// CLI versions change only across app builds — cache for the session.
 	const versionsQuery = useQuery({
-		queryKey: helmorQueryKeys.agentVersions,
+		queryKey: vexwingQueryKeys.agentVersions,
 		queryFn: getAgentVersions,
 		staleTime: Number.POSITIVE_INFINITY,
 	});

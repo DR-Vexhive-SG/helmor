@@ -16,7 +16,7 @@
 //!
 //! Deliberately **not** here yet (later slices): serving the embedded SPA via
 //! `AssetResolver`, the public Cloudflare tunnel, agent-stream SSE wiring, and
-//! per-device PATs. The whole server is gated behind the `HELMOR_COMPANION`
+//! per-device PATs. The whole server is gated behind the `VEXWING_COMPANION`
 //! env var so default app behaviour is unchanged.
 
 mod auth;

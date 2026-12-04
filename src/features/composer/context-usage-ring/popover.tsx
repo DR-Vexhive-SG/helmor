@@ -1,4 +1,4 @@
-import { VexwingThinkingIndicator } from "@/components/helmor-thinking-indicator";
+import { VexwingThinkingIndicator } from "@/components/vexwing-thinking-indicator";
 import { I18nText } from "@/lib/i18n";
 import type { DisplayResolution } from "./parse";
 import {

@@ -78,7 +78,7 @@ pub fn child_is_running(child: &mut Child) -> bool {
 /// resolution function for the whole crate so the LLM and STT
 /// managers can't drift out of sync.
 pub fn resolve_llama_server_path() -> Result<PathBuf> {
-    if let Some(path) = std::env::var_os("HELMOR_LLAMA_SERVER_BIN_PATH") {
+    if let Some(path) = std::env::var_os("VEXWING_LLAMA_SERVER_BIN_PATH") {
         let path = PathBuf::from(path);
         if path.is_file() {
             return Ok(path);
@@ -115,7 +115,7 @@ pub fn resolve_llama_server_path() -> Result<PathBuf> {
 pub fn spawn(args: SpawnArgs) -> Result<ServerInstance> {
     let bin = resolve_llama_server_path()?;
     let port = free_port()?;
-    let token = format!("helmor-local-{}", uuid::Uuid::new_v4());
+    let token = format!("vexwing-local-{}", uuid::Uuid::new_v4());
 
     fs::create_dir_all(&args.hf_home).context("create local AI HF cache dir")?;
     fs::create_dir_all(&args.logs_dir).context("create local AI logs dir")?;

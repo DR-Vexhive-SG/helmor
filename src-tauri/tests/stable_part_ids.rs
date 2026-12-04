@@ -14,9 +14,9 @@
 mod common;
 
 use common::*;
-use helmor_lib::pipeline::types::{ExtendedMessagePart, MessagePart};
-use helmor_lib::pipeline::PipelineEmit;
 use serde_json::{json, Value};
+use vexwing_lib::pipeline::types::{ExtendedMessagePart, MessagePart};
+use vexwing_lib::pipeline::PipelineEmit;
 
 /// Feed an event and return the fully rendered thread snapshot.
 ///
@@ -318,7 +318,7 @@ fn part_id_roundtrips_through_historical_reload() {
 fn collect_all_part_ids(messages: &[ThreadMessageLike]) -> Vec<String> {
     let mut ids = Vec::new();
     for msg in messages {
-        if msg.role != helmor_lib::pipeline::types::MessageRole::Assistant {
+        if msg.role != vexwing_lib::pipeline::types::MessageRole::Assistant {
             continue;
         }
         for part in &msg.content {

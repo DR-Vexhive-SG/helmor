@@ -3,7 +3,7 @@
 //! On macOS we shell out to `/usr/bin/security` rather than going
 //! through the `keyring` crate. The keyring crate's `set_password`
 //! silently no-ops when called from a tokio worker thread (verified
-//! end-to-end with tracing in helmor) — the macOS Security framework
+//! end-to-end with tracing in vexwing) — the macOS Security framework
 //! requires a CFRunLoop on the calling thread, which spawn_blocking
 //! workers don't have. The `security` CLI process gets its own
 //! runloop and works reliably. Same trick `desktop_scrape.rs` uses
@@ -19,7 +19,7 @@ use anyhow::{bail, Context, Result};
 use serde::{Deserialize, Serialize};
 use std::process::{Command, Stdio};
 
-const KEYCHAIN_SERVICE: &str = "io.helmor.slack";
+const KEYCHAIN_SERVICE: &str = "io.vexwing.slack";
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SlackCreds {

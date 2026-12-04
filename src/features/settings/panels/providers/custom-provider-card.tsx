@@ -322,7 +322,7 @@ const VERTEX_AUTH_OPTIONS: StyleOption[] = [
 // Fixed Keychain item names (mirror of provider/claude.rs) — namespaced so
 // Vexwing can never clobber a user's own `anthropic-auth-token` item, with
 // the provider id as account for per-provider isolation. Not configurable.
-const VERTEX_KEYCHAIN_SERVICE = "helmor-anthropic-auth-token";
+const VERTEX_KEYCHAIN_SERVICE = "vexwing-anthropic-auth-token";
 
 /** Vertex extras: project id + token source, then the source-dependent
  * token field below it — switching the source only swaps what renders

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { slackListWorkspaces } from "@/lib/api";
-import { helmorQueryKeys, PERSIST_META } from "@/lib/query-client";
+import { vexwingQueryKeys, PERSIST_META } from "@/lib/query-client";
 
 /** Lightweight wrapper around `slack_list_workspaces`. Cache is bumped by
  *  the `slackWorkspacesChanged` UI-mutation event (Connect / Disconnect),
@@ -15,7 +15,7 @@ import { helmorQueryKeys, PERSIST_META } from "@/lib/query-client";
  *  background per `refetchOnWindowFocus`. */
 export function useSlackWorkspaces() {
 	return useQuery({
-		queryKey: helmorQueryKeys.slackWorkspaces,
+		queryKey: vexwingQueryKeys.slackWorkspaces,
 		queryFn: slackListWorkspaces,
 		staleTime: 0,
 		meta: PERSIST_META,

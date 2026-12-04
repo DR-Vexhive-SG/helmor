@@ -124,7 +124,7 @@ pub async fn companion_allocate_stable_url(
         return Err(anyhow::anyhow!("sign in to Cloudflare first").into());
     }
 
-    let name = format!("helmor-{}", short_id());
+    let name = format!("vexwing-{}", short_id());
     let (uuid, creds_path) =
         tauri::async_runtime::spawn_blocking(move || companion::create_named_tunnel(&name))
             .await
@@ -221,7 +221,7 @@ pub async fn companion_revoke_device(app: AppHandle, device_id: String) -> CmdRe
     Ok(())
 }
 
-/// Short random suffix for the named-tunnel name (`helmor-<8 hex>`).
+/// Short random suffix for the named-tunnel name (`vexwing-<8 hex>`).
 fn short_id() -> String {
     uuid::Uuid::new_v4().simple().to_string()[..8].to_string()
 }

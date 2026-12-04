@@ -74,7 +74,7 @@ const CONTEXT_USAGE_TIMEOUT_MS = 30_000;
  * from leaving the Vexwing session busy forever.
  */
 const BACKGROUND_TASK_DRAIN_TIMEOUT_MS = 20 * 60_000;
-const BACKGROUND_TASK_DRAIN_TIMEOUT_ENV = "HELMOR_CLAUDE_BG_DRAIN_TIMEOUT_MS";
+const BACKGROUND_TASK_DRAIN_TIMEOUT_ENV = "VEXWING_CLAUDE_BG_DRAIN_TIMEOUT_MS";
 
 /**
  * After the last pending background task settles, the CLI re-invokes the main
@@ -89,11 +89,11 @@ const BACKGROUND_TASK_DRAIN_TIMEOUT_ENV = "HELMOR_CLAUDE_BG_DRAIN_TIMEOUT_MS";
  */
 const BACKGROUND_TASK_CONTINUATION_GRACE_MS = 60_000;
 const BACKGROUND_TASK_CONTINUATION_GRACE_ENV =
-	"HELMOR_CLAUDE_BG_CONTINUATION_GRACE_MS";
+	"VEXWING_CLAUDE_BG_CONTINUATION_GRACE_MS";
 
 /**
  * Resolve the Claude Code native binary for `pathToClaudeCodeExecutable`.
- * Prefers `HELMOR_CLAUDE_CODE_BIN_PATH` (release), then the platform
+ * Prefers `VEXWING_CLAUDE_CODE_BIN_PATH` (release), then the platform
  * sub-package (dev/test); falls back to the wrapper bin for `--omit=optional`.
  * Mirrors the codex resolver in `codex/app-server-manager.ts`.
  *
@@ -105,7 +105,7 @@ const BACKGROUND_TASK_CONTINUATION_GRACE_ENV =
  * the individual Claude session instead of the entire process.
  */
 function resolveClaudeBinPath(): string | undefined {
-	const override = process.env.HELMOR_CLAUDE_CODE_BIN_PATH;
+	const override = process.env.VEXWING_CLAUDE_CODE_BIN_PATH;
 	if (override) {
 		return override;
 	}
@@ -123,7 +123,7 @@ function resolveClaudeBinPath(): string | undefined {
 		return join(dirname(pkgJson), "bin", "claude.exe");
 	} catch {
 		logger.info(
-			"Claude Code binary not resolved (no HELMOR_CLAUDE_CODE_BIN_PATH and no resolvable package); deferring to SDK default resolution",
+			"Claude Code binary not resolved (no VEXWING_CLAUDE_CODE_BIN_PATH and no resolvable package); deferring to SDK default resolution",
 		);
 		return undefined;
 	}
@@ -1394,7 +1394,7 @@ export class ClaudeSessionManager implements SessionManager {
 	/**
 	 * Rich context-usage breakdown for the hover popover. Two paths:
 	 *
-	 *   - **Fast**: a live `Query` is already open for this helmor session
+	 *   - **Fast**: a live `Query` is already open for this vexwing session
 	 *     (user just sent a turn, the stream is still running). Reuse it;
 	 *     the SDK answers the control call in <100ms.
 	 *   - **Slow**: between turns — spawn a transient `Query` with
@@ -1407,16 +1407,16 @@ export class ClaudeSessionManager implements SessionManager {
 	 * Returns the slim JSON string ready to ship back over IPC.
 	 */
 	async getContextUsage(params: GetContextUsageParams): Promise<string> {
-		const { helmorSessionId, providerSessionId, model, cwd } = params;
+		const { vexwingSessionId, providerSessionId, model, cwd } = params;
 
-		const live = this.sessions.get(helmorSessionId);
+		const live = this.sessions.get(vexwingSessionId);
 		if (live) {
 			const raw = await live.query.getContextUsage();
 			return JSON.stringify(buildClaudeRichMeta(raw, model));
 		}
 
 		// Slow path: spawn a transient Query. `resume` is optional — when
-		// the helmor session hasn't run a turn yet there's no provider
+		// the vexwing session hasn't run a turn yet there's no provider
 		// session id to resume, but `q.getContextUsage()` still reports
 		// the baseline (system prompt + tools + memory + skills) for the
 		// selected model, which is exactly what the hover popover should

@@ -1,7 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { permanentlyDeleteWorkspace } from "@/lib/api";
 import { extractError } from "@/lib/errors";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { requestSidebarReconcile } from "@/lib/sidebar-mutation-gate";
 import type { PushWorkspaceToast } from "@/lib/workspace-toast-context";
 
@@ -43,10 +43,10 @@ export function showWorkspaceBrokenToast({
 						.then(() => {
 							requestSidebarReconcile(queryClient);
 							void queryClient.removeQueries({
-								queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+								queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 							});
 							void queryClient.removeQueries({
-								queryKey: helmorQueryKeys.workspaceSessions(workspaceId),
+								queryKey: vexwingQueryKeys.workspaceSessions(workspaceId),
 							});
 						})
 						.catch((error) => {

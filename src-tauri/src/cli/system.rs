@@ -1,10 +1,10 @@
-//! `helmor` / `helmor-dev` meta / system commands.
+//! `vexwing` / `vexwing-dev` meta / system commands.
 //!
 //! `install_cli` is intentionally omitted: the installer copies the
-//! currently-running binary to `/usr/local/bin/helmor` (or `helmor-dev` in
+//! currently-running binary to `/usr/local/bin/vexwing` (or `vexwing-dev` in
 //! debug builds), which is how the
 //! desktop Settings UI already handles it. From the CLI, the analogous
-//! operation is just `cp "$(command -v helmor)" /usr/local/bin/<name>`
+//! operation is just `cp "$(command -v vexwing)" /usr/local/bin/<name>`
 //! and we shouldn't invite accidental privilege escalation.
 
 use std::io::Write;

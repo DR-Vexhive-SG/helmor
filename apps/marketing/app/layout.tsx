@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 	description:
 		"Run Claude Code and Codex side-by-side across worktrees, on your machine. Plan. Run. Review — without handing your source tree to a vendor.",
 	icons: {
-		icon: "/helmor-logo-dark.svg",
+		icon: "/vexwing-logo-dark.svg",
 	},
 };
 
@@ -32,7 +32,7 @@ const THEME_BOOTSTRAP = `
 (function(){
   try {
     var m = null;
-    var raw = localStorage.getItem('helmor-marketing-theme');
+    var raw = localStorage.getItem('vexwing-marketing-theme');
     if (raw) {
       try {
         var p = JSON.parse(raw);

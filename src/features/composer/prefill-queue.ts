@@ -45,7 +45,7 @@ export function enqueueComposerPrefill(
 			try {
 				sub(prefill);
 			} catch (error) {
-				console.error("[helmor] composer prefill subscriber threw", error);
+				console.error("[vexwing] composer prefill subscriber threw", error);
 			}
 		}
 		return;

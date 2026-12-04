@@ -32,7 +32,7 @@
 }
 
 :root {
-	--helmor-interactive-cursor: pointer;
+	--vexwing-interactive-cursor: pointer;
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
@@ -46,15 +46,15 @@
  * cursor semantics.
  */
 html.no-pointer-cursors {
-	--helmor-interactive-cursor: default;
+	--vexwing-interactive-cursor: default;
 }
 
 :where(.cursor-interactive) {
-	cursor: var(--helmor-interactive-cursor);
+	cursor: var(--vexwing-interactive-cursor);
 }
 
 :where(.\!cursor-interactive) {
-	cursor: var(--helmor-interactive-cursor) !important;
+	cursor: var(--vexwing-interactive-cursor) !important;
 }
 
 html,
@@ -123,7 +123,7 @@ body {
 
 .monaco-editor .find-widget .button,
 .monaco-editor .find-widget .monaco-custom-toggle {
-	cursor: var(--helmor-interactive-cursor) !important;
+	cursor: var(--vexwing-interactive-cursor) !important;
 }
 
 /* Restore Monaco's 22×22 action buttons that tailwind preflight (border-box)
@@ -188,7 +188,7 @@ body {
 	animation: conversation-fade-in 70ms ease-out;
 }
 
-.helmor-logo-css-piece {
+.vexwing-logo-css-piece {
 	fill: currentColor;
 	transform-box: fill-box;
 	transform-origin: center;
@@ -197,35 +197,35 @@ body {
 	animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.helmor-logo-css-piece-tl {
-	animation-name: helmor-logo-css-tl;
+.vexwing-logo-css-piece-tl {
+	animation-name: vexwing-logo-css-tl;
 }
 
-.helmor-logo-css-piece-ml {
-	animation-name: helmor-logo-css-ml;
+.vexwing-logo-css-piece-ml {
+	animation-name: vexwing-logo-css-ml;
 }
 
-.helmor-logo-css-piece-bl {
-	animation-name: helmor-logo-css-bl;
+.vexwing-logo-css-piece-bl {
+	animation-name: vexwing-logo-css-bl;
 }
 
-.helmor-logo-css-piece-bridge {
-	animation-name: helmor-logo-css-bridge;
+.vexwing-logo-css-piece-bridge {
+	animation-name: vexwing-logo-css-bridge;
 }
 
-.helmor-logo-css-piece-br {
-	animation-name: helmor-logo-css-br;
+.vexwing-logo-css-piece-br {
+	animation-name: vexwing-logo-css-br;
 }
 
-.helmor-logo-css-piece-mr {
-	animation-name: helmor-logo-css-mr;
+.vexwing-logo-css-piece-mr {
+	animation-name: vexwing-logo-css-mr;
 }
 
-.helmor-logo-css-piece-tr {
-	animation-name: helmor-logo-css-tr;
+.vexwing-logo-css-piece-tr {
+	animation-name: vexwing-logo-css-tr;
 }
 
-@keyframes helmor-logo-css-tl {
+@keyframes vexwing-logo-css-tl {
 	0%,
 	14.2857%,
 	100% {
@@ -246,7 +246,7 @@ body {
 	}
 }
 
-@keyframes helmor-logo-css-ml {
+@keyframes vexwing-logo-css-ml {
 	0%,
 	7.1429%,
 	21.4286%,
@@ -272,7 +272,7 @@ body {
 	}
 }
 
-@keyframes helmor-logo-css-bl {
+@keyframes vexwing-logo-css-bl {
 	0%,
 	14.2857%,
 	28.5714%,
@@ -299,7 +299,7 @@ body {
 	}
 }
 
-@keyframes helmor-logo-css-bridge {
+@keyframes vexwing-logo-css-bridge {
 	0%,
 	21.4286%,
 	35.7143%,
@@ -326,7 +326,7 @@ body {
 	}
 }
 
-@keyframes helmor-logo-css-br {
+@keyframes vexwing-logo-css-br {
 	0%,
 	42.8571%,
 	57.1429%,
@@ -348,7 +348,7 @@ body {
 	}
 }
 
-@keyframes helmor-logo-css-mr {
+@keyframes vexwing-logo-css-mr {
 	0%,
 	35.7143%,
 	50%,
@@ -375,7 +375,7 @@ body {
 	}
 }
 
-@keyframes helmor-logo-css-tr {
+@keyframes vexwing-logo-css-tr {
 	0%,
 	28.5714%,
 	42.8571%,
@@ -473,7 +473,7 @@ body {
 	color: var(--muted-foreground);
 	border-radius: 9999px;
 	padding: 0;
-	cursor: var(--helmor-interactive-cursor);
+	cursor: var(--vexwing-interactive-cursor);
 	opacity: 1;
 	transition:
 		opacity 200ms ease,
@@ -493,7 +493,7 @@ body {
 	color: var(--accent-foreground);
 }
 
-.helmor-shimmer-text {
+.vexwing-shimmer-text {
 	color: transparent;
 	background-image: linear-gradient(
 		90deg,
@@ -506,7 +506,7 @@ body {
 	background-size: 300% 100%;
 	background-clip: text;
 	-webkit-background-clip: text;
-	animation: helmor-shimmer-sweep 2.4s ease-in-out infinite;
+	animation: vexwing-shimmer-sweep 2.4s ease-in-out infinite;
 }
 
 /* A "magic" composer keyword (e.g. "workflow", "ultrathink") — a colorful
@@ -633,7 +633,7 @@ body {
 	font-size: 0.86em;
 }
 
-@keyframes helmor-shimmer-sweep {
+@keyframes vexwing-shimmer-sweep {
 	0% {
 		background-position: 100% 50%;
 	}

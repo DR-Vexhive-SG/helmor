@@ -37,7 +37,7 @@ import {
 } from "@/lib/editor-session";
 import { useI18n } from "@/lib/i18n";
 import {
-	helmorQueryKeys,
+	vexwingQueryKeys,
 	workspaceChangesQueryOptions,
 	workspaceFilesQueryOptions,
 } from "@/lib/query-client";
@@ -1074,7 +1074,7 @@ export function WorkspaceEditorSurface({
 			});
 			if (workspaceRootPath) {
 				void queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceChanges(
+					queryKey: vexwingQueryKeys.workspaceChanges(
 						workspaceRootPath,
 						workspaceId,
 					),

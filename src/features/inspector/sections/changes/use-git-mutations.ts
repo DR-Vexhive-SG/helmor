@@ -14,7 +14,7 @@ import {
 import type { InspectorFileItem } from "@/lib/editor-session";
 import { extractError, isRecoverableByPurge } from "@/lib/errors";
 import { formatSource, translateSource } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { requestSidebarReconcile } from "@/lib/sidebar-mutation-gate";
 import { showWorkspaceBrokenToast } from "@/lib/workspace-broken-toast";
 import type { PushWorkspaceToast } from "@/lib/workspace-toast-context";
@@ -54,14 +54,14 @@ export function useGitMutations({
 	const invalidateChanges = useCallback(() => {
 		if (!workspaceRootPath) return;
 		queryClient.invalidateQueries({
-			queryKey: helmorQueryKeys.workspaceChanges(
+			queryKey: vexwingQueryKeys.workspaceChanges(
 				workspaceRootPath,
 				workspaceId,
 			),
 		});
 		if (workspaceId) {
 			queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceGitActionStatus(workspaceId),
+				queryKey: vexwingQueryKeys.workspaceGitActionStatus(workspaceId),
 			});
 		}
 	}, [queryClient, workspaceId, workspaceRootPath]);
@@ -178,16 +178,16 @@ export function useGitMutations({
 			requestSidebarReconcile(queryClient);
 			await Promise.all([
 				queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+					queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 				}),
 				queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceGitActionStatus(workspaceId),
+					queryKey: vexwingQueryKeys.workspaceGitActionStatus(workspaceId),
 				}),
 				queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceChangeRequest(workspaceId),
+					queryKey: vexwingQueryKeys.workspaceChangeRequest(workspaceId),
 				}),
 				queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceForgeActionStatus(workspaceId),
+					queryKey: vexwingQueryKeys.workspaceForgeActionStatus(workspaceId),
 				}),
 			]);
 			invalidateChanges();

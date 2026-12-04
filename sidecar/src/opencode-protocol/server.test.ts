@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { matchesOrphanedServe, matchesServeOnPort } from "./server.js";
 
-const HELMOR_BIN =
+const VEXWING_BIN =
 	"/Applications/Vexwing.app/Contents/Resources/vendor/opencode/opencode";
 const USER_BIN = "/opt/homebrew/bin/opencode";
 
@@ -9,8 +9,8 @@ describe("matchesServeOnPort (teardown reaper)", () => {
 	test("matches our serve pinned by the exact port", () => {
 		expect(
 			matchesServeOnPort({
-				command: `${HELMOR_BIN} serve --hostname=127.0.0.1 --port=51234`,
-				binaryPath: HELMOR_BIN,
+				command: `${VEXWING_BIN} serve --hostname=127.0.0.1 --port=51234`,
+				binaryPath: VEXWING_BIN,
 				hostname: "127.0.0.1",
 				port: 51234,
 			}),
@@ -20,8 +20,8 @@ describe("matchesServeOnPort (teardown reaper)", () => {
 	test("rejects a different port", () => {
 		expect(
 			matchesServeOnPort({
-				command: `${HELMOR_BIN} serve --hostname=127.0.0.1 --port=49999`,
-				binaryPath: HELMOR_BIN,
+				command: `${VEXWING_BIN} serve --hostname=127.0.0.1 --port=49999`,
+				binaryPath: VEXWING_BIN,
 				hostname: "127.0.0.1",
 				port: 51234,
 			}),
@@ -31,8 +31,8 @@ describe("matchesServeOnPort (teardown reaper)", () => {
 	test("rejects a non-serve command on the same port string", () => {
 		expect(
 			matchesServeOnPort({
-				command: `${HELMOR_BIN} run --port=51234`,
-				binaryPath: HELMOR_BIN,
+				command: `${VEXWING_BIN} run --port=51234`,
+				binaryPath: VEXWING_BIN,
 				hostname: "127.0.0.1",
 				port: 51234,
 			}),
@@ -44,9 +44,9 @@ describe("matchesOrphanedServe (startup reaper — no friendly fire)", () => {
 	test("matches an orphaned (ppid=1) serve from our binary path", () => {
 		expect(
 			matchesOrphanedServe({
-				command: `${HELMOR_BIN} serve --hostname=127.0.0.1 --port=51234`,
+				command: `${VEXWING_BIN} serve --hostname=127.0.0.1 --port=51234`,
 				ppid: 1,
-				binaryPath: HELMOR_BIN,
+				binaryPath: VEXWING_BIN,
 			}),
 		).toBe(true);
 	});
@@ -54,9 +54,9 @@ describe("matchesOrphanedServe (startup reaper — no friendly fire)", () => {
 	test("rejects a live sibling Vexwing's server (ppid != 1)", () => {
 		expect(
 			matchesOrphanedServe({
-				command: `${HELMOR_BIN} serve --hostname=127.0.0.1 --port=51234`,
+				command: `${VEXWING_BIN} serve --hostname=127.0.0.1 --port=51234`,
 				ppid: 4242,
-				binaryPath: HELMOR_BIN,
+				binaryPath: VEXWING_BIN,
 			}),
 		).toBe(false);
 	});
@@ -66,7 +66,7 @@ describe("matchesOrphanedServe (startup reaper — no friendly fire)", () => {
 			matchesOrphanedServe({
 				command: `${USER_BIN} serve --hostname=127.0.0.1 --port=51234`,
 				ppid: 1,
-				binaryPath: HELMOR_BIN,
+				binaryPath: VEXWING_BIN,
 			}),
 		).toBe(false);
 	});
@@ -74,9 +74,9 @@ describe("matchesOrphanedServe (startup reaper — no friendly fire)", () => {
 	test("rejects a non-serve command", () => {
 		expect(
 			matchesOrphanedServe({
-				command: `${HELMOR_BIN} tui`,
+				command: `${VEXWING_BIN} tui`,
 				ppid: 1,
-				binaryPath: HELMOR_BIN,
+				binaryPath: VEXWING_BIN,
 			}),
 		).toBe(false);
 	});

@@ -183,7 +183,7 @@ pub struct AgentSendRequest {
     #[serde(default)]
     pub prompt_prefix: Option<String>,
     pub session_id: Option<String>,
-    pub helmor_session_id: Option<String>,
+    pub vexwing_session_id: Option<String>,
     pub working_directory: Option<String>,
     pub effort_level: Option<String>,
     pub permission_mode: Option<String>,
@@ -210,7 +210,7 @@ use crate::pipeline::types::{AgentUsage, CollectedTurn, MessageRole};
 
 /// Context shared across incremental persistence calls within a single exchange.
 pub(crate) struct ExchangeContext {
-    pub(crate) helmor_session_id: String,
+    pub(crate) vexwing_session_id: String,
     pub(crate) model_id: String,
     pub(crate) model_provider: String,
     pub(crate) user_message_id: String,
@@ -778,7 +778,7 @@ mod tests {
     // -----------------------------------------------------------------------
 
     fn setup_test_db(dir: &std::path::Path) -> std::path::PathBuf {
-        let db_path = dir.join("helmor.db");
+        let db_path = dir.join("vexwing.db");
         let conn = rusqlite::Connection::open(&db_path).unwrap();
         crate::schema::ensure_schema(&conn).unwrap();
         conn.execute(
@@ -799,7 +799,7 @@ mod tests {
     fn incremental_persist_writes_effort_and_permission_mode() {
         let dir = tempfile::tempdir().unwrap();
         let _guard = crate::data_dir::TEST_ENV_LOCK.lock().unwrap();
-        std::env::set_var("HELMOR_DATA_DIR", dir.path());
+        std::env::set_var("VEXWING_DATA_DIR", dir.path());
 
         let db_path = setup_test_db(dir.path());
         let conn = rusqlite::Connection::open(&db_path).unwrap();
@@ -809,7 +809,7 @@ mod tests {
         ).unwrap();
 
         let ctx = ExchangeContext {
-            helmor_session_id: "s1".to_string(),
+            vexwing_session_id: "s1".to_string(),
             model_id: "opus-1m".to_string(),
             model_provider: "claude".to_string(),
             user_message_id: Uuid::new_v4().to_string(),
@@ -865,14 +865,14 @@ mod tests {
             "Should have at least user + result messages, got {msg_count}"
         );
 
-        std::env::remove_var("HELMOR_DATA_DIR");
+        std::env::remove_var("VEXWING_DATA_DIR");
     }
 
     #[test]
     fn incremental_persist_preserves_existing_values_when_null() {
         let dir = tempfile::tempdir().unwrap();
         let _guard = crate::data_dir::TEST_ENV_LOCK.lock().unwrap();
-        std::env::set_var("HELMOR_DATA_DIR", dir.path());
+        std::env::set_var("VEXWING_DATA_DIR", dir.path());
 
         let db_path = setup_test_db(dir.path());
         let conn = rusqlite::Connection::open(&db_path).unwrap();
@@ -882,7 +882,7 @@ mod tests {
         ).unwrap();
 
         let ctx = ExchangeContext {
-            helmor_session_id: "s1".to_string(),
+            vexwing_session_id: "s1".to_string(),
             model_id: "opus-1m".to_string(),
             model_provider: "claude".to_string(),
             user_message_id: Uuid::new_v4().to_string(),
@@ -923,14 +923,14 @@ mod tests {
             "permission_mode should be preserved when None passed"
         );
 
-        std::env::remove_var("HELMOR_DATA_DIR");
+        std::env::remove_var("VEXWING_DATA_DIR");
     }
 
     #[test]
     fn incremental_persist_turn_messages() {
         let dir = tempfile::tempdir().unwrap();
         let _guard = crate::data_dir::TEST_ENV_LOCK.lock().unwrap();
-        std::env::set_var("HELMOR_DATA_DIR", dir.path());
+        std::env::set_var("VEXWING_DATA_DIR", dir.path());
 
         let db_path = setup_test_db(dir.path());
         let conn = rusqlite::Connection::open(&db_path).unwrap();
@@ -940,7 +940,7 @@ mod tests {
         ).unwrap();
 
         let ctx = ExchangeContext {
-            helmor_session_id: "s1".to_string(),
+            vexwing_session_id: "s1".to_string(),
             model_id: "opus-1m".to_string(),
             model_provider: "claude".to_string(),
             user_message_id: Uuid::new_v4().to_string(),
@@ -978,7 +978,7 @@ mod tests {
             .unwrap();
         assert_eq!(msg_count, 3, "Should have user + 2 turn messages");
 
-        std::env::remove_var("HELMOR_DATA_DIR");
+        std::env::remove_var("VEXWING_DATA_DIR");
     }
 
     /// End-to-end: simulate the sidecar firing a `user_prompt` passthrough
@@ -1000,7 +1000,7 @@ mod tests {
 
         let dir = tempfile::tempdir().unwrap();
         let _guard = crate::data_dir::TEST_ENV_LOCK.lock().unwrap();
-        std::env::set_var("HELMOR_DATA_DIR", dir.path());
+        std::env::set_var("VEXWING_DATA_DIR", dir.path());
 
         let db_path = setup_test_db(dir.path());
         let conn = rusqlite::Connection::open(&db_path).unwrap();
@@ -1011,7 +1011,7 @@ mod tests {
         .unwrap();
 
         let ctx = ExchangeContext {
-            helmor_session_id: "s1".to_string(),
+            vexwing_session_id: "s1".to_string(),
             model_id: "opus-1m".to_string(),
             model_provider: "claude".to_string(),
             user_message_id: "user-initial".to_string(),
@@ -1096,6 +1096,6 @@ mod tests {
         assert_eq!(messages[2].role, PipelineRole::User);
         assert_eq!(messages[3].role, PipelineRole::Assistant);
 
-        std::env::remove_var("HELMOR_DATA_DIR");
+        std::env::remove_var("VEXWING_DATA_DIR");
     }
 }

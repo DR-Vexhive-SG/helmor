@@ -6,7 +6,7 @@ import {
 	TerminalOutput,
 } from "@/components/terminal-output";
 import { I18nText, useI18n } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { presetBootCommand, resumeBootCommand } from "./terminal-presets";
 import {
 	attach,
@@ -69,7 +69,7 @@ export function TerminalSessionPanel({
 		// process-level grant). Cache read only — a cold cache just resumes
 		// without them, same as before the feature existed.
 		const addDirs = queryClient.getQueryData<readonly string[]>(
-			helmorQueryKeys.workspaceLinkedDirectories(workspaceId),
+			vexwingQueryKeys.workspaceLinkedDirectories(workspaceId),
 		);
 		bootCommandRef.current =
 			(providerSessionId

@@ -182,7 +182,7 @@ const DRAFT_OPTIONS: Option<InboxDraftFilter>[] = [
  * route is single-source. */
 function openAccountSettings() {
 	window.dispatchEvent(
-		new CustomEvent("helmor:open-settings", {
+		new CustomEvent("vexwing:open-settings", {
 			detail: { section: "account" },
 		}),
 	);

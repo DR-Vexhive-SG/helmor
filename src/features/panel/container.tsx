@@ -17,7 +17,7 @@ import {
 	workspaceModeHasGitContext,
 } from "@/lib/api";
 import {
-	helmorQueryKeys,
+	vexwingQueryKeys,
 	sessionThreadMessagesQueryOptions,
 	workspaceDetailQueryOptions,
 	workspaceSessionsQueryOptions,
@@ -184,7 +184,7 @@ export const WorkspacePanelContainer = memo(function WorkspacePanelContainer({
 
 				const now = new Date().toISOString();
 				queryClient.setQueryData(
-					helmorQueryKeys.workspaceDetail(displayedWorkspaceId),
+					vexwingQueryKeys.workspaceDetail(displayedWorkspaceId),
 					(current: WorkspaceDetail | null | undefined) => {
 						if (!current) {
 							return current;
@@ -201,7 +201,7 @@ export const WorkspacePanelContainer = memo(function WorkspacePanelContainer({
 					},
 				);
 				queryClient.setQueryData(
-					helmorQueryKeys.workspaceSessions(displayedWorkspaceId),
+					vexwingQueryKeys.workspaceSessions(displayedWorkspaceId),
 					(current: WorkspaceSessionSummary[] | undefined) => {
 						if ((current ?? []).some((session) => session.id === sessionId)) {
 							return current;
@@ -232,16 +232,16 @@ export const WorkspacePanelContainer = memo(function WorkspacePanelContainer({
 					},
 				);
 				queryClient.setQueryData(
-					[...helmorQueryKeys.sessionMessages(sessionId), "thread"],
+					[...vexwingQueryKeys.sessionMessages(sessionId), "thread"],
 					[],
 				);
 
 				await Promise.all([
 					queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.workspaceDetail(displayedWorkspaceId),
+						queryKey: vexwingQueryKeys.workspaceDetail(displayedWorkspaceId),
 					}),
 					queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.workspaceSessions(displayedWorkspaceId),
+						queryKey: vexwingQueryKeys.workspaceSessions(displayedWorkspaceId),
 					}),
 				]);
 			})
@@ -317,7 +317,7 @@ export const WorkspacePanelContainer = memo(function WorkspacePanelContainer({
 		enabled: Boolean(threadSessionId),
 	});
 	const repoScriptsQuery = useQuery({
-		queryKey: helmorQueryKeys.repoScripts(
+		queryKey: vexwingQueryKeys.repoScripts(
 			workspace?.repoId ?? "__none__",
 			displayedWorkspaceId,
 		),
@@ -330,7 +330,7 @@ export const WorkspacePanelContainer = memo(function WorkspacePanelContainer({
 	const sessionDisplayProviders = useMemo<Record<string, AgentProvider>>(() => {
 		const modelSections =
 			queryClient.getQueryData<AgentModelSection[]>(
-				helmorQueryKeys.agentModelSections,
+				vexwingQueryKeys.agentModelSections,
 			) ?? [];
 		return Object.fromEntries(
 			sessions
@@ -463,10 +463,10 @@ export const WorkspacePanelContainer = memo(function WorkspacePanelContainer({
 		requestSidebarReconcile(queryClient);
 		await Promise.all([
 			queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceDetail(displayedWorkspaceId),
+				queryKey: vexwingQueryKeys.workspaceDetail(displayedWorkspaceId),
 			}),
 			queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceSessions(displayedWorkspaceId),
+				queryKey: vexwingQueryKeys.workspaceSessions(displayedWorkspaceId),
 			}),
 		]);
 	}, [displayedWorkspaceId, queryClient]);
@@ -480,7 +480,7 @@ export const WorkspacePanelContainer = memo(function WorkspacePanelContainer({
 		if (threadSessionId) {
 			await queryClient.invalidateQueries({
 				queryKey: [
-					...helmorQueryKeys.sessionMessages(threadSessionId),
+					...vexwingQueryKeys.sessionMessages(threadSessionId),
 					"thread",
 				],
 			});
@@ -499,14 +499,14 @@ export const WorkspacePanelContainer = memo(function WorkspacePanelContainer({
 			}
 
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceSessions(displayedWorkspaceId),
+				vexwingQueryKeys.workspaceSessions(displayedWorkspaceId),
 				(current: typeof sessions | undefined) =>
 					(current ?? []).map((session) =>
 						session.id === sessionId ? { ...session, title } : session,
 					),
 			);
 			queryClient.setQueryData(
-				helmorQueryKeys.workspaceDetail(displayedWorkspaceId),
+				vexwingQueryKeys.workspaceDetail(displayedWorkspaceId),
 				(current: typeof workspace | undefined) => {
 					if (!current || current.activeSessionId !== sessionId) {
 						return current;
@@ -627,7 +627,7 @@ export const WorkspacePanelContainer = memo(function WorkspacePanelContainer({
 				// cached workspace detail so the chat panel re-renders
 				// against the new session right away.
 				queryClient.setQueryData(
-					helmorQueryKeys.workspaceDetail(targetWorkspaceId),
+					vexwingQueryKeys.workspaceDetail(targetWorkspaceId),
 					(current: WorkspaceDetail | null | undefined) => {
 						if (!current) return current;
 						return {
@@ -646,9 +646,9 @@ export const WorkspacePanelContainer = memo(function WorkspacePanelContainer({
 				onSelectSessionLatest.current(sessionId);
 			});
 		};
-		window.addEventListener("helmor:create-prefilled-session", handler);
+		window.addEventListener("vexwing:create-prefilled-session", handler);
 		return () =>
-			window.removeEventListener("helmor:create-prefilled-session", handler);
+			window.removeEventListener("vexwing:create-prefilled-session", handler);
 	}, [displayedWorkspaceId, queryClient]);
 
 	return (

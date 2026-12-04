@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import helmorLogoSrc from "@/assets/helmor-logo-light.png";
+import vexwingLogoSrc from "@/assets/vexwing-logo-light.png";
 import { Button } from "@/components/ui/button";
 import { I18nText, useI18n } from "@/lib/i18n";
 import { VexwingOnboardingMockup } from "../mockup";
@@ -26,7 +26,7 @@ export function IntroPreview({
 				className={`flex min-w-0 flex-col items-start transition-transform duration-1000 ease-[cubic-bezier(.22,.82,.2,1)] ${step !== "intro" ? "pointer-events-none -translate-x-[58vw]" : "translate-x-0"}`}
 			>
 				<img
-					src={helmorLogoSrc}
+					src={vexwingLogoSrc}
 					alt="Vexwing"
 					draggable={false}
 					className="size-14 rounded-[10px] opacity-95"
@@ -50,7 +50,7 @@ export function IntroPreview({
 			</section>
 
 			<section
-				aria-label={t("helmorPreview")}
+				aria-label={t("vexwingPreview")}
 				className={`relative flex min-h-[560px] min-w-0 items-center justify-center transition-transform duration-1000 ease-[cubic-bezier(.22,.82,.2,1)] max-lg:hidden ${
 					step === "skills"
 						? "translate-x-[28vw] translate-y-0"

@@ -6,7 +6,7 @@ import type { ExistingVexwingRepo } from "@/lib/api";
  * Feedback dialog state machine. Three meaningful steps:
  *
  *   input  → user types feedback + chooses Create issue / Quick fix
- *   clone  → fork + pick a folder + clone (skipped when a local helmor
+ *   clone  → fork + pick a folder + clone (skipped when a local vexwing
  *            repo already exists)
  *   prompt → refine the prompt; Send to agent invokes
  *            `onSubmitPrompt(repoId, prompt)` which lives outside this

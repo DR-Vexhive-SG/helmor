@@ -106,7 +106,7 @@ import { UsageStatsIndicator } from "./usage-stats-indicator";
 import type { UserInputResponseHandler } from "./user-input";
 import { UserInputPanel } from "./user-input-panel";
 
-const OPEN_SETTINGS_EVENT = "helmor:open-settings";
+const OPEN_SETTINGS_EVENT = "vexwing:open-settings";
 
 type WorkspaceComposerProps = {
 	contextKey: string;
@@ -395,9 +395,9 @@ export const WorkspaceComposer = memo(function WorkspaceComposer({
 				?.focus();
 		};
 
-		window.addEventListener("helmor:focus-composer", handleFocusComposer);
+		window.addEventListener("vexwing:focus-composer", handleFocusComposer);
 		return () =>
-			window.removeEventListener("helmor:focus-composer", handleFocusComposer);
+			window.removeEventListener("vexwing:focus-composer", handleFocusComposer);
 	}, [disabled]);
 
 	// Apply a one-shot composer prefill (e.g. from the Inspector's
@@ -508,10 +508,10 @@ export const WorkspaceComposer = memo(function WorkspaceComposer({
 			if (toolbarDisabled) return;
 			setModelPickerOpen(true);
 		};
-		window.addEventListener("helmor:open-model-picker", handleOpenModelPicker);
+		window.addEventListener("vexwing:open-model-picker", handleOpenModelPicker);
 		return () =>
 			window.removeEventListener(
-				"helmor:open-model-picker",
+				"vexwing:open-model-picker",
 				handleOpenModelPicker,
 			);
 	}, [toolbarDisabled]);

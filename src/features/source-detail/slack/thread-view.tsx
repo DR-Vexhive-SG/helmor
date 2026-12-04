@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Clock3, ExternalLink } from "lucide-react";
 import { AppendContextButton } from "@/components/append-context-button";
-import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/vexwing-logo-animated";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,7 +15,7 @@ import { useSlackEmojiMap } from "@/features/inbox/use-slack-emoji-map";
 import { slackGetThreadDetail } from "@/lib/api";
 import { I18nText, useI18n } from "@/lib/i18n";
 import { openUrl } from "@/lib/platform-bridge";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import type { SourceDetailProps } from "../common";
 import { formatRelativeTime, RefreshButton, toRefreshControl } from "../common";
 import { SlackMessageBubble } from "./message";
@@ -37,7 +37,7 @@ export function SlackThreadView({
 	const emoji = useSlackEmojiMap(parsed?.teamId ?? null);
 	const detailQuery = useQuery({
 		queryKey: parsed
-			? helmorQueryKeys.slackThread(parsed.teamId, parsed.channelId, parsed.ts)
+			? vexwingQueryKeys.slackThread(parsed.teamId, parsed.channelId, parsed.ts)
 			: ["slackThread", "missing", card.id],
 		queryFn: () =>
 			slackGetThreadDetail({

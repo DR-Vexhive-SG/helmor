@@ -8,7 +8,7 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { I18nText } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { type KimiProviderSettings, useSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 import { ModelMultiSelect } from "./model-multi-select";
@@ -29,7 +29,7 @@ export function KimiModels() {
 				updateSettings({ kimiProvider: { ...kimi, ...patch } }),
 			);
 			queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.agentModelSections,
+				queryKey: vexwingQueryKeys.agentModelSections,
 			});
 		},
 		[kimi, queryClient, updateSettings],

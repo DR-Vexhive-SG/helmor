@@ -28,7 +28,7 @@ describe("resolveGitAccessDirectories", () => {
 	test("returns no extra directories for a regular repository", async () => {
 		const tempRoots: string[] = [];
 		try {
-			const workspaceDir = makeTempDir(tempRoots, "helmor-git-access-");
+			const workspaceDir = makeTempDir(tempRoots, "vexwing-git-access-");
 			mkdirSync(join(workspaceDir, ".git"));
 
 			await expect(resolveGitAccessDirectories(workspaceDir)).resolves.toEqual(
@@ -42,8 +42,8 @@ describe("resolveGitAccessDirectories", () => {
 	test("returns gitdir and commondir for a worktree pointer", async () => {
 		const tempRoots: string[] = [];
 		try {
-			const workspaceDir = makeTempDir(tempRoots, "helmor-worktree-");
-			const repoRoot = makeTempDir(tempRoots, "helmor-repo-");
+			const workspaceDir = makeTempDir(tempRoots, "vexwing-worktree-");
+			const repoRoot = makeTempDir(tempRoots, "vexwing-repo-");
 			const gitCommonDir = join(repoRoot, ".git");
 			const gitDir = join(gitCommonDir, "worktrees", "alnitak");
 

@@ -147,7 +147,7 @@ function EditorSurfaceHarness({
 			<RouterContextProvider router={router}>
 				<WorkspaceEditorSurface
 					editorSession={session}
-					workspaceRootPath="/tmp/helmor-workspace"
+					workspaceRootPath="/tmp/vexwing-workspace"
 					onChangeSession={(next) => {
 						onChangeSpy(next);
 						setSession(next);
@@ -181,7 +181,7 @@ describe("WorkspaceEditorSurface", () => {
 		const onChangeSpy = vi.fn();
 
 		apiMocks.readEditorFile.mockResolvedValue({
-			path: "/tmp/helmor-workspace/src/App.tsx",
+			path: "/tmp/vexwing-workspace/src/App.tsx",
 			content: "const value = 1;\n",
 			mtimeMs: 10,
 		});
@@ -191,7 +191,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "file",
-						path: "/tmp/helmor-workspace/src/App.tsx",
+						path: "/tmp/vexwing-workspace/src/App.tsx",
 					}}
 					onChangeSpy={onChangeSpy}
 				/>
@@ -200,7 +200,7 @@ describe("WorkspaceEditorSurface", () => {
 
 		await waitFor(() => {
 			expect(apiMocks.readEditorFile).toHaveBeenCalledWith(
-				"/tmp/helmor-workspace/src/App.tsx",
+				"/tmp/vexwing-workspace/src/App.tsx",
 			);
 			expect(runtimeMocks.createFileEditor).toHaveBeenCalled();
 		});
@@ -222,7 +222,7 @@ describe("WorkspaceEditorSurface", () => {
 		const onChangeSpy = vi.fn();
 
 		apiMocks.readEditorFile.mockResolvedValue({
-			path: "/tmp/helmor-workspace/src/App.tsx",
+			path: "/tmp/vexwing-workspace/src/App.tsx",
 			content: "const value = 1;\n",
 			mtimeMs: 10,
 		});
@@ -232,7 +232,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "file",
-						path: "/tmp/helmor-workspace/src/App.tsx",
+						path: "/tmp/vexwing-workspace/src/App.tsx",
 					}}
 					onChangeSpy={onChangeSpy}
 				/>
@@ -255,7 +255,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "diff",
-						path: "/tmp/helmor-workspace/src/App.tsx",
+						path: "/tmp/vexwing-workspace/src/App.tsx",
 						fileStatus: "M",
 						originalText: "const value = 1;\n",
 						modifiedText: "const value = 2;\n",
@@ -275,7 +275,7 @@ describe("WorkspaceEditorSurface", () => {
 			expect.objectContaining({
 				dirty: false,
 				kind: "file",
-				path: "/tmp/helmor-workspace/src/App.tsx",
+				path: "/tmp/vexwing-workspace/src/App.tsx",
 			}),
 		);
 	});
@@ -287,7 +287,7 @@ describe("WorkspaceEditorSurface", () => {
 		apiMocks.listWorkspaceFiles.mockResolvedValue([
 			{
 				path: "src/utils.ts",
-				absolutePath: "/tmp/helmor-workspace/src/utils.ts",
+				absolutePath: "/tmp/vexwing-workspace/src/utils.ts",
 				name: "utils.ts",
 				status: "M",
 				stagedInsertions: 0,
@@ -299,7 +299,7 @@ describe("WorkspaceEditorSurface", () => {
 			},
 		]);
 		apiMocks.readEditorFile.mockResolvedValue({
-			path: "/tmp/helmor-workspace/src/utils.ts",
+			path: "/tmp/vexwing-workspace/src/utils.ts",
 			content: "export const value = 1;\n",
 			mtimeMs: 20,
 		});
@@ -309,7 +309,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "diff",
-						path: "/tmp/helmor-workspace/src/App.tsx",
+						path: "/tmp/vexwing-workspace/src/App.tsx",
 						fileStatus: "M",
 						originalText: "const value = 1;\n",
 						modifiedText: "const value = 2;\n",
@@ -327,12 +327,12 @@ describe("WorkspaceEditorSurface", () => {
 
 		await waitFor(() => {
 			expect(apiMocks.readEditorFile).toHaveBeenCalledWith(
-				"/tmp/helmor-workspace/src/utils.ts",
+				"/tmp/vexwing-workspace/src/utils.ts",
 			);
 			expect(onChangeSpy).toHaveBeenCalledWith(
 				expect.objectContaining({
 					kind: "file",
-					path: "/tmp/helmor-workspace/src/utils.ts",
+					path: "/tmp/vexwing-workspace/src/utils.ts",
 					modifiedText: "export const value = 1;\n",
 				}),
 			);
@@ -346,7 +346,7 @@ describe("WorkspaceEditorSurface", () => {
 		apiMocks.listWorkspaceFiles.mockResolvedValue([
 			{
 				path: "src/utils.ts",
-				absolutePath: "/tmp/helmor-workspace/src/utils.ts",
+				absolutePath: "/tmp/vexwing-workspace/src/utils.ts",
 				name: "utils.ts",
 				status: "M",
 				stagedInsertions: 0,
@@ -358,7 +358,7 @@ describe("WorkspaceEditorSurface", () => {
 			},
 		]);
 		apiMocks.readEditorFile.mockResolvedValue({
-			path: "/tmp/helmor-workspace/src/utils.ts",
+			path: "/tmp/vexwing-workspace/src/utils.ts",
 			content: "export const value = 1;\n",
 			mtimeMs: 20,
 		});
@@ -368,7 +368,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "file",
-						path: "/tmp/helmor-workspace/src/App.tsx",
+						path: "/tmp/vexwing-workspace/src/App.tsx",
 						originalText: "const app = 1;\n",
 						modifiedText: "const app = 1;\n",
 					}}
@@ -392,7 +392,7 @@ describe("WorkspaceEditorSurface", () => {
 		expect(onChangeSpy).toHaveBeenCalledWith(
 			expect.objectContaining({
 				kind: "file",
-				path: "/tmp/helmor-workspace/src/App.tsx",
+				path: "/tmp/vexwing-workspace/src/App.tsx",
 			}),
 		);
 	});
@@ -404,7 +404,7 @@ describe("WorkspaceEditorSurface", () => {
 		apiMocks.listWorkspaceFiles.mockResolvedValue([
 			{
 				path: "src/utils.ts",
-				absolutePath: "/tmp/helmor-workspace/src/utils.ts",
+				absolutePath: "/tmp/vexwing-workspace/src/utils.ts",
 				name: "utils.ts",
 				status: "M",
 				stagedInsertions: 0,
@@ -418,7 +418,7 @@ describe("WorkspaceEditorSurface", () => {
 		apiMocks.listWorkspaceChanges.mockResolvedValue([
 			{
 				path: "src/utils.ts",
-				absolutePath: "/tmp/helmor-workspace/src/utils.ts",
+				absolutePath: "/tmp/vexwing-workspace/src/utils.ts",
 				name: "utils.ts",
 				status: "M",
 				stagedInsertions: 0,
@@ -435,7 +435,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "file",
-						path: "/tmp/helmor-workspace/src/App.tsx",
+						path: "/tmp/vexwing-workspace/src/App.tsx",
 						originalText: "const app = 1;\n",
 						modifiedText: "const app = 1;\n",
 					}}
@@ -454,7 +454,7 @@ describe("WorkspaceEditorSurface", () => {
 			expect(onChangeSpy).toHaveBeenCalledWith(
 				expect.objectContaining({
 					kind: "diff",
-					path: "/tmp/helmor-workspace/src/utils.ts",
+					path: "/tmp/vexwing-workspace/src/utils.ts",
 					fileStatus: "M",
 				}),
 			);
@@ -465,7 +465,7 @@ describe("WorkspaceEditorSurface", () => {
 		const onChangeSpy = vi.fn();
 
 		apiMocks.readEditorFile.mockResolvedValue({
-			path: "/tmp/helmor-workspace/SPEC.md",
+			path: "/tmp/vexwing-workspace/SPEC.md",
 			content: "# Title\n\nbody",
 			mtimeMs: 10,
 		});
@@ -475,7 +475,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "file",
-						path: "/tmp/helmor-workspace/SPEC.md",
+						path: "/tmp/vexwing-workspace/SPEC.md",
 					}}
 					onChangeSpy={onChangeSpy}
 				/>
@@ -501,7 +501,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "file",
-						path: "/tmp/helmor-workspace/SPEC.md",
+						path: "/tmp/vexwing-workspace/SPEC.md",
 						viewMode: "preview",
 						originalText: "# Hello\n",
 						modifiedText: "# Hello\n",
@@ -525,7 +525,7 @@ describe("WorkspaceEditorSurface", () => {
 		const user = userEvent.setup();
 
 		apiMocks.readEditorFile.mockResolvedValue({
-			path: "/tmp/helmor-workspace/SPEC.md",
+			path: "/tmp/vexwing-workspace/SPEC.md",
 			content: "# Title\n",
 			mtimeMs: 10,
 		});
@@ -535,7 +535,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "file",
-						path: "/tmp/helmor-workspace/SPEC.md",
+						path: "/tmp/vexwing-workspace/SPEC.md",
 					}}
 					onChangeSpy={onChangeSpy}
 				/>
@@ -568,7 +568,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "file",
-						path: "/tmp/helmor-workspace/SPEC.md",
+						path: "/tmp/vexwing-workspace/SPEC.md",
 						viewMode: "source",
 						originalText: "# Hi",
 						modifiedText: "# Hi",
@@ -605,7 +605,7 @@ describe("WorkspaceEditorSurface", () => {
 		const onChangeSpy = vi.fn();
 
 		apiMocks.readEditorFile.mockResolvedValue({
-			path: "/tmp/helmor-workspace/src/App.tsx",
+			path: "/tmp/vexwing-workspace/src/App.tsx",
 			content: "const value = 1;\n",
 			mtimeMs: 10,
 		});
@@ -615,7 +615,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "file",
-						path: "/tmp/helmor-workspace/src/App.tsx",
+						path: "/tmp/vexwing-workspace/src/App.tsx",
 					}}
 					onChangeSpy={onChangeSpy}
 				/>
@@ -637,7 +637,7 @@ describe("WorkspaceEditorSurface", () => {
 		apiMocks.listWorkspaceFiles.mockResolvedValue([
 			{
 				path: "src/utils.ts",
-				absolutePath: "/tmp/helmor-workspace/src/utils.ts",
+				absolutePath: "/tmp/vexwing-workspace/src/utils.ts",
 				name: "utils.ts",
 				status: "M",
 				stagedInsertions: 0,
@@ -649,7 +649,7 @@ describe("WorkspaceEditorSurface", () => {
 			},
 		]);
 		apiMocks.readEditorFile.mockResolvedValue({
-			path: "/tmp/helmor-workspace/src/utils.ts",
+			path: "/tmp/vexwing-workspace/src/utils.ts",
 			content: "export const value = 1;\n",
 			mtimeMs: 20,
 		});
@@ -659,7 +659,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "file",
-						path: "/tmp/helmor-workspace/src/App.tsx",
+						path: "/tmp/vexwing-workspace/src/App.tsx",
 						originalText: "const app = 1;\n",
 						modifiedText: "const app = 1;\n",
 					}}
@@ -683,7 +683,7 @@ describe("WorkspaceEditorSurface", () => {
 
 		await waitFor(() => {
 			expect(runtimeMocks.fileController.switchFile).toHaveBeenCalledWith(
-				"/tmp/helmor-workspace/src/utils.ts",
+				"/tmp/vexwing-workspace/src/utils.ts",
 				expect.anything(),
 				undefined,
 				undefined,
@@ -707,7 +707,7 @@ describe("WorkspaceEditorSurface", () => {
 		apiMocks.listWorkspaceFiles.mockResolvedValue([
 			{
 				path: "src/utils.ts",
-				absolutePath: "/tmp/helmor-workspace/src/utils.ts",
+				absolutePath: "/tmp/vexwing-workspace/src/utils.ts",
 				name: "utils.ts",
 				status: "M",
 				stagedInsertions: 0,
@@ -721,7 +721,7 @@ describe("WorkspaceEditorSurface", () => {
 		apiMocks.listWorkspaceChanges.mockResolvedValue([
 			{
 				path: "src/utils.ts",
-				absolutePath: "/tmp/helmor-workspace/src/utils.ts",
+				absolutePath: "/tmp/vexwing-workspace/src/utils.ts",
 				name: "utils.ts",
 				status: "M",
 				stagedInsertions: 0,
@@ -734,7 +734,7 @@ describe("WorkspaceEditorSurface", () => {
 		]);
 		apiMocks.readFileAtRef.mockResolvedValue("export const value = 0;\n");
 		apiMocks.readEditorFile.mockResolvedValue({
-			path: "/tmp/helmor-workspace/src/utils.ts",
+			path: "/tmp/vexwing-workspace/src/utils.ts",
 			content: "export const value = 1;\n",
 			mtimeMs: 20,
 		});
@@ -744,7 +744,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "diff",
-						path: "/tmp/helmor-workspace/src/App.tsx",
+						path: "/tmp/vexwing-workspace/src/App.tsx",
 						fileStatus: "M",
 						originalText: "const app = 1;\n",
 						modifiedText: "const app = 2;\n",
@@ -770,7 +770,7 @@ describe("WorkspaceEditorSurface", () => {
 		});
 		expect(runtimeMocks.createDiffEditor).toHaveBeenLastCalledWith(
 			expect.objectContaining({
-				path: "/tmp/helmor-workspace/src/utils.ts",
+				path: "/tmp/vexwing-workspace/src/utils.ts",
 				originalText: "export const value = 0;\n",
 				modifiedText: "export const value = 1;\n",
 			}),
@@ -790,7 +790,7 @@ describe("WorkspaceEditorSurface", () => {
 				<EditorSurfaceHarness
 					initialSession={{
 						kind: "file",
-						path: "/tmp/helmor-workspace/src/missing.ts",
+						path: "/tmp/vexwing-workspace/src/missing.ts",
 					}}
 					onChangeSpy={onChangeSpy}
 					onError={onError}

@@ -51,7 +51,7 @@ import {
 // mobile browser companion too (not just the Tauri webview).
 import { invoke } from "./ipc";
 import { parsePrUrl } from "./pr-url";
-// Lazy-cycle-safe: session-thread-cache imports `helmorQueryKeys` from this
+// Lazy-cycle-safe: session-thread-cache imports `vexwingQueryKeys` from this
 // module, but both sides only dereference inside function bodies.
 import { shareMessages } from "./session-thread-cache";
 import {
@@ -66,7 +66,7 @@ const DEFAULT_GC_TIME = 30 * 60_000;
 const SESSION_GC_TIME = 60 * 60_000;
 const PERSIST_GC_TIME = 24 * 60 * 60_000; // 24h — persisted entries live this long
 
-export const helmorQueryKeys = {
+export const vexwingQueryKeys = {
 	workspaceGroups: ["workspaceGroups"] as const,
 	archivedWorkspaces: ["archivedWorkspaces"] as const,
 	repositories: ["repositories"] as const,
@@ -222,7 +222,7 @@ export function createVexwingQueryClient() {
 	});
 }
 
-/** AsyncStorage adapter backed by Tauri-managed files in the helmor data
+/** AsyncStorage adapter backed by Tauri-managed files in the vexwing data
  * dir. Replaces the prior `window.localStorage` backend so the React
  * Query persister isn't bound by the webview's ~5–10 MB quota. The
  * three helper IPC commands (`read_query_cache` / `write_query_cache` /
@@ -235,11 +235,11 @@ export function createVexwingQueryClient() {
  * convention the persister was written against.
  *
  * Boot-time migration: if `localStorage` still has the legacy
- * `helmor-query-cache` blob from older versions, copy it into the new
+ * `vexwing-query-cache` blob from older versions, copy it into the new
  * file-backed location once and clear it from localStorage. Idempotent
  * — runs every boot, no-ops once the localStorage key is gone.
  */
-const QUERY_CACHE_KEY = "helmor-query-cache";
+const QUERY_CACHE_KEY = "vexwing-query-cache";
 let migrationPromise: Promise<void> | null = null;
 
 async function migrateLegacyLocalStorageQueryCache(): Promise<void> {
@@ -262,11 +262,11 @@ async function migrateLegacyLocalStorageQueryCache(): Promise<void> {
 			/* keep going — DB has it */
 		}
 		console.info(
-			`[helmor] migrated localStorage query cache (${(legacy.length / 1024).toFixed(1)} KB) into data dir`,
+			`[vexwing] migrated localStorage query cache (${(legacy.length / 1024).toFixed(1)} KB) into data dir`,
 		);
 	} catch (error) {
 		console.error(
-			"[helmor] failed to migrate legacy localStorage query cache",
+			"[vexwing] failed to migrate legacy localStorage query cache",
 			error,
 		);
 	}
@@ -286,7 +286,7 @@ const tauriFsQueryCacheStorage = {
 			const value = await invoke<string | null>("read_query_cache", { key });
 			return value ?? null;
 		} catch (error) {
-			console.error(`[helmor] read_query_cache failed for "${key}"`, error);
+			console.error(`[vexwing] read_query_cache failed for "${key}"`, error);
 			return null;
 		}
 	},
@@ -296,7 +296,7 @@ const tauriFsQueryCacheStorage = {
 		} catch (error) {
 			const sizeKb = (value.length / 1024).toFixed(1);
 			console.error(
-				`[helmor] write_query_cache failed for "${key}" (${sizeKb} KB)`,
+				`[vexwing] write_query_cache failed for "${key}" (${sizeKb} KB)`,
 				error,
 			);
 			throw error;
@@ -306,19 +306,19 @@ const tauriFsQueryCacheStorage = {
 		try {
 			await invoke<void>("delete_query_cache", { key });
 		} catch (error) {
-			console.error(`[helmor] delete_query_cache failed for "${key}"`, error);
+			console.error(`[vexwing] delete_query_cache failed for "${key}"`, error);
 		}
 	},
 };
 
-export const helmorQueryPersister = createAsyncStoragePersister({
+export const vexwingQueryPersister = createAsyncStoragePersister({
 	storage: tauriFsQueryCacheStorage,
 	key: QUERY_CACHE_KEY,
 });
 
 export function workspaceGroupsQueryOptions() {
 	return queryOptions({
-		queryKey: helmorQueryKeys.workspaceGroups,
+		queryKey: vexwingQueryKeys.workspaceGroups,
 		queryFn: loadWorkspaceGroups,
 		initialData: DEFAULT_WORKSPACE_GROUPS,
 		initialDataUpdatedAt: 0,
@@ -329,7 +329,7 @@ export function workspaceGroupsQueryOptions() {
 
 export function archivedWorkspacesQueryOptions() {
 	return queryOptions({
-		queryKey: helmorQueryKeys.archivedWorkspaces,
+		queryKey: vexwingQueryKeys.archivedWorkspaces,
 		queryFn: loadArchivedWorkspaces,
 		initialData: [],
 		initialDataUpdatedAt: 0,
@@ -340,7 +340,7 @@ export function archivedWorkspacesQueryOptions() {
 
 export function repositoriesQueryOptions() {
 	return queryOptions({
-		queryKey: helmorQueryKeys.repositories,
+		queryKey: vexwingQueryKeys.repositories,
 		queryFn: listRepositories,
 		initialData: [],
 		initialDataUpdatedAt: 0,
@@ -356,7 +356,7 @@ export function repositoriesQueryOptions() {
  *  rehydrating stale state across restarts would mislead the UI. */
 export function activeStreamsQueryOptions() {
 	return queryOptions({
-		queryKey: helmorQueryKeys.activeStreams,
+		queryKey: vexwingQueryKeys.activeStreams,
 		queryFn: listActiveStreams,
 		initialData: [],
 		initialDataUpdatedAt: 0,
@@ -376,7 +376,7 @@ export function forgeLabelsQueryOptions(args: {
 	const sortedRepos = [...args.repos].sort();
 	const host = args.host ?? "";
 	return queryOptions({
-		queryKey: helmorQueryKeys.forgeLabels(
+		queryKey: vexwingQueryKeys.forgeLabels(
 			args.provider,
 			host,
 			args.login,
@@ -403,7 +403,7 @@ export function forgeLabelsQueryOptions(args: {
 /// requests" string is owned by the Forge layer.
 export function inboxKindLabelsQueryOptions(provider: ForgeProvider) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.inboxKindLabels(provider),
+		queryKey: vexwingQueryKeys.inboxKindLabels(provider),
 		queryFn: () => listInboxKindLabels(provider),
 		staleTime: Number.POSITIVE_INFINITY,
 		gcTime: Number.POSITIVE_INFINITY,
@@ -412,7 +412,7 @@ export function inboxKindLabelsQueryOptions(provider: ForgeProvider) {
 
 export function agentModelSectionsQueryOptions() {
 	return queryOptions({
-		queryKey: helmorQueryKeys.agentModelSections,
+		queryKey: vexwingQueryKeys.agentModelSections,
 		queryFn: loadAgentModelSections,
 		// Catalog is cheap (synchronous Rust read of static + settings).
 		// `staleTime: 0` means every mount re-fetches; the persisted disk
@@ -432,7 +432,7 @@ export function agentModelSectionsQueryOptions() {
 /** Full, unfiltered catalog for the Settings "Models" multi-selects. */
 export function allAgentModelSectionsQueryOptions() {
 	return queryOptions({
-		queryKey: helmorQueryKeys.allAgentModelSections,
+		queryKey: vexwingQueryKeys.allAgentModelSections,
 		queryFn: loadAllAgentModelSections,
 		staleTime: 0,
 		refetchOnWindowFocus: false,
@@ -456,7 +456,7 @@ export function allAgentModelSectionsQueryOptions() {
  *  mirror and the live Rust table is corrected on the next mount. */
 export function providerCapabilitiesQueryOptions() {
 	return queryOptions({
-		queryKey: helmorQueryKeys.providerCapabilities,
+		queryKey: vexwingQueryKeys.providerCapabilities,
 		queryFn: loadProviderCapabilities,
 		initialData: DEFAULT_PROVIDER_CAPABILITIES,
 		initialDataUpdatedAt: 0,
@@ -470,7 +470,7 @@ export function providerCapabilitiesQueryOptions() {
 
 export function workspaceDetailQueryOptions(workspaceId: string) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+		queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 		queryFn: () => loadWorkspaceDetail(workspaceId),
 		staleTime: 0,
 	});
@@ -478,7 +478,7 @@ export function workspaceDetailQueryOptions(workspaceId: string) {
 
 export function workspaceForgeQueryOptions(workspaceId: string) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.workspaceForge(workspaceId),
+		queryKey: vexwingQueryKeys.workspaceForge(workspaceId),
 		queryFn: () => getWorkspaceForge(workspaceId),
 		// Same identity-info contract: cache forever, refetch on focus.
 		// `refetchInterval` keeps the active workspace's chip in sync
@@ -521,7 +521,7 @@ export function workspaceAccountProfileQueryOptions(
 ) {
 	return queryOptions<ForgeAccount | null>({
 		queryKey: workspaceId
-			? helmorQueryKeys.workspaceAccountProfile(workspaceId)
+			? vexwingQueryKeys.workspaceAccountProfile(workspaceId)
 			: ["workspaceAccountProfile", "__none__"],
 		queryFn: () =>
 			workspaceId
@@ -538,7 +538,7 @@ export function workspaceAccountProfileQueryOptions(
 
 export function forgeAccountsQueryOptions(gitlabHosts: string[]) {
 	return queryOptions<ForgeAccount[]>({
-		queryKey: helmorQueryKeys.forgeAccounts(gitlabHosts),
+		queryKey: vexwingQueryKeys.forgeAccounts(gitlabHosts),
 		queryFn: () => listForgeAccounts(gitlabHosts),
 		// Same cache contract as `workspaceAccountProfileQueryOptions`:
 		// cache forever, refetch on every window focus. Backend
@@ -560,7 +560,7 @@ export function workspaceSessionsQueryOptions(
 	overrides: { staleTime?: number } = {},
 ) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.workspaceSessions(workspaceId),
+		queryKey: vexwingQueryKeys.workspaceSessions(workspaceId),
 		queryFn: () => loadWorkspaceSessions(workspaceId),
 		staleTime: overrides.staleTime ?? 0,
 	});
@@ -570,7 +570,7 @@ export function workspaceSessionsQueryOptions(
  *  invalidates → observer refetches from DB. Same pattern as rate limits. */
 export function sessionContextUsageQueryOptions(sessionId: string) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.sessionContextUsage(sessionId),
+		queryKey: vexwingQueryKeys.sessionContextUsage(sessionId),
 		queryFn: () => getSessionContextUsage(sessionId),
 		staleTime: 0,
 	});
@@ -579,7 +579,7 @@ export function sessionContextUsageQueryOptions(sessionId: string) {
 /** Active Codex `/goal` payload. Event-driven via `CodexGoalChanged`. */
 export function sessionCodexGoalQueryOptions(sessionId: string) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.sessionCodexGoal(sessionId),
+		queryKey: vexwingQueryKeys.sessionCodexGoal(sessionId),
 		queryFn: () => getSessionCodexGoal(sessionId),
 		staleTime: 0,
 	});
@@ -590,7 +590,7 @@ export function sessionCodexGoalQueryOptions(sessionId: string) {
  *  need to dedupe — the bridge invalidates and the observer refetches. */
 export function sessionPlanStateQueryOptions(sessionId: string) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.sessionPlanState(sessionId),
+		queryKey: vexwingQueryKeys.sessionPlanState(sessionId),
 		queryFn: () => getSessionPlanState(sessionId),
 		staleTime: 0,
 	});
@@ -603,7 +603,7 @@ const RATE_LIMITS_STALE_TIME = 2 * 60_000;
 // hit the cached body, so we can be eager here.
 export function codexRateLimitsQueryOptions(enabled: boolean) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.codexRateLimits,
+		queryKey: vexwingQueryKeys.codexRateLimits,
 		queryFn: getCodexRateLimits,
 		staleTime: RATE_LIMITS_STALE_TIME,
 		refetchInterval: enabled ? RATE_LIMITS_STALE_TIME : false,
@@ -613,7 +613,7 @@ export function codexRateLimitsQueryOptions(enabled: boolean) {
 }
 export function claudeRateLimitsQueryOptions(enabled: boolean) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.claudeRateLimits,
+		queryKey: vexwingQueryKeys.claudeRateLimits,
 		queryFn: getClaudeRateLimits,
 		staleTime: RATE_LIMITS_STALE_TIME,
 		refetchInterval: enabled ? RATE_LIMITS_STALE_TIME : false,
@@ -634,7 +634,7 @@ export function claudeRichContextUsageQueryOptions(params: {
 	enabled: boolean;
 }) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.claudeRichContextUsage(
+		queryKey: vexwingQueryKeys.claudeRichContextUsage(
 			params.sessionId,
 			params.providerSessionId,
 			params.model,
@@ -655,7 +655,7 @@ export function claudeRichContextUsageQueryOptions(params: {
 /** `/add-dir` linked directories, workspace-scoped. */
 export function workspaceLinkedDirectoriesQueryOptions(workspaceId: string) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.workspaceLinkedDirectories(workspaceId),
+		queryKey: vexwingQueryKeys.workspaceLinkedDirectories(workspaceId),
 		queryFn: () => listWorkspaceLinkedDirectories(workspaceId),
 		staleTime: 0,
 	});
@@ -670,7 +670,7 @@ export function workspaceCandidateDirectoriesQueryOptions(
 	excludeWorkspaceId: string | null,
 ) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.workspaceCandidateDirectories(excludeWorkspaceId),
+		queryKey: vexwingQueryKeys.workspaceCandidateDirectories(excludeWorkspaceId),
 		queryFn: () => listWorkspaceCandidateDirectories({ excludeWorkspaceId }),
 		staleTime: 0,
 	});
@@ -692,7 +692,7 @@ export function workspaceCandidateDirectoriesQueryOptions(
  */
 export function sessionThreadMessagesQueryOptions(sessionId: string) {
 	return queryOptions({
-		queryKey: [...helmorQueryKeys.sessionMessages(sessionId), "thread"],
+		queryKey: [...vexwingQueryKeys.sessionMessages(sessionId), "thread"],
 		// `loadSessionThreadMessages` updates the pagination store as a
 		// side effect — going through it (rather than the raw page fetch)
 		// keeps existing test mocks (`apiMocks.loadSessionThreadMessages`)
@@ -765,7 +765,7 @@ export async function expandSessionThread(
 	});
 
 	const cacheKey = [
-		...helmorQueryKeys.sessionMessages(sessionId),
+		...vexwingQueryKeys.sessionMessages(sessionId),
 		"thread",
 	] as const;
 	client.setQueryData<ThreadMessageLike[]>(cacheKey, (prev) => {
@@ -811,7 +811,7 @@ export function slashCommandsQueryOptions(
 	workspaceId: string | null,
 ) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.slashCommands(
+		queryKey: vexwingQueryKeys.slashCommands(
 			provider,
 			workingDirectory,
 			workspaceId,
@@ -835,7 +835,7 @@ export function slashCommandsQueryOptions(
 
 export function autoCloseActionKindsQueryOptions() {
 	return queryOptions({
-		queryKey: helmorQueryKeys.autoCloseActionKinds,
+		queryKey: vexwingQueryKeys.autoCloseActionKinds,
 		queryFn: loadAutoCloseActionKinds,
 		initialData: [] as ActionKind[],
 		initialDataUpdatedAt: 0,
@@ -845,7 +845,7 @@ export function autoCloseActionKindsQueryOptions() {
 
 export function autoCloseOptInAskedQueryOptions() {
 	return queryOptions({
-		queryKey: helmorQueryKeys.autoCloseOptInAsked,
+		queryKey: vexwingQueryKeys.autoCloseOptInAsked,
 		queryFn: loadAutoCloseOptInAsked,
 		initialData: [] as ActionKind[],
 		initialDataUpdatedAt: 0,
@@ -863,7 +863,7 @@ export function autoCloseOptInAskedQueryOptions() {
  */
 export function detectedEditorsQueryOptions() {
 	return queryOptions({
-		queryKey: helmorQueryKeys.detectedEditors,
+		queryKey: vexwingQueryKeys.detectedEditors,
 		queryFn: detectInstalledEditors,
 		initialData: [] as DetectedEditor[],
 		initialDataUpdatedAt: 0,
@@ -941,7 +941,7 @@ export function workspaceChangeRequestQueryOptions(
 ) {
 	const placeholder = changeRequestPlaceholder(seed);
 	return queryOptions({
-		queryKey: helmorQueryKeys.workspaceChangeRequest(workspaceId),
+		queryKey: vexwingQueryKeys.workspaceChangeRequest(workspaceId),
 		queryFn: () => refreshWorkspaceChangeRequest(workspaceId),
 		staleTime: 30_000,
 		gcTime: DEFAULT_GC_TIME,
@@ -956,7 +956,7 @@ export function workspaceChangeRequestQueryOptions(
 
 export function workspaceGitActionStatusQueryOptions(workspaceId: string) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.workspaceGitActionStatus(workspaceId),
+		queryKey: vexwingQueryKeys.workspaceGitActionStatus(workspaceId),
 		queryFn: () => loadWorkspaceGitActionStatus(workspaceId),
 		staleTime: CHANGES_STALE_TIME,
 		gcTime: DEFAULT_GC_TIME,
@@ -968,7 +968,7 @@ export function workspaceGitActionStatusQueryOptions(workspaceId: string) {
 
 export function workspaceForgeActionStatusQueryOptions(workspaceId: string) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.workspaceForgeActionStatus(workspaceId),
+		queryKey: vexwingQueryKeys.workspaceForgeActionStatus(workspaceId),
 		queryFn: () => loadWorkspaceForgeActionStatus(workspaceId),
 		// `staleTime: Infinity` + focus/mount `"always"` baseline shared
 		// with the other identity-info queries. CI-progress refetch on
@@ -1002,7 +1002,7 @@ export function workspaceChangesQueryOptions(
 	workspaceId?: string | null,
 ) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.workspaceChanges(workspaceRootPath, workspaceId),
+		queryKey: vexwingQueryKeys.workspaceChanges(workspaceRootPath, workspaceId),
 		queryFn: () => listWorkspaceChanges(workspaceRootPath, workspaceId),
 		staleTime: CHANGES_STALE_TIME,
 		refetchOnWindowFocus: true,
@@ -1019,7 +1019,7 @@ export function workspaceChangesQueryOptions(
  */
 export function workspaceFilesQueryOptions(workspaceRootPath: string) {
 	return queryOptions({
-		queryKey: helmorQueryKeys.workspaceFiles(workspaceRootPath),
+		queryKey: vexwingQueryKeys.workspaceFiles(workspaceRootPath),
 		queryFn: () => listWorkspaceFiles(workspaceRootPath),
 		staleTime: 60_000,
 		gcTime: DEFAULT_GC_TIME,

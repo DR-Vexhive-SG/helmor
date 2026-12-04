@@ -19,7 +19,7 @@ export default {
 		const url = new URL(request.url);
 		try {
 			if (request.method === "GET" && url.pathname === "/api/health") {
-				return json({ status: "ok", service: "helmor-registry" });
+				return json({ status: "ok", service: "vexwing-registry" });
 			}
 
 			if (

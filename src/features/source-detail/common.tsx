@@ -2,7 +2,7 @@ import { type UseQueryResult, useQuery } from "@tanstack/react-query";
 import { Check, Clock3, Copy, ExternalLink, RefreshCw } from "lucide-react";
 import { Suspense, useCallback, useState } from "react";
 import { AppendContextButton } from "@/components/append-context-button";
-import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/vexwing-logo-animated";
 import { LazyStreamdown } from "@/components/streamdown-loader";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,7 +17,7 @@ import { getInboxItemDetail } from "@/lib/api";
 import type { ComposerInsertTarget } from "@/lib/composer-insert";
 import { formatSource, I18nText, useI18n } from "@/lib/i18n";
 import { openUrl } from "@/lib/platform-bridge";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import type {
 	ContextCard,
 	ContextCardForgeDetailRef,
@@ -55,7 +55,7 @@ export function useInboxItemDetailQuery(
 ) {
 	return useQuery({
 		queryKey: detailRef
-			? helmorQueryKeys.inboxItemDetail(
+			? vexwingQueryKeys.inboxItemDetail(
 					detailRef.provider,
 					detailRef.login,
 					detailRef.source,

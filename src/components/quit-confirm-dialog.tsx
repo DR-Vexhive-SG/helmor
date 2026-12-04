@@ -27,7 +27,7 @@ export function QuitConfirmDialog({
 		// Rust intercepts every OS-level exit path (close button, Cmd+Q,
 		// app-menu Quit, programmatic ExitRequested) and emits this
 		// event. We're the only gate that knows about in-flight tasks.
-		void listen("helmor://quit-requested", () => {
+		void listen("vexwing://quit-requested", () => {
 			if (runningRef.current.size === 0) {
 				void requestQuit(false);
 				return;

@@ -322,7 +322,7 @@ fn cloudflared_home() -> Option<PathBuf> {
 
 /// Resolve the cloudflared binary: env override → bundled vendor copy → PATH.
 fn resolve_cloudflared() -> PathBuf {
-    if let Ok(path) = std::env::var("HELMOR_CLOUDFLARED_PATH") {
+    if let Ok(path) = std::env::var("VEXWING_CLOUDFLARED_PATH") {
         let pb = PathBuf::from(path);
         if pb.is_file() {
             return pb;
@@ -427,7 +427,7 @@ mod tests {
     #[test]
     fn parses_tunnel_uuid_from_create_output() {
         let out = "Tunnel credentials written to /Users/x/.cloudflared/2f9a…json\n\
-                   Created tunnel helmor-abc with id 2f9a1b2c-3d4e-5f60-7081-92a3b4c5d6e7";
+                   Created tunnel vexwing-abc with id 2f9a1b2c-3d4e-5f60-7081-92a3b4c5d6e7";
         assert_eq!(
             parse_tunnel_uuid(out).as_deref(),
             Some("2f9a1b2c-3d4e-5f60-7081-92a3b4c5d6e7")

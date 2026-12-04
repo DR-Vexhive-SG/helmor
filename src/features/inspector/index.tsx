@@ -16,7 +16,7 @@ import {
 } from "@/lib/api";
 import type { ActiveEditorTarget, DiffOpenOptions } from "@/lib/editor-session";
 import { useI18n } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { useSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 import { useWorkspaceInspectorSidebar } from "./hooks/use-inspector";
@@ -49,7 +49,7 @@ import {
 const CREATE_RUN_ACTION_PREFILL = {
 	intro: "I want to create a run action that ",
 	body: [
-		"Please add a new run action to this workspace by editing `helmor.json`.",
+		"Please add a new run action to this workspace by editing `vexwing.json`.",
 		"",
 		"Required shape — `scripts.run` is an array. Each entry MUST have a non-blank `name` and a non-blank `command`:",
 		"",
@@ -64,13 +64,13 @@ const CREATE_RUN_ACTION_PREFILL = {
 		"```",
 		"",
 		"Rules:",
-		"- If `helmor.json` does not exist, create it with the shape above.",
-		'- If `helmor.json.scripts.run` is the legacy string form (e.g. `"run": "npm dev"`), convert it to the array form first (preserve the old command under `{ "name": "Default", "command": "<old string>" }`), then append the new one.',
+		"- If `vexwing.json` does not exist, create it with the shape above.",
+		'- If `vexwing.json.scripts.run` is the legacy string form (e.g. `"run": "npm dev"`), convert it to the array form first (preserve the old command under `{ "name": "Default", "command": "<old string>" }`), then append the new one.',
 		"- If `scripts.run` already contains an entry with the same name, ask me before overwriting.",
-		"- For dev servers / local services, prefer `$HELMOR_PORT` over hardcoded port defaults so parallel workspaces don't collide.",
+		"- For dev servers / local services, prefer `$VEXWING_PORT` over hardcoded port defaults so parallel workspaces don't collide.",
 		'- Action names should be short, capitalized, intent-describing (e.g. "Dev", "Tests", "Lint", "DB").',
 		"",
-		"Only modify `helmor.json`. Don't touch source files. End with a short summary of what you wrote.",
+		"Only modify `vexwing.json`. Don't touch source files. End with a short summary of what you wrote.",
 	].join("\n"),
 } as const;
 
@@ -214,7 +214,7 @@ export function WorkspaceInspectorSidebar({
 			// immediately; the backend doesn't emit a mutation event for
 			// active-id changes (workspace-local preference, not shared).
 			void queryClient.invalidateQueries({
-				queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+				queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 			});
 		},
 		[workspaceId, setActiveTab, queryClient],
@@ -233,7 +233,7 @@ export function WorkspaceInspectorSidebar({
 			onOpenSettings?.();
 		}
 		requestAnimationFrame(() => {
-			window.dispatchEvent(new CustomEvent("helmor:scroll-to-repo-scripts"));
+			window.dispatchEvent(new CustomEvent("vexwing:scroll-to-repo-scripts"));
 		});
 	}, [onOpenSettings, repoId]);
 
@@ -250,7 +250,7 @@ export function WorkspaceInspectorSidebar({
 		// hit send — see the matching listener in
 		// `features/panel/container.tsx`.
 		window.dispatchEvent(
-			new CustomEvent("helmor:create-prefilled-session", {
+			new CustomEvent("vexwing:create-prefilled-session", {
 				detail: {
 					workspaceId,
 					intro: CREATE_RUN_ACTION_PREFILL.intro,
@@ -430,7 +430,7 @@ export function WorkspaceInspectorSidebar({
 			handleToggleTabs();
 		} else {
 			// 4. Pull focus into the existing, already-mounted xterm.
-			window.dispatchEvent(new Event("helmor:focus-active-terminal"));
+			window.dispatchEvent(new Event("vexwing:focus-active-terminal"));
 		}
 	}, [
 		terminalInstances,

@@ -58,7 +58,7 @@ const AUTH_REQUIRED_CODE = -32000;
 const SESSION_LOAD_TIMEOUT_MS = 5 * 60_000;
 
 interface SessionCtx {
-	readonly helmorSessionId: string;
+	readonly vexwingSessionId: string;
 	acpSessionId: string;
 	cwd: string;
 	activeRequestId: string | null;
@@ -304,7 +304,7 @@ export class KimiSessionManager implements SessionManager {
 		emitter: SidecarEmitter,
 	): Promise<SessionCtx> {
 		const ctx: SessionCtx = {
-			helmorSessionId: params.sessionId,
+			vexwingSessionId: params.sessionId,
 			acpSessionId: "",
 			cwd,
 			activeRequestId: null,
@@ -431,7 +431,7 @@ export class KimiSessionManager implements SessionManager {
 		if (translated.commands) this.cachedCommands = translated.commands;
 		if (!translated.passthrough) return;
 		// Drop history replay + post-abort content (Rust stops at the terminal event).
-		if (ctx.replaying || this.turns.isAbortRequested(ctx.helmorSessionId))
+		if (ctx.replaying || this.turns.isAbortRequested(ctx.vexwingSessionId))
 			return;
 		if (ctx.activeEmitter && ctx.activeRequestId) {
 			ctx.activeEmitter.passthrough(
@@ -470,7 +470,7 @@ export class KimiSessionManager implements SessionManager {
 			!params ||
 			!ctx?.activeEmitter ||
 			!ctx.activeRequestId ||
-			this.turns.isAbortRequested(ctx.helmorSessionId)
+			this.turns.isAbortRequested(ctx.vexwingSessionId)
 		) {
 			// Can't surface it — cancel so the agent isn't left blocking.
 			this.connection.sendResponse(request.id, {
@@ -758,7 +758,7 @@ export class KimiSessionManager implements SessionManager {
 
 	async shutdown(): Promise<void> {
 		for (const ctx of this.sessions.values()) {
-			this.turns.requestStop(ctx.helmorSessionId);
+			this.turns.requestStop(ctx.vexwingSessionId);
 		}
 		this.sessions.clear();
 		this.byAcpId.clear();

@@ -1,5 +1,5 @@
 //! CLI launcher install seam — *where* and *how* Vexwing installs its managed
-//! `helmor` CLI launcher for the current OS.
+//! `vexwing` CLI launcher for the current OS.
 //!
 //! The macOS/Unix implementation is the reference behavior: a symlink at
 //! `/usr/local/bin/<name>` pointing at the CLI binary inside the app bundle.
@@ -249,8 +249,8 @@ mod tests {
     fn install_target_uses_unix_bin_path() {
         #[cfg(not(windows))]
         assert_eq!(
-            install_target("helmor"),
-            PathBuf::from("/usr/local/bin/helmor")
+            install_target("vexwing"),
+            PathBuf::from("/usr/local/bin/vexwing")
         );
     }
 
@@ -258,9 +258,9 @@ mod tests {
     #[test]
     fn classify_reports_missing_managed_and_stale() {
         let dir = tempfile::tempdir().unwrap();
-        let bundled = dir.path().join("helmor-cli");
+        let bundled = dir.path().join("vexwing-cli");
         std::fs::write(&bundled, b"bin").unwrap();
-        let install_path = dir.path().join("helmor");
+        let install_path = dir.path().join("vexwing");
 
         // Missing: nothing there yet.
         assert_eq!(classify(&install_path, &bundled), ManagedCliStatus::Missing);
@@ -281,14 +281,14 @@ mod tests {
     #[cfg(windows)]
     #[test]
     fn classify_reads_cmd_shim_target() {
-        assert!(install_target("helmor")
+        assert!(install_target("vexwing")
             .to_string_lossy()
-            .ends_with("helmor.cmd"));
+            .ends_with("vexwing.cmd"));
 
         let dir = tempfile::tempdir().unwrap();
-        let bundled = dir.path().join("helmor-cli.exe");
+        let bundled = dir.path().join("vexwing-cli.exe");
         std::fs::write(&bundled, b"bin").unwrap();
-        let shim = dir.path().join("helmor.cmd");
+        let shim = dir.path().join("vexwing.cmd");
 
         assert_eq!(classify(&shim, &bundled), ManagedCliStatus::Missing);
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vexwing Debug Operations"
+  short_description: "Operate and debug Vexwing dev builds through Tauri MCP."
+  default_prompt: "Use $vexwing-debug-operate to operate the local Vexwing dev build through Tauri MCP and verify the UI flow."

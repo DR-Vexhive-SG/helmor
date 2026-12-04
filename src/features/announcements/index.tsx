@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { GithubBrandIcon } from "@/components/brand-icon";
-import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/vexwing-logo-animated";
 import { Button } from "@/components/ui/button";
 import {
 	GITHUB_RELEASES_URL,

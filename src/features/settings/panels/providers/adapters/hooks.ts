@@ -15,7 +15,7 @@ import {
 } from "@/lib/provider-config";
 import {
 	allAgentModelSectionsQueryOptions,
-	helmorQueryKeys,
+	vexwingQueryKeys,
 } from "@/lib/query-client";
 import { useSettings } from "@/lib/settings";
 import type {
@@ -28,21 +28,21 @@ export function useSettingsBackedProviders(
 ): CustomProvidersController {
 	const queryClient = useQueryClient();
 	const query = useQuery({
-		queryKey: helmorQueryKeys.customProviders(family),
+		queryKey: vexwingQueryKeys.customProviders(family),
 		queryFn: () => listCustomProviders(family),
 	});
 	const providers = useMemo(() => query.data ?? [], [query.data]);
 
 	const invalidate = useCallback(() => {
 		void queryClient.invalidateQueries({
-			queryKey: helmorQueryKeys.customProviders(family),
+			queryKey: vexwingQueryKeys.customProviders(family),
 		});
 		// Custom models feed the catalog → refresh both picker views.
 		void queryClient.invalidateQueries({
-			queryKey: helmorQueryKeys.agentModelSections,
+			queryKey: vexwingQueryKeys.agentModelSections,
 		});
 		void queryClient.invalidateQueries({
-			queryKey: helmorQueryKeys.allAgentModelSections,
+			queryKey: vexwingQueryKeys.allAgentModelSections,
 		});
 	}, [family, queryClient]);
 
@@ -96,7 +96,7 @@ export function useOfficialSectionModels(
 					: { codexEnabledModelIds: next };
 			void Promise.resolve(updateSettings(patch)).then(() =>
 				queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.agentModelSections,
+					queryKey: vexwingQueryKeys.agentModelSections,
 				}),
 			);
 		},
@@ -105,10 +105,10 @@ export function useOfficialSectionModels(
 
 	const refresh = useCallback(() => {
 		void queryClient.invalidateQueries({
-			queryKey: helmorQueryKeys.allAgentModelSections,
+			queryKey: vexwingQueryKeys.allAgentModelSections,
 		});
 		void queryClient.invalidateQueries({
-			queryKey: helmorQueryKeys.agentModelSections,
+			queryKey: vexwingQueryKeys.agentModelSections,
 		});
 	}, [queryClient]);
 

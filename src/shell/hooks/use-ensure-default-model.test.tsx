@@ -2,7 +2,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { createVexwingQueryClient, helmorQueryKeys } from "@/lib/query-client";
+import { createVexwingQueryClient, vexwingQueryKeys } from "@/lib/query-client";
 import type { AppSettings } from "@/lib/settings";
 import { DEFAULT_SETTINGS, SettingsContext } from "@/lib/settings";
 import { useEnsureDefaultModel } from "./use-ensure-default-model";
@@ -23,7 +23,7 @@ function renderUseEnsureDefaultModel(args: {
 	settingsOverrides?: Partial<AppSettings>;
 }) {
 	const queryClient = createVexwingQueryClient();
-	queryClient.setQueryData(helmorQueryKeys.agentModelSections, args.sections);
+	queryClient.setQueryData(vexwingQueryKeys.agentModelSections, args.sections);
 	const updateSettings = vi.fn();
 
 	const wrapper = ({ children }: { children: ReactNode }) => (

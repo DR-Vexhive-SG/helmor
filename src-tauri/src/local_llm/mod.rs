@@ -28,8 +28,8 @@ pub use text::truncate_middle;
 
 const SETTINGS_KEY: &str = "app.local_llm";
 // Alias the bundled `llama-server` advertises to the OpenAI-compatible
-// API. Frontends POST to `model: helmor-local`.
-const API_MODEL: &str = "helmor-local";
+// API. Frontends POST to `model: vexwing-local`.
+const API_MODEL: &str = "vexwing-local";
 const GPU_LAYERS: &str = "99";
 const REASONING_MODE: &str = "off";
 const LOG_TAG: &str = "local-llm";

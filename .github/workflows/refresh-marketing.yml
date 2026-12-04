@@ -33,14 +33,14 @@ jobs:
     steps:
       - name: Call revalidate endpoint
         env:
-          SECRET: ${{ secrets.HELMOR_MARKETING_REVALIDATE_SECRET }}
+          SECRET: ${{ secrets.VEXWING_MARKETING_REVALIDATE_SECRET }}
         # curl --fail makes non-2xx return an exit code; --retry handles
         # transient Vercel cold starts. The secret is passed via env and
         # injected into a header (never argv or URL) to keep it out of
         # process listings and access logs.
         run: |
           if [ -z "${SECRET}" ]; then
-            echo "HELMOR_MARKETING_REVALIDATE_SECRET is not set"
+            echo "VEXWING_MARKETING_REVALIDATE_SECRET is not set"
             exit 1
           fi
           curl --fail --silent --show-error \

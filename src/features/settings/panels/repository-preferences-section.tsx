@@ -16,7 +16,7 @@ import {
 	updateRepoPreferences,
 } from "@/lib/api";
 import { I18nText, useI18n } from "@/lib/i18n";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import {
 	REPO_PREFERENCE_DESCRIPTIONS,
 	REPO_PREFERENCE_LABELS,
@@ -47,7 +47,7 @@ export function RepositoryPreferencesSection({
 	const { t, f } = useI18n();
 	const queryClient = useQueryClient();
 	const preferencesQuery = useQuery({
-		queryKey: helmorQueryKeys.repoPreferences(repoId),
+		queryKey: vexwingQueryKeys.repoPreferences(repoId),
 		queryFn: () => loadRepoPreferences(repoId),
 		staleTime: 0,
 	});
@@ -150,7 +150,7 @@ export function RepositoryPreferencesSection({
 														.then(async () => {
 															await queryClient.invalidateQueries({
 																queryKey:
-																	helmorQueryKeys.repoPreferences(repoId),
+																	vexwingQueryKeys.repoPreferences(repoId),
 															});
 														})
 														.finally(() => setSavingKey(null));

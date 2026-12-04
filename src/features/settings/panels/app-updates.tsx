@@ -165,7 +165,7 @@ export function AppUpdatesPanel() {
 							.then((nextStatus) => {
 								setStatus(nextStatus);
 								if (nextStatus.stage === "idle") {
-									toast.success(t("helmorUpDate"));
+									toast.success(t("vexwingUpDate"));
 								}
 								if (nextStatus.stage === "error") {
 									toast.error(t("updateCheckFailed"), {

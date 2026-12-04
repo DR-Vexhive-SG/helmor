@@ -36,14 +36,14 @@ const LOCAL_URL_RE =
 // it can't be triggered by a URL appearing mid-prose. The host part is
 // deliberately unrestricted — unlike LOCAL_URL_RE this must accept named
 // domains, which is the entire point of the feature.
-const DECLARED_URL_RE = /^[ \t]*helmor:url=(https?:\/\/[^\s"'`<>]+)/gim;
+const DECLARED_URL_RE = /^[ \t]*vexwing:url=(https?:\/\/[^\s"'`<>]+)/gim;
 
 export function stripAnsi(input: string): string {
 	return input.replace(ANSI_RE, "");
 }
 
 /**
- * Extract URLs a run script has explicitly declared via `helmor:url=<URL>`
+ * Extract URLs a run script has explicitly declared via `vexwing:url=<URL>`
  * lines in its output.
  *
  * Sniffing `http://localhost:PORT` out of stdout works for plain dev servers
@@ -53,7 +53,7 @@ export function stripAnsi(input: string): string {
  * domain nobody prints in a recognizable banner. Declaring it explicitly is
  * the escape hatch:
  *
- *     echo "helmor:url=https://${HELMOR_WORKSPACE_NAME}.localhost"
+ *     echo "vexwing:url=https://${VEXWING_WORKSPACE_NAME}.localhost"
  *
  * Repeating the marker declares multiple URLs (e.g. web + api in a monorepo),
  * which surface in the Open menu's picker. Declared URLs take precedence over

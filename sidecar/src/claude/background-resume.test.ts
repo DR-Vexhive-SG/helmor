@@ -25,9 +25,9 @@ let scenario: SDKMessage[] = [];
 let hangAfterScenario = false;
 let queryCloseCount = 0;
 const releaseHangingQueries = new Set<() => void>();
-const previousBgDrainTimeout = process.env.HELMOR_CLAUDE_BG_DRAIN_TIMEOUT_MS;
+const previousBgDrainTimeout = process.env.VEXWING_CLAUDE_BG_DRAIN_TIMEOUT_MS;
 const previousContinuationGrace =
-	process.env.HELMOR_CLAUDE_BG_CONTINUATION_GRACE_MS;
+	process.env.VEXWING_CLAUDE_BG_CONTINUATION_GRACE_MS;
 const LONG_BG_DRAIN_TIMEOUT_MS = "60000";
 
 function makeQuery(messages: SDKMessage[]) {
@@ -211,14 +211,14 @@ afterEach(() => {
 	hangAfterScenario = false;
 	queryCloseCount = 0;
 	if (previousBgDrainTimeout === undefined) {
-		delete process.env.HELMOR_CLAUDE_BG_DRAIN_TIMEOUT_MS;
+		delete process.env.VEXWING_CLAUDE_BG_DRAIN_TIMEOUT_MS;
 	} else {
-		process.env.HELMOR_CLAUDE_BG_DRAIN_TIMEOUT_MS = previousBgDrainTimeout;
+		process.env.VEXWING_CLAUDE_BG_DRAIN_TIMEOUT_MS = previousBgDrainTimeout;
 	}
 	if (previousContinuationGrace === undefined) {
-		delete process.env.HELMOR_CLAUDE_BG_CONTINUATION_GRACE_MS;
+		delete process.env.VEXWING_CLAUDE_BG_CONTINUATION_GRACE_MS;
 	} else {
-		process.env.HELMOR_CLAUDE_BG_CONTINUATION_GRACE_MS =
+		process.env.VEXWING_CLAUDE_BG_CONTINUATION_GRACE_MS =
 			previousContinuationGrace;
 	}
 });
@@ -430,7 +430,7 @@ describe("ClaudeSessionManager run_in_background drain (completed with pending b
 	});
 
 	test("forces end after the background drain timeout if a pending task never notifies", async () => {
-		process.env.HELMOR_CLAUDE_BG_DRAIN_TIMEOUT_MS = "5";
+		process.env.VEXWING_CLAUDE_BG_DRAIN_TIMEOUT_MS = "5";
 		hangAfterScenario = true;
 		scenario = [
 			assistant("dispatching"),
@@ -469,8 +469,8 @@ describe("ClaudeSessionManager run_in_background drain (completed with pending b
 	});
 
 	test("grace fallback: notification drains the last task but NO continuation ever arrives — deferred completed is replayed after the grace", async () => {
-		process.env.HELMOR_CLAUDE_BG_DRAIN_TIMEOUT_MS = LONG_BG_DRAIN_TIMEOUT_MS;
-		process.env.HELMOR_CLAUDE_BG_CONTINUATION_GRACE_MS = "5";
+		process.env.VEXWING_CLAUDE_BG_DRAIN_TIMEOUT_MS = LONG_BG_DRAIN_TIMEOUT_MS;
+		process.env.VEXWING_CLAUDE_BG_CONTINUATION_GRACE_MS = "5";
 		hangAfterScenario = true;
 		scenario = [
 			assistant("dispatching"),
@@ -499,8 +499,8 @@ describe("ClaudeSessionManager run_in_background drain (completed with pending b
 	});
 
 	test("grace fallback: killed task_updated drains the last pending task without notification or continuation", async () => {
-		process.env.HELMOR_CLAUDE_BG_DRAIN_TIMEOUT_MS = LONG_BG_DRAIN_TIMEOUT_MS;
-		process.env.HELMOR_CLAUDE_BG_CONTINUATION_GRACE_MS = "5";
+		process.env.VEXWING_CLAUDE_BG_DRAIN_TIMEOUT_MS = LONG_BG_DRAIN_TIMEOUT_MS;
+		process.env.VEXWING_CLAUDE_BG_CONTINUATION_GRACE_MS = "5";
 		hangAfterScenario = true;
 		scenario = [
 			assistant("dispatching"),
@@ -529,8 +529,8 @@ describe("ClaudeSessionManager run_in_background drain (completed with pending b
 	});
 
 	test("system-only drips after the drain do NOT cancel the grace fallback", async () => {
-		process.env.HELMOR_CLAUDE_BG_DRAIN_TIMEOUT_MS = LONG_BG_DRAIN_TIMEOUT_MS;
-		process.env.HELMOR_CLAUDE_BG_CONTINUATION_GRACE_MS = "5";
+		process.env.VEXWING_CLAUDE_BG_DRAIN_TIMEOUT_MS = LONG_BG_DRAIN_TIMEOUT_MS;
+		process.env.VEXWING_CLAUDE_BG_CONTINUATION_GRACE_MS = "5";
 		hangAfterScenario = true;
 		scenario = [
 			assistant("dispatching"),

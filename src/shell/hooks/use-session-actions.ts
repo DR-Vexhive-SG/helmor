@@ -21,7 +21,7 @@ import {
 } from "@/lib/api";
 import { translateSource } from "@/lib/i18n";
 import { listen } from "@/lib/ipc";
-import { helmorQueryKeys } from "@/lib/query-client";
+import { vexwingQueryKeys } from "@/lib/query-client";
 import { requestSidebarReconcile } from "@/lib/sidebar-mutation-gate";
 import { isNewSession } from "@/lib/workspace-helpers";
 import type { PushWorkspaceToast } from "@/lib/workspace-toast-context";
@@ -32,7 +32,7 @@ import { useShellEvent } from "@/shell/event-bus";
  * Session-level mutations AppShell exposes to keyboard shortcuts and the
  * conversation surface: resolve the currently-closeable session, close it
  * (through the shared confirm flow), and create a fresh session in the active
- * workspace. Also owns the `helmor://close-current-session` listener that the
+ * workspace. Also owns the `vexwing://close-current-session` listener that the
  * menu's "Close Tab" item fires. Extracted verbatim from AppShell.
  *
  * Call this AFTER `useConfirmSessionClose` so its `requestClose` can be threaded
@@ -73,11 +73,11 @@ export function useSessionActions({
 		}
 
 		const workspace = queryClient.getQueryData<WorkspaceDetail | null>(
-			helmorQueryKeys.workspaceDetail(workspaceId),
+			vexwingQueryKeys.workspaceDetail(workspaceId),
 		);
 		const sessions =
 			queryClient.getQueryData<WorkspaceSessionSummary[]>(
-				helmorQueryKeys.workspaceSessions(workspaceId),
+				vexwingQueryKeys.workspaceSessions(workspaceId),
 			) ?? [];
 		if (!workspace || !sessions.some((session) => session.id === sessionId)) {
 			return null;
@@ -118,13 +118,13 @@ export function useSessionActions({
 				requestSidebarReconcile(queryClient);
 				void Promise.all([
 					queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+						queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 					}),
 					queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.workspaceSessions(workspaceId),
+						queryKey: vexwingQueryKeys.workspaceSessions(workspaceId),
 					}),
 					queryClient.invalidateQueries({
-						queryKey: [...helmorQueryKeys.sessionMessages(sessionId), "thread"],
+						queryKey: [...vexwingQueryKeys.sessionMessages(sessionId), "thread"],
 					}),
 				]);
 			},
@@ -157,7 +157,7 @@ export function useSessionActions({
 				onCreated?.(sessionId);
 				const cachedWorkspace =
 					queryClient.getQueryData<WorkspaceDetail | null>(
-						helmorQueryKeys.workspaceDetail(workspaceId),
+						vexwingQueryKeys.workspaceDetail(workspaceId),
 					) ?? null;
 				seedNewSessionInCache({
 					queryClient,
@@ -168,7 +168,7 @@ export function useSessionActions({
 					agentType,
 					existingSessions:
 						queryClient.getQueryData<WorkspaceSessionSummary[]>(
-							helmorQueryKeys.workspaceSessions(workspaceId),
+							vexwingQueryKeys.workspaceSessions(workspaceId),
 						) ?? [],
 				});
 				handleSelectSession(sessionId);
@@ -178,7 +178,7 @@ export function useSessionActions({
 					...(cachedWorkspace
 						? [
 								queryClient.invalidateQueries({
-									queryKey: helmorQueryKeys.repoScripts(
+									queryKey: vexwingQueryKeys.repoScripts(
 										cachedWorkspace.repoId,
 										workspaceId,
 									),
@@ -186,10 +186,10 @@ export function useSessionActions({
 							]
 						: []),
 					queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+						queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 					}),
 					queryClient.invalidateQueries({
-						queryKey: helmorQueryKeys.workspaceSessions(workspaceId),
+						queryKey: vexwingQueryKeys.workspaceSessions(workspaceId),
 					}),
 				]);
 				return sessionId;
@@ -245,7 +245,7 @@ export function useSessionActions({
 		const sessions =
 			event.sessionId && event.workspaceId
 				? (queryClient.getQueryData<WorkspaceSessionSummary[]>(
-						helmorQueryKeys.workspaceSessions(event.workspaceId),
+						vexwingQueryKeys.workspaceSessions(event.workspaceId),
 					) ?? [])
 				: [];
 		const currentSession =
@@ -284,7 +284,7 @@ export function useSessionActions({
 				// Flip the cached row to terminal so the panel renders the TUI now,
 				// before the backend round-trip reconciles.
 				queryClient.setQueryData<WorkspaceSessionSummary[]>(
-					helmorQueryKeys.workspaceSessions(workspaceId),
+					vexwingQueryKeys.workspaceSessions(workspaceId),
 					(current) =>
 						(current ?? []).map((session) =>
 							session.id === sessionId
@@ -298,10 +298,10 @@ export function useSessionActions({
 				);
 				requestSidebarReconcile(queryClient);
 				void queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceSessions(workspaceId),
+					queryKey: vexwingQueryKeys.workspaceSessions(workspaceId),
 				});
 				void queryClient.invalidateQueries({
-					queryKey: helmorQueryKeys.workspaceDetail(workspaceId),
+					queryKey: vexwingQueryKeys.workspaceDetail(workspaceId),
 				});
 			})();
 			return;
@@ -333,7 +333,7 @@ export function useSessionActions({
 		let disposed = false;
 		let unlisten: (() => void) | undefined;
 
-		void listen("helmor://close-current-session", () => {
+		void listen("vexwing://close-current-session", () => {
 			if (!getCloseableCurrentSession()) {
 				return;
 			}

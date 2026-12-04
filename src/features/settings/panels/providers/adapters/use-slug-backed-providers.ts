@@ -9,7 +9,7 @@ import {
 	removeCustomProvider,
 	upsertCustomProvider,
 } from "@/lib/api";
-import { activeStreamsQueryOptions, helmorQueryKeys } from "@/lib/query-client";
+import { activeStreamsQueryOptions, vexwingQueryKeys } from "@/lib/query-client";
 import type { CustomProvidersController } from "../provider-config";
 import { OPENCODE_ADAPTER } from "../slug-provider-adapter";
 import { useSlugProviderModelSync } from "../use-opencode-model-sync";
@@ -21,7 +21,7 @@ export function useSlugBackedProviders(
 	const { sync } = useSlugProviderModelSync(OPENCODE_ADAPTER);
 	const activeStreamsQuery = useQuery(activeStreamsQueryOptions());
 	const query = useQuery({
-		queryKey: helmorQueryKeys.customProviders(family),
+		queryKey: vexwingQueryKeys.customProviders(family),
 		queryFn: () => listCustomProviders(family),
 	});
 	const providers = useMemo(() => query.data ?? [], [query.data]);
@@ -42,7 +42,7 @@ export function useSlugBackedProviders(
 
 	const afterWrite = useCallback(() => {
 		void queryClient.invalidateQueries({
-			queryKey: helmorQueryKeys.customProviders(family),
+			queryKey: vexwingQueryKeys.customProviders(family),
 		});
 		if (timer.current) clearTimeout(timer.current);
 		timer.current = setTimeout(() => {

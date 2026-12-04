@@ -3,21 +3,21 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
-	getHelmorComponentsUpdateCheck,
-	type HelmorComponentsUpdateCheck,
+	getVexwingComponentsUpdateCheck,
 	installCli,
-	installHelmorSkills,
-	recheckHelmorComponents,
+	installVexwingSkills,
+	recheckVexwingComponents,
+	type VexwingComponentsUpdateCheck,
 } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { SettingsRow } from "../components/settings-row";
 
 /**
- * Settings → General "Helmor components" row.
+ * Settings → General "Vexwing components" row.
  *
- * Surfaces the per-version silent startup re-check of the Helmor CLI
- * symlink and the Helmor Skills package. Steady state: green check on
+ * Surfaces the per-version silent startup re-check of the Vexwing CLI
+ * symlink and the Vexwing Skills package. Steady state: green check on
  * each, no controls. When the silent pass deferred work to the user
  * (CLI needs sudo, skills install errored), the affected row shows a
  * red mark + per-component Retry button. A "Re-check now" button
@@ -28,7 +28,7 @@ import { SettingsRow } from "../components/settings-row";
  */
 export function ComponentsPanel() {
 	const { t } = useI18n();
-	const [snapshot, setSnapshot] = useState<HelmorComponentsUpdateCheck | null>(
+	const [snapshot, setSnapshot] = useState<VexwingComponentsUpdateCheck | null>(
 		null,
 	);
 	const [rechecking, setRechecking] = useState(false);
@@ -37,13 +37,13 @@ export function ComponentsPanel() {
 
 	const refresh = useCallback(async () => {
 		try {
-			const next = await getHelmorComponentsUpdateCheck();
+			const next = await getVexwingComponentsUpdateCheck();
 			setSnapshot(next);
 		} catch (error) {
 			// Reading the snapshot is a pure DB read; a failure here means
 			// something is genuinely wrong with the install. Surface it
 			// instead of swallowing.
-			toast.error(t("unableReadHelmorComponentsStatus"), {
+			toast.error(t("unableReadVexwingComponentsStatus"), {
 				description: error instanceof Error ? error.message : String(error),
 			});
 		}
@@ -56,7 +56,7 @@ export function ComponentsPanel() {
 	const handleRecheck = useCallback(async () => {
 		setRechecking(true);
 		try {
-			const next = await recheckHelmorComponents();
+			const next = await recheckVexwingComponents();
 			setSnapshot(next);
 			if (!next.cliError && !next.skillsError) {
 				toast.success(t("helmorComponentsUpDate"));
@@ -89,7 +89,7 @@ export function ComponentsPanel() {
 	const handleRetrySkills = useCallback(async () => {
 		setRetryingSkills(true);
 		try {
-			await installHelmorSkills();
+			await installVexwingSkills();
 			await refresh();
 		} catch (error) {
 			toast.error(t("skillsInstallFailed"), {
@@ -218,7 +218,7 @@ function ComponentLine({
 }
 
 function describeCliState(
-	snapshot: HelmorComponentsUpdateCheck,
+	snapshot: VexwingComponentsUpdateCheck,
 	t: (source: string) => string,
 ): string {
 	switch (snapshot.cli.installState) {
@@ -236,7 +236,7 @@ function describeCliState(
 }
 
 function describeSkillsState(
-	snapshot: HelmorComponentsUpdateCheck,
+	snapshot: VexwingComponentsUpdateCheck,
 	t: (source: string) => string,
 ): string {
 	if (snapshot.skills.installed) {

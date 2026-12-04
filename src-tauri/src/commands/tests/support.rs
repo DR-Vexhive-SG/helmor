@@ -339,7 +339,7 @@ impl CreateTestHarness {
                 "-c",
                 "commit.gpgsign=false",
                 "-c",
-                "user.name=Helmor",
+                "user.name=Vexwing",
                 "-c",
                 "user.email=helmor@example.com",
                 "commit",
@@ -381,7 +381,7 @@ impl CreateTestHarness {
                 "-c",
                 "commit.gpgsign=false",
                 "-c",
-                "user.name=Helmor",
+                "user.name=Vexwing",
                 "-c",
                 "user.email=helmor@example.com",
                 "commit",
@@ -443,7 +443,7 @@ impl BranchSwitchTestHarness {
             &source_repo,
             &["config", "user.email", "helmor@example.com"],
         );
-        run_in_repo(&source_repo, &["config", "user.name", "Helmor"]);
+        run_in_repo(&source_repo, &["config", "user.name", "Vexwing"]);
         run_in_repo(&source_repo, &["config", "commit.gpgsign", "false"]);
 
         let repo_name = "demo-repo".to_string();
@@ -574,7 +574,7 @@ fn init_create_git_repo(repo_root: &Path) {
             "-c",
             "commit.gpgsign=false",
             "-c",
-            "user.name=Helmor",
+            "user.name=Vexwing",
             "-c",
             "user.email=helmor@example.com",
             "commit",
@@ -620,7 +620,7 @@ fn init_git_repo(repo_root: &Path) {
             "-c",
             "commit.gpgsign=false",
             "-c",
-            "user.name=Helmor",
+            "user.name=Vexwing",
             "-c",
             "user.email=helmor@example.com",
             "commit",
@@ -654,7 +654,7 @@ fn init_git_repo(repo_root: &Path) {
             "-c",
             "commit.gpgsign=false",
             "-c",
-            "user.name=Helmor",
+            "user.name=Vexwing",
             "-c",
             "user.email=helmor@example.com",
             "commit",
@@ -811,7 +811,7 @@ fn create_ready_fixture_db(
 fn init_branch_switch_repo(repo: &Path) {
     git_ops::run_git(["init", "-b", "main", repo.to_str().unwrap()], None).unwrap();
     run_in_repo(repo, &["config", "user.email", "helmor@example.com"]);
-    run_in_repo(repo, &["config", "user.name", "Helmor"]);
+    run_in_repo(repo, &["config", "user.name", "Vexwing"]);
     run_in_repo(repo, &["config", "commit.gpgsign", "false"]);
     fs::write(repo.join("README.md"), "main initial").unwrap();
     run_in_repo(repo, &["add", "README.md"]);

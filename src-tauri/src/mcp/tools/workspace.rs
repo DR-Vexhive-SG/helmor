@@ -245,7 +245,7 @@ pub(super) fn tool_workspace_run_action(args: &Value) -> Result<String> {
                 "sessionId": dispatch.session_id,
                 "provider": dispatch.provider,
                 "model": dispatch.model,
-                "note": "Action prompt queued in a dedicated Helmor action session.",
+                "note": "Action prompt queued in a dedicated Vexwing action session.",
             }),
             None,
         ),

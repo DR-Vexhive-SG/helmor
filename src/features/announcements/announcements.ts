@@ -48,7 +48,7 @@ export type ReleaseAnnouncement = {
 /**
  * Parse "X.Y.Z" into a tuple of numbers for ordering. Non-numeric or
  * missing parts collapse to 0 — defensive against malformed input from
- * the JSON file, but Helmor itself only ships plain three-part semver.
+ * the JSON file, but Vexwing itself only ships plain three-part semver.
  */
 function parseSemver(version: string): [number, number, number] {
 	const parts = version.split(".");
@@ -86,7 +86,7 @@ export function selectReleaseAnnouncement(args: {
 	currentVersion: string;
 	lastSeenVersion: string | null;
 	/**
-	 * Whether this device has never run Helmor before. The caller decides
+	 * Whether this device has never run Vexwing before. The caller decides
 	 * what counts as "fresh" — usually "no other `helmor-*` localStorage
 	 * key exists either".
 	 *
@@ -98,7 +98,7 @@ export function selectReleaseAnnouncement(args: {
 	 *             the first time (the storage key itself is new), so
 	 *             replay the full catalog backlog into one toast.
 	 */
-	isFirstHelmorBoot: boolean;
+	isFirstVexwingBoot: boolean;
 	/**
 	 * Highest release version the user has already dismissed. Treated as
 	 * "dismissed everything ≤ this", so older catalog entries are skipped
@@ -110,15 +110,15 @@ export function selectReleaseAnnouncement(args: {
 	const {
 		catalog,
 		currentVersion,
-		isFirstHelmorBoot,
+		isFirstVexwingBoot,
 		lastDismissedReleaseVersion,
 	} = args;
 	let { lastSeenVersion } = args;
 
 	if (lastSeenVersion === null) {
-		// Genuinely first time Helmor is opened — the catalog has nothing
+		// Genuinely first time Vexwing is opened — the catalog has nothing
 		// to teach a user who hasn't even used the previous version.
-		if (isFirstHelmorBoot) return null;
+		if (isFirstVexwingBoot) return null;
 		// Existing user, but this is the first build that ships the
 		// announcement system, so `helmor:last-seen-install-version` was
 		// never written before. Pretend they were on a very old version

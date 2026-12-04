@@ -1,10 +1,10 @@
-//! Helmor-aware system prompt prepended to every user turn.
+//! Vexwing-aware system prompt prepended to every user turn.
 //!
 //! ## What the agent sees
 //!
 //! Every send to Claude Code / Codex (and any future SDK we route
 //! through `streaming::stream_via_sidecar`) gets a small "you are
-//! inside Helmor" preamble stitched onto the front of the user's
+//! inside Vexwing" preamble stitched onto the front of the user's
 //! prompt. The preamble:
 //!
 //! - Names the workspace the agent is running on (so an agent
@@ -13,7 +13,7 @@
 //!   plus any `/add-dir`-linked directories.
 //! - Points at the `.agent-contexts/` scratch dir as the canonical
 //!   place to leave files for other sessions.
-//! - Tells the agent it can drive Helmor itself via the bundled CLI,
+//! - Tells the agent it can drive Vexwing itself via the bundled CLI,
 //!   and points it at the CLI's own `--help` for the full command
 //!   surface (clap's `after_help` blocks own the examples). The
 //!   `helmor-cli` skill is still auto-loaded on demand for prose
@@ -29,16 +29,16 @@
 //! `streaming::stream_via_sidecar` already supports a hidden preamble
 //! (`AgentSendRequest::prompt_prefix`). The wire payload to the SDK
 //! sees the combined string; the chat bubble + DB row persist only the
-//! user's typed text. Helmor's system prompt is appended in front of
+//! user's typed text. Vexwing's system prompt is appended in front of
 //! whatever caller-supplied prefix already exists, so e.g. the
 //! repo-preferences preamble from `use-streaming.ts` remains visible
-//! to the agent as task-level guidance after Helmor's container-level
+//! to the agent as task-level guidance after Vexwing's container-level
 //! framing.
 //!
 //! ## Why we re-inject every turn
 //!
 //! SDK conversation history persists across turns, but only the
-//! agent's internal context window — not Helmor's contract with the
+//! agent's internal context window — not Vexwing's contract with the
 //! agent. Re-injecting per turn is cheap (~600 chars / ~150 tokens),
 //! immune to context-window truncation, and keeps the helmor-cli
 //! skill cue visible at turn N when the user finally asks for
@@ -48,7 +48,7 @@ use std::fmt::Write;
 
 /// Context the prompt template consumes. Construct once per send.
 #[derive(Debug, Clone)]
-pub struct HelmorSystemPromptContext {
+pub struct VexwingSystemPromptContext {
     /// Human-friendly label for the current workspace. Format
     /// `<repo>/<workspace-directory>` so the agent's self-locating
     /// statement matches what the user sees in the sidebar.
@@ -68,13 +68,13 @@ pub struct HelmorSystemPromptContext {
     /// elides the entire linked-directories paragraph.
     pub linked_directories: Vec<String>,
     /// The CLI invocation string the agent should use to talk to
-    /// THIS Helmor instance.
+    /// THIS Vexwing instance.
     ///
     /// - Release builds: `helmor` (the stable on-PATH symlink).
     /// - Dev builds: the absolute path of `helmor-cli` next to the
-    ///   currently-running Helmor executable. Bare `helmor-dev` would
+    ///   currently-running Vexwing executable. Bare `helmor-dev` would
     ///   be ambiguous under the worktree-based dev workflow — multiple
-    ///   Helmor dev instances coexist and a shared symlink can only
+    ///   Vexwing dev instances coexist and a shared symlink can only
     ///   point at one of them, so we hand the agent an absolute path
     ///   that's unambiguously tied to this instance.
     ///
@@ -108,9 +108,9 @@ pub struct StackContext {
 /// doesn't apply — we surface a smaller preamble that only carries
 /// the bits a "Just Chat" agent actually needs.
 #[derive(Debug, Clone)]
-pub struct HelmorChatPromptContext {
+pub struct VexwingChatPromptContext {
     /// Same CLI invocation rules as
-    /// [`HelmorSystemPromptContext::cli_command_name`].
+    /// [`VexwingSystemPromptContext::cli_command_name`].
     pub cli_command_name: String,
 }
 
@@ -118,14 +118,14 @@ pub struct HelmorChatPromptContext {
 /// safe to call from any context. The result already trims trailing
 /// whitespace so the consumer can `format!("{prefix}\n\n{rest}")`
 /// without doubling up newlines.
-pub fn build_helmor_system_prompt(ctx: &HelmorSystemPromptContext) -> String {
+pub fn build_helmor_system_prompt(ctx: &VexwingSystemPromptContext) -> String {
     let mut out = String::with_capacity(640);
 
     out.push_str("<helmor_context>\n");
-    out.push_str("You are running inside Helmor, a Mac app that lets the user run many coding agents in parallel.\n");
+    out.push_str("You are running inside Vexwing, a Mac app that lets the user run many coding agents in parallel.\n");
     let _ = writeln!(
         out,
-        "You are working on the workspace `{}`. The user is watching this conversation live in Helmor's GUI.",
+        "You are working on the workspace `{}`. The user is watching this conversation live in Vexwing's GUI.",
         ctx.workspace_label,
     );
     let _ = writeln!(
@@ -188,12 +188,12 @@ pub fn build_helmor_system_prompt(ctx: &HelmorSystemPromptContext) -> String {
 
     let _ = write!(
         out,
-        "\nHelmor itself is scriptable via `{cli}`. When you need to operate Helmor (spawn workspaces, dispatch ship actions, read other agents' sessions, etc.), run `{cli} --help` or `{cli} <subcommand> --help` — each subcommand's help block includes examples you can copy. Invoke `{cli}` verbatim; do NOT verify it first with `which`, `file`, `--version`, or by searching `target/debug` — it is already the binary this Helmor instance owns, and pre-verifying eats your turn.\n",
+        "\nVexwing itself is scriptable via `{cli}`. When you need to operate Vexwing (spawn workspaces, dispatch ship actions, read other agents' sessions, etc.), run `{cli} --help` or `{cli} <subcommand> --help` — each subcommand's help block includes examples you can copy. Invoke `{cli}` verbatim; do NOT verify it first with `which`, `file`, `--version`, or by searching `target/debug` — it is already the binary this Vexwing instance owns, and pre-verifying eats your turn.\n",
         cli = ctx.cli_command_name,
     );
 
     out.push_str(
-        "\nIf the user asks for help with Helmor itself, point them at the feedback button at the bottom of Helmor's sidebar.\n",
+        "\nIf the user asks for help with Vexwing itself, point them at the feedback button at the bottom of Vexwing's sidebar.\n",
     );
 
     out.push_str("</helmor_context>");
@@ -205,24 +205,24 @@ pub fn build_helmor_system_prompt(ctx: &HelmorSystemPromptContext) -> String {
 /// no target branch — the workspace-bound prompt's workspace label,
 /// working directory, target branch, and `.agent-contexts/` lines
 /// would all be either wrong or misleading there. Same `<helmor_context>`
-/// envelope so logs / SDK clients can spot Helmor's preamble at a glance.
-pub fn build_helmor_chat_prompt(ctx: &HelmorChatPromptContext) -> String {
+/// envelope so logs / SDK clients can spot Vexwing's preamble at a glance.
+pub fn build_helmor_chat_prompt(ctx: &VexwingChatPromptContext) -> String {
     let mut out = String::with_capacity(384);
 
     out.push_str("<helmor_context>\n");
-    out.push_str("You are running inside Helmor, a Mac app that lets the user run many coding agents in parallel.\n");
+    out.push_str("You are running inside Vexwing, a Mac app that lets the user run many coding agents in parallel.\n");
     out.push_str(
         "This is a \"Just Chat\" session — it is not bound to any repository or workspace, so there is no working directory, no target branch, and no git context. Do not assume a project structure, and do not run commands that need one (no `git`, no project-relative file edits, no PRs) unless the user explicitly points you at one.\n",
     );
 
     let _ = write!(
         out,
-        "\nHelmor itself is scriptable via `{cli}`. When you need to operate Helmor (spawn workspaces, dispatch ship actions, read other agents' sessions, etc.), run `{cli} --help` or `{cli} <subcommand> --help` — each subcommand's help block includes examples you can copy. Invoke `{cli}` verbatim; do NOT verify it first with `which`, `file`, `--version`, or by searching `target/debug` — it is already the binary this Helmor instance owns, and pre-verifying eats your turn.\n",
+        "\nVexwing itself is scriptable via `{cli}`. When you need to operate Vexwing (spawn workspaces, dispatch ship actions, read other agents' sessions, etc.), run `{cli} --help` or `{cli} <subcommand> --help` — each subcommand's help block includes examples you can copy. Invoke `{cli}` verbatim; do NOT verify it first with `which`, `file`, `--version`, or by searching `target/debug` — it is already the binary this Vexwing instance owns, and pre-verifying eats your turn.\n",
         cli = ctx.cli_command_name,
     );
 
     out.push_str(
-        "\nIf the user asks for help with Helmor itself, point them at the feedback button at the bottom of Helmor's sidebar.\n",
+        "\nIf the user asks for help with Vexwing itself, point them at the feedback button at the bottom of Vexwing's sidebar.\n",
     );
 
     out.push_str("</helmor_context>");
@@ -233,8 +233,8 @@ pub fn build_helmor_chat_prompt(ctx: &HelmorChatPromptContext) -> String {
 mod tests {
     use super::*;
 
-    fn ctx_with_defaults() -> HelmorSystemPromptContext {
-        HelmorSystemPromptContext {
+    fn ctx_with_defaults() -> VexwingSystemPromptContext {
+        VexwingSystemPromptContext {
             workspace_label: "dohooo/feature-x".to_string(),
             workspace_root_path: "/Users/me/helmor/workspaces/dohooo/feature-x".to_string(),
             target_branch: Some("origin/main".to_string()),
@@ -383,7 +383,7 @@ mod tests {
         );
     }
 
-    /// Dev builds hand the agent an absolute path so each Helmor
+    /// Dev builds hand the agent an absolute path so each Vexwing
     /// instance's agent talks to the exact CLI binary that belongs to
     /// it — required under the worktree-based dev workflow where
     /// multiple dev instances coexist. Pin the substitution so a
@@ -440,7 +440,7 @@ mod tests {
     }
 
     /// The whole thing is wrapped in a single `<helmor_context>` tag
-    /// so the SDK / log viewer can spot Helmor's preamble at a glance.
+    /// so the SDK / log viewer can spot Vexwing's preamble at a glance.
     /// Keeping it as one block (not split between system + user) means
     /// the agent treats it as additional context, not an authoritative
     /// instruction, which is what we want.
@@ -453,8 +453,8 @@ mod tests {
 
     // ── Chat-mode preamble ────────────────────────────────────────────
 
-    fn chat_ctx() -> HelmorChatPromptContext {
-        HelmorChatPromptContext {
+    fn chat_ctx() -> VexwingChatPromptContext {
+        VexwingChatPromptContext {
             cli_command_name: "helmor".to_string(),
         }
     }
@@ -505,7 +505,7 @@ mod tests {
     }
 
     /// CLI section + feedback pointer apply to chat sessions too —
-    /// they can still drive Helmor and still need to report bugs.
+    /// they can still drive Vexwing and still need to report bugs.
     #[test]
     fn chat_prompt_keeps_cli_and_feedback_sections() {
         let prompt = build_helmor_chat_prompt(&chat_ctx());

@@ -1,4 +1,4 @@
-# Helmor UI Map For Tauri MCP
+# Vexwing UI Map For Tauri MCP
 
 Use this map to decide which recipe or selector to use. It is not a substitute for live verification; always re-snapshot or inspect DOM state after each action.
 
@@ -112,7 +112,7 @@ Sections observed:
   - `Claude Code Thinking Display`
   - `Clean up archived workspaces`
   - `App Updates`
-  - `Helmor Components`
+  - `Vexwing Components`
 - Appearance:
   - `Theme`
   - `Color Theme`

@@ -167,7 +167,7 @@ jobs:
           HELMOR_UPDATER_ENDPOINTS: ${{ secrets.HELMOR_UPDATER_ENDPOINTS }}
         with:
           tagName: v__VERSION__
-          releaseName: Helmor v__VERSION__
+          releaseName: Vexwing v__VERSION__
           releaseBody: ${{ needs.preflight.outputs.release_body }}
           releaseDraft: ${{ needs.preflight.outputs.draft == 'true' }}
           prerelease: false
@@ -180,7 +180,7 @@ jobs:
         shell: bash
         run: |
           bash scripts/verify-bundled-cli.sh \
-            "src-tauri/target/${{ matrix.target-triple }}/release/bundle/macos/Helmor.app"
+            "src-tauri/target/${{ matrix.target-triple }}/release/bundle/macos/Vexwing.app"
 
       - name: Cleanup macOS signing keychain
         if: always()
@@ -230,7 +230,7 @@ jobs:
 
       # tauri-action's beforeBuildCommand runs prepare-sidecar.mjs, which
       # stages the win32 vendor tree, builds the bun sidecar + helmor-cli,
-      # then bundles. NSIS only; WiX/MSI is not part of what Helmor ships.
+      # then bundles. NSIS only; WiX/MSI is not part of what Vexwing ships.
       - name: Build and publish Windows NSIS
         id: tauri
         uses: tauri-apps/tauri-action@v0.6
@@ -242,7 +242,7 @@ jobs:
           HELMOR_UPDATER_ENDPOINTS: ${{ secrets.HELMOR_UPDATER_ENDPOINTS }}
         with:
           tagName: v__VERSION__
-          releaseName: Helmor v__VERSION__
+          releaseName: Vexwing v__VERSION__
           releaseBody: ${{ needs.preflight.outputs.release_body }}
           releaseDraft: ${{ needs.preflight.outputs.draft == 'true' }}
           prerelease: false

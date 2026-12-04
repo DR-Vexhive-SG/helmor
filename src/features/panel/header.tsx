@@ -25,7 +25,7 @@ import {
 import { BranchPickerPopover } from "@/components/branch-picker";
 import { CachedAvatar } from "@/components/cached-avatar";
 import { TrafficLightSpacer } from "@/components/chrome/traffic-light-spacer";
-import { HelmorThinkingIndicator } from "@/components/helmor-thinking-indicator";
+import { VexwingThinkingIndicator } from "@/components/helmor-thinking-indicator";
 import {
 	ClaudeIcon,
 	CursorIcon,
@@ -870,7 +870,7 @@ function SessionProviderIcon({
 	active: boolean;
 }) {
 	if (active) {
-		return <HelmorThinkingIndicator size={14} />;
+		return <VexwingThinkingIndicator size={14} />;
 	}
 	if (isCodexProvider(agentType)) {
 		return <OpenAIIcon className="size-3 shrink-0 text-muted-foreground" />;

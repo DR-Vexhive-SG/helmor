@@ -1,5 +1,5 @@
 /**
- * Long-frame / FPS telemetry for Helmor.
+ * Long-frame / FPS telemetry for Vexwing.
  *
  * Two collection paths:
  *
@@ -13,7 +13,7 @@
  *      between consecutive rAF callbacks. Anything noticeably above the
  *      monitor's frame budget is recorded as a long frame. This is the path
  *      that actually fires inside Tauri WKWebView and is therefore the source
- *      of truth for the "Helmor 60→40 fps drop" the user is hunting.
+ *      of truth for the "Vexwing 60→40 fps drop" the user is hunting.
  *
  * Both paths feed the same in-memory ring buffer and the same on-screen HUD.
  *

@@ -6,11 +6,11 @@
  * client (mirroring `codex-app-server.ts`) against the stable wire protocol
  * version 1 rather than depend on the churning `@agentclientprotocol/sdk`.
  *
- * Only the shapes Helmor actually reads are typed here; everything else is
+ * Only the shapes Vexwing actually reads are typed here; everything else is
  * forwarded verbatim. Field names are camelCase to match the wire.
  */
 
-/** The ACP wire protocol version Helmor speaks. Sent in `initialize`. */
+/** The ACP wire protocol version Vexwing speaks. Sent in `initialize`. */
 export const ACP_PROTOCOL_VERSION = 1;
 
 /** `initialize` result — capability + auth advertisement. */

@@ -30,7 +30,7 @@ spawns the bundled `claude` binary (`@anthropic-ai/claude-code`, staged from `no
   `registry.npmjs.org/@anthropic-ai/claude-code-darwin-{arm64,x64}/-/claude-code-darwin-{arm64,x64}-2.1.X.tgz`).
 
 **Gotchas:**
-- dist-tags: target `latest`. claude-code also has a `stable` tag that LAGS — ignore it, Helmor tracks `latest`.
+- dist-tags: target `latest`. claude-code also has a `stable` tag that LAGS — ignore it, Vexwing tracks `latest`.
 - The Rust pipeline depends on the SDK stdout event shape (`SDKMessage`, stream blocks, tool_use/tool_result,
   thinking). The `cargo` pipeline gate is mandatory after every claude-code bump.
 
@@ -71,7 +71,7 @@ Bun (its HTTP/2 client drops tool traffic under Bun). Class A — npm SDK, **no 
 - **Node engines floor.** `@cursor/sdk` requires Node `>=22.13`. The bundled `NODE_VERSION` (see node
   section) must satisfy it. If a cursor bump raises the floor, bump Node too.
 - **Phantom `@connectrpc/connect-node`.** Pre-1.0.21 the SDK imported it at runtime without declaring
-  it, so Helmor injected an explicit pin (in `package.json` AND in `stageCursorWorkerDeps`). 1.0.21+
+  it, so Vexwing injected an explicit pin (in `package.json` AND in `stageCursorWorkerDeps`). 1.0.21+
   declares it as a real dependency, so those explicit pins were removed. **After any cursor bump,
   verify it still resolves:** `ls sidecar/node_modules/@connectrpc/connect-node` and, after a build,
   `ls sidecar/dist/vendor/cursor-worker/node_modules/@connectrpc/`. If absent, re-add the pin.
@@ -95,7 +95,7 @@ Bun (its HTTP/2 client drops tool traffic under Bun). Class A — npm SDK, **no 
 
 **Gotchas:**
 - The registry is flooded with `0.0.0-*` snapshot tags — ignore them; the real channel is `latest`.
-- `opencode-ai`'s postinstall is blocked (not a trusted dep); harmless — Helmor stages the platform
+- `opencode-ai`'s postinstall is blocked (not a trusted dep); harmless — Vexwing stages the platform
   sub-package (`node_modules/opencode-darwin-<arch>/bin/opencode`) directly, not via that postinstall.
 - Rust pipeline consumes `message.updated` / `message.part.*` shapes (`pipeline/accumulator/opencode.rs`).
 
@@ -121,7 +121,7 @@ The `digest` is `sha256:<hex>` — pin the hex. (Verify by downloading + `shasum
 build hard-fails on mismatch anyway.)
 
 **Gotchas:**
-- **ACP protocol version.** Helmor hard-enforces `ACP_PROTOCOL_VERSION` (`sidecar/src/kimi/acp-types.ts`)
+- **ACP protocol version.** Vexwing hard-enforces `ACP_PROTOCOL_VERSION` (`sidecar/src/kimi/acp-types.ts`)
   at the handshake and throws on mismatch. Kimi patch releases have not changed it, but if a release
   negotiates a different version, the connection breaks — smoke-test `kimi acp`'s `initialize` response.
 - Most kimi releases are TUI/web-only (no ACP changes) → often low-value bumps. Check release notes.

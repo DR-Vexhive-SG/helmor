@@ -5,7 +5,7 @@ import { MockInspector } from "./inspector";
 import { MockSidebar } from "./sidebar";
 
 /**
- * Logical size of the mockup viewport. Chosen to match a typical real Helmor
+ * Logical size of the mockup viewport. Chosen to match a typical real Vexwing
  * window (≈1300×900) so all `.ui.tsx` primitives lay out exactly as they
  * would in production — same flex distribution, same text wrapping, same
  * `min-width` / `max-w-[75%]` outcomes. We then visually shrink the result
@@ -16,7 +16,7 @@ const MOCKUP_LOGICAL_HEIGHT = 900;
 const MOCKUP_SIDEBAR_WIDTH = 240;
 const MOCKUP_INSPECTOR_WIDTH = 280;
 
-export function HelmorOnboardingMockup({
+export function VexwingOnboardingMockup({
 	interactive = false,
 	providerSpotlight = false,
 	gitHeaderSpotlight = false,

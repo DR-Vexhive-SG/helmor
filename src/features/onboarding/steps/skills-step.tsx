@@ -9,9 +9,9 @@ import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
 	getCliStatus,
-	getHelmorSkillsStatus,
+	getVexwingSkillsStatus,
 	installCli,
-	installHelmorSkills,
+	installVexwingSkills,
 } from "@/lib/api";
 import { I18nText, useI18n } from "@/lib/i18n";
 import { SetupItem } from "../components/setup-item";
@@ -20,7 +20,7 @@ import type { OnboardingStep } from "../types";
 const SETUP_FAILED_MESSAGE = "miscSetupFailedWorkFineWithoutIt";
 
 /**
- * The CLI binary name to show in the "Power up Helmor" mockup
+ * The CLI binary name to show in the "Power up Vexwing" mockup
  * terminal. Mirrors the Rust-side `installed_cli_name()` decision:
  * release builds install the canonical `helmor`, dev builds install
  * `helmor-dev` (so they don't shadow a release install on the same
@@ -32,10 +32,10 @@ const SETUP_FAILED_MESSAGE = "miscSetupFailedWorkFineWithoutIt";
 const ONBOARDING_CLI_NAME = import.meta.env.DEV ? "helmor-dev" : "helmor";
 
 /**
- * Onboarding "Power up Helmor" step.
+ * Onboarding "Power up Vexwing" step.
  *
  * Behaviour contract:
- * - On entry the step kicks off Helmor CLI + Helmor Skills install in
+ * - On entry the step kicks off Vexwing CLI + Vexwing Skills install in
  *   the background. The user sees a spinner per item that flips to a
  *   ready check when each finishes.
  * - The user never has to click "Set up" — that primary path is the
@@ -82,7 +82,7 @@ export function SkillsStep({
 		setIsInstallingSkills(true);
 		setSkillsInstallFailed(false);
 		try {
-			const status = await installHelmorSkills();
+			const status = await installVexwingSkills();
 			setSkillsInstalled(status.installed);
 		} catch {
 			setSkillsInstallFailed(true);
@@ -98,7 +98,7 @@ export function SkillsStep({
 			// re-entering onboarding with everything already installed.
 			const [cliStatus, skillsStatus] = await Promise.all([
 				getCliStatus().catch(() => null),
-				getHelmorSkillsStatus().catch(() => null),
+				getVexwingSkillsStatus().catch(() => null),
 			]);
 			if (cancelled) return;
 
@@ -173,7 +173,7 @@ export function SkillsStep({
 							<pre className="whitespace-pre-wrap break-words font-mono">
 								<span className="text-foreground">{`$ ${ONBOARDING_CLI_NAME} --help`}</span>
 								{`
-Remote-control Helmor from the terminal.
+Remote-control Vexwing from the terminal.
 Works against the same SQLite database the desktop app uses.
 
 Usage: ${ONBOARDING_CLI_NAME} [OPTIONS] <COMMAND>
@@ -191,7 +191,7 @@ Commands:
   scripts      Inspect repo-level setup/run/archive scripts
   completions  Shell completion scripts
   cli-status   Report whether ${ONBOARDING_CLI_NAME} is installed to PATH
-  quit         Ask a running Helmor app to quit
+  quit         Ask a running Vexwing app to quit
   mcp          Run as an MCP server over stdio
   help         Print this message
 
@@ -208,7 +208,7 @@ Options:
 
 				<div className="w-full text-center">
 					<h2 className="text-3xl font-semibold tracking-normal text-foreground">
-						<I18nText source="powerUpHelmor" />
+						<I18nText source="powerUpVexwing" />
 					</h2>
 					<p className="mx-auto mt-3 max-w-md text-body leading-6 text-muted-foreground">
 						<I18nText source="helmorInstallingCliSkillsBackgroundSo" />
@@ -219,7 +219,7 @@ Options:
 					<SetupItem
 						icon={<Terminal className="size-5" />}
 						label="helmorCli"
-						description="controlHelmorFromTerminalCreateWorkspaces"
+						description="controlVexwingFromTerminalCreateWorkspaces"
 						actionLabel={isInstallingCli ? "installing" : "retry"}
 						onAction={runInstallCli}
 						busy={isInstallingCli}
@@ -229,7 +229,7 @@ Options:
 					<SetupItem
 						icon={<PackageCheck className="size-5" />}
 						label="helmorSkillsBeta"
-						description="installSkillsSoHelmorCanHelp"
+						description="installSkillsSoVexwingCanHelp"
 						actionLabel={isInstallingSkills ? "installing" : "retry"}
 						onAction={runInstallSkills}
 						busy={isInstallingSkills}

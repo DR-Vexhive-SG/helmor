@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import helmorLogoSrc from "@/assets/helmor-logo-light.png";
 import { Button } from "@/components/ui/button";
 import { I18nText, useI18n } from "@/lib/i18n";
-import { HelmorOnboardingMockup } from "../mockup";
+import { VexwingOnboardingMockup } from "../mockup";
 import type { OnboardingStep } from "../types";
 
 export function IntroPreview({
@@ -27,15 +27,15 @@ export function IntroPreview({
 			>
 				<img
 					src={helmorLogoSrc}
-					alt="Helmor"
+					alt="Vexwing"
 					draggable={false}
 					className="size-14 rounded-[10px] opacity-95"
 				/>
 				<h1 className="mt-7 text-[2.625rem] font-semibold leading-[1.1] tracking-normal text-foreground max-lg:text-3xl">
-					<I18nText source="hiHelmor" />
+					<I18nText source="hiVexwing" />
 				</h1>
 				<p className="mt-6 max-w-md text-base font-medium leading-7 text-muted-foreground">
-					<I18nText source="aiGeneratesCodeHelmorWhereOrchestrate" />
+					<I18nText source="aiGeneratesCodeVexwingWhereOrchestrate" />
 				</p>
 
 				<Button
@@ -90,7 +90,7 @@ export function IntroPreview({
 												: "scale-100"
 					}`}
 				>
-					<HelmorOnboardingMockup
+					<VexwingOnboardingMockup
 						interactive={step !== "intro"}
 						providerSpotlight={step === "agents"}
 						gitHeaderSpotlight={step === "corner"}

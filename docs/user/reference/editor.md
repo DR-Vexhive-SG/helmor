@@ -1,6 +1,6 @@
 # Editor
 
-Helmor includes a real code editor — Monaco, the engine inside VS Code — so
+Vexwing includes a real code editor — Monaco, the engine inside VS Code — so
 small fixes don't require leaving the app.
 
 ## Opening files
@@ -32,5 +32,5 @@ small fixes don't require leaving the app.
 
 **⌘O** opens the workspace in your external editor of choice (configurable),
 and right-click → *Reveal in Finder* gets you to the directory. The worktree
-is a plain checkout — any tool can work on it; Helmor picks up external
+is a plain checkout — any tool can work on it; Vexwing picks up external
 changes automatically.

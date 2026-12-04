@@ -49,7 +49,7 @@ An array of named actions that appear in the workspace's scripts panel
 | --- | --- |
 | `name` | Label shown in the UI |
 | `command` | Shell command to run |
-| `stopCommand` | Optional graceful-stop command; otherwise Helmor terminates the process |
+| `stopCommand` | Optional graceful-stop command; otherwise Vexwing terminates the process |
 | `mode` | `non-concurrent` actions stop the previous run before starting again |
 
 Run the selected action with **⌘R**. Output streams into the panel with full
@@ -79,7 +79,7 @@ that aren't in git.
 
 ## Where the file is read from
 
-Helmor looks for `helmor.json` in the **workspace directory first**, then
+Vexwing looks for `helmor.json` in the **workspace directory first**, then
 falls back to the **repository root**. That means a branch can ship its own
 script changes, and they take effect in workspaces created from it.
 

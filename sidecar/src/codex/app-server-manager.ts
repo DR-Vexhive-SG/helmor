@@ -1,7 +1,7 @@
 /**
  * SessionManager backed by the Codex App Server (JSON-RPC over stdin/stdout).
  *
- * Each Helmor session maps to one `codex app-server` child process.
+ * Each Vexwing session maps to one `codex app-server` child process.
  * Events are stripped of their JSON-RPC envelope and forwarded as flat
  * JSON via `emitter.passthrough()`. All semantic normalization (camelCase,
  * delta accumulation) happens downstream in Rust.
@@ -53,7 +53,7 @@ import { SubAgentTracker } from "./subagent-tracker.js";
  *
  * Resolution order:
  *   1. `HELMOR_CODEX_BIN_PATH` — set by the Tauri host in release builds,
- *      pointing at `Helmor.app/Contents/Resources/vendor/codex/codex`.
+ *      pointing at `Vexwing.app/Contents/Resources/vendor/codex/codex`.
  *   2. `createRequire` lookup of the platform sub-package's binary inside
  *      `node_modules`. Used in dev (`bun run src/index.ts`) and `bun test`.
  *   3. Fall back to `"codex"` so the OS resolves it from PATH — last-resort
@@ -174,7 +174,7 @@ const RETRY_NOTICE_DEDUPE_MS = 1_000;
 const HELMOR_CLIENT_INFO = {
 	clientInfo: {
 		name: "helmor_desktop",
-		title: "Helmor Desktop",
+		title: "Vexwing Desktop",
 		version: "0.1.0",
 	},
 	capabilities: { experimentalApi: true },
@@ -402,7 +402,7 @@ function approvalToolInput(
 }
 
 // Inject a custom Codex provider into thread/start|resume params. Bearer
-// token rides inline; Helmor never writes `~/.codex/config.toml`.
+// token rides inline; Vexwing never writes `~/.codex/config.toml`.
 export function applyCodexProviderConfig(
 	target: Record<string, unknown>,
 	codexProvider: CodexProviderConfig | undefined,
@@ -2024,7 +2024,7 @@ function buildAgentProxyKey(agentProxy?: AgentProxySettings): string {
 }
 
 /**
- * Map Helmor's binary permissionMode to Codex's collaborationMode: `plan`
+ * Map Vexwing's binary permissionMode to Codex's collaborationMode: `plan`
  * (read-only) or full access. Always sent explicitly — Codex stays in plan mode
  * across turns unless told otherwise.
  */

@@ -35,7 +35,7 @@ pub fn toggle(app: &AppHandle) -> Result<()> {
 fn create(app: &AppHandle) -> Result<()> {
     let (x, y) = initial_position(app, PANEL_HEIGHT);
     WebviewWindowBuilder::new(app, QUICK_PANEL_LABEL, WebviewUrl::App("index.html".into()))
-        .title("Helmor")
+        .title("Vexwing")
         .inner_size(PANEL_WIDTH, PANEL_HEIGHT)
         .position(x, y)
         .decorations(false)
@@ -94,7 +94,7 @@ pub fn hide_quick_panel(app: AppHandle) -> Result<(), CommandError> {
     Ok(())
 }
 
-/// "Open in Helmor" from the quick panel: bring the main window forward and
+/// "Open in Vexwing" from the quick panel: bring the main window forward and
 /// broadcast a reveal request. The main window's ui-sync bridge navigates to
 /// the workspace; the quick panel ignores the event.
 #[tauri::command]

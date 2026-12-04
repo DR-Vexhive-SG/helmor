@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { matchesOrphanedServe, matchesServeOnPort } from "./server.js";
 
 const HELMOR_BIN =
-	"/Applications/Helmor.app/Contents/Resources/vendor/opencode/opencode";
+	"/Applications/Vexwing.app/Contents/Resources/vendor/opencode/opencode";
 const USER_BIN = "/opt/homebrew/bin/opencode";
 
 describe("matchesServeOnPort (teardown reaper)", () => {
@@ -51,7 +51,7 @@ describe("matchesOrphanedServe (startup reaper — no friendly fire)", () => {
 		).toBe(true);
 	});
 
-	test("rejects a live sibling Helmor's server (ppid != 1)", () => {
+	test("rejects a live sibling Vexwing's server (ppid != 1)", () => {
 		expect(
 			matchesOrphanedServe({
 				command: `${HELMOR_BIN} serve --hostname=127.0.0.1 --port=51234`,

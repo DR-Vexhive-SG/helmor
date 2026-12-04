@@ -1,15 +1,15 @@
-import { HelmorLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
 import { cn } from "@/lib/utils";
 
-type HelmorThinkingIndicatorProps = {
+type VexwingThinkingIndicatorProps = {
 	size?: number | string;
 	className?: string;
 };
 
-export function HelmorThinkingIndicator({
+export function VexwingThinkingIndicator({
 	size = 14,
 	className,
-}: HelmorThinkingIndicatorProps) {
+}: VexwingThinkingIndicatorProps) {
 	return (
 		<span
 			aria-hidden="true"
@@ -20,7 +20,7 @@ export function HelmorThinkingIndicator({
 			)}
 			style={{ width: size, height: size }}
 		>
-			<HelmorLogoAnimated size={size} className="shrink-0 opacity-80" />
+			<VexwingLogoAnimated size={size} className="shrink-0 opacity-80" />
 		</span>
 	);
 }

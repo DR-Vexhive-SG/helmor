@@ -1,7 +1,7 @@
 export type WorkspaceScriptType = "setup" | "run" | "archive";
 
 export const WORKSPACE_SCRIPT_PROMPTS: Record<WorkspaceScriptType, string> = {
-	setup: `Please help me initialize the Helmor setup script for this workspace and write the final result into the current workspace's helmor.json.
+	setup: `Please help me initialize the Vexwing setup script for this workspace and write the final result into the current workspace's helmor.json.
 
 Context:
 - This setup script runs automatically right after a new workspace is created.
@@ -21,7 +21,7 @@ Rules:
    - HELMOR_PORT_COUNT: how many ports are reserved starting at HELMOR_PORT.
 4. Migration from conductor.json:
    - If helmor.json does not exist but conductor.json exists, copy conductor.json to helmor.json.
-   - Rename every CONDUCTOR_* environment variable reference in helmor.json to its Helmor equivalent. Cover both $VAR and \${VAR} forms. Do this whether helmor.json was just copied or an earlier incomplete migration left stale references:
+   - Rename every CONDUCTOR_* environment variable reference in helmor.json to its Vexwing equivalent. Cover both $VAR and \${VAR} forms. Do this whether helmor.json was just copied or an earlier incomplete migration left stale references:
      - CONDUCTOR_WORKSPACE_NAME → HELMOR_WORKSPACE_NAME
      - CONDUCTOR_WORKSPACE_PATH → HELMOR_WORKSPACE_PATH
      - CONDUCTOR_ROOT_PATH → HELMOR_ROOT_PATH
@@ -58,13 +58,13 @@ Your flow:
    - the final scripts.setup
    - any local files that still need confirmation
    - your key assumptions`,
-	run: `Please help me initialize the Helmor run actions for this workspace and write the final result into the current workspace's helmor.json.
+	run: `Please help me initialize the Vexwing run actions for this workspace and write the final result into the current workspace's helmor.json.
 
 Context:
 - Run actions are named commands I can pick from the Inspector's Run dropdown. Cmd+R fires whichever action is currently selected.
 - One workspace can have several run actions (e.g. "Dev", "Tests", "Lint", "DB"). Each runs in its own PTY, independently startable / stoppable.
 - They are configured via the \`scripts.run\` array in helmor.json. Every entry must have a non-blank \`name\` and a non-blank \`command\` — entries missing either are silently ignored.
-- An entry may also carry an optional \`stopCommand\`: a short cleanup shell snippet that runs (same env + cwd as \`command\`) when I click Stop, before Helmor signals the main process. Use it when the main command leaves external state behind (containers up, services running, ports held by detached children). A second Stop click force-kills, so \`stopCommand\` should be short and non-interactive.
+- An entry may also carry an optional \`stopCommand\`: a short cleanup shell snippet that runs (same env + cwd as \`command\`) when I click Stop, before Vexwing signals the main process. Use it when the main command leaves external state behind (containers up, services running, ports held by detached children). A second Stop click force-kills, so \`stopCommand\` should be short and non-interactive.
 - An entry may also carry an optional \`mode\`: \`"concurrent"\` (default) or \`"non-concurrent"\`. \`"non-concurrent"\` makes starting a new run of this action stop any other run of the same action across workspaces in the repo — the Exclusive toggle in the UI. Use it when the command binds a fixed port, holds a single named resource (a DB socket, a debugger port, a unique container name), or otherwise can't safely coexist with itself across workspaces.
 
 Required shape (use the array form, even when there is only one action):
@@ -94,7 +94,7 @@ Rules:
    - HELMOR_PORT_COUNT: how many ports are reserved starting at HELMOR_PORT.
 4. Migration from conductor.json:
    - If helmor.json does not exist but conductor.json exists, copy conductor.json to helmor.json.
-   - Rename every CONDUCTOR_* environment variable reference in helmor.json to its Helmor equivalent. Cover both $VAR and \${VAR} forms. Do this whether helmor.json was just copied or an earlier incomplete migration left stale references:
+   - Rename every CONDUCTOR_* environment variable reference in helmor.json to its Vexwing equivalent. Cover both $VAR and \${VAR} forms. Do this whether helmor.json was just copied or an earlier incomplete migration left stale references:
      - CONDUCTOR_WORKSPACE_NAME → HELMOR_WORKSPACE_NAME
      - CONDUCTOR_WORKSPACE_PATH → HELMOR_WORKSPACE_PATH
      - CONDUCTOR_ROOT_PATH → HELMOR_ROOT_PATH
@@ -138,7 +138,7 @@ Your flow:
    - the final \`scripts.run\` array (formatted JSON)
    - what each entry does
    - reminder that I can add or rename actions later by editing helmor.json (or via the repo's Scripts settings panel)`,
-	archive: `Please help me initialize the Helmor archive script for this workspace and write the final result into the current workspace's helmor.json.
+	archive: `Please help me initialize the Vexwing archive script for this workspace and write the final result into the current workspace's helmor.json.
 
 Context:
 - This archive script runs when this workspace is archived.
@@ -157,7 +157,7 @@ Rules:
    - HELMOR_PORT_COUNT: how many ports are reserved starting at HELMOR_PORT.
 4. Migration from conductor.json:
    - If helmor.json does not exist but conductor.json exists, copy conductor.json to helmor.json.
-   - Rename every CONDUCTOR_* environment variable reference in helmor.json to its Helmor equivalent. Cover both $VAR and \${VAR} forms. Do this whether helmor.json was just copied or an earlier incomplete migration left stale references:
+   - Rename every CONDUCTOR_* environment variable reference in helmor.json to its Vexwing equivalent. Cover both $VAR and \${VAR} forms. Do this whether helmor.json was just copied or an earlier incomplete migration left stale references:
      - CONDUCTOR_WORKSPACE_NAME → HELMOR_WORKSPACE_NAME
      - CONDUCTOR_WORKSPACE_PATH → HELMOR_WORKSPACE_PATH
      - CONDUCTOR_ROOT_PATH → HELMOR_ROOT_PATH

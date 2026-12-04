@@ -175,7 +175,7 @@ export const QUERY_CACHE_BUSTER = "v3-meta";
 
 export const PERSIST_META = { persist: true } as const;
 
-export function createHelmorQueryClient() {
+export function createVexwingQueryClient() {
 	// Replace React Query's default focus listener (browser visibilitychange)
 	// with Tauri's native window focus/blur events. This is the official
 	// pattern for non-browser environments (cf. React Native AppState in

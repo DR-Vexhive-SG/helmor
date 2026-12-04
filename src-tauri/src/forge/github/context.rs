@@ -317,7 +317,11 @@ mod tests {
             Some(&workspace_dir),
         )
         .unwrap();
-        git_ops::run_git(["config", "user.name", "Helmor Test"], Some(&workspace_dir)).unwrap();
+        git_ops::run_git(
+            ["config", "user.name", "Vexwing Test"],
+            Some(&workspace_dir),
+        )
+        .unwrap();
         git_ops::run_git(
             ["checkout", "-b", "feature/local-name"],
             Some(&workspace_dir),
@@ -383,7 +387,11 @@ mod tests {
             Some(&workspace_dir),
         )
         .unwrap();
-        git_ops::run_git(["config", "user.name", "Helmor Test"], Some(&workspace_dir)).unwrap();
+        git_ops::run_git(
+            ["config", "user.name", "Vexwing Test"],
+            Some(&workspace_dir),
+        )
+        .unwrap();
         git_ops::run_git(
             ["checkout", "-b", "feature/published"],
             Some(&workspace_dir),

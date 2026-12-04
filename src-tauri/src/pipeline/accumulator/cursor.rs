@@ -604,7 +604,7 @@ fn translate_cursor_tool(tool: &CursorToolCall) -> (String, Value) {
             //           the `tool_call_end` event.
             //
             // We pass the args through unchanged but rename the tool to
-            // `cursor_task` — a Helmor-internal namespace so the frontend
+            // `cursor_task` — a Vexwing-internal namespace so the frontend
             // dispatcher (`assistant-message.tsx`) can route it to the
             // dedicated `<CursorSubagentToolCall>` renderer without
             // colliding with claude's `Task`/`Agent` (TitleCase, different
@@ -1006,7 +1006,7 @@ mod tests {
     #[test]
     fn task_translates_to_cursor_task_with_args_passthrough() {
         // Cursor's subagent-invocation tool surfaces as `task` (lowercase).
-        // We rename it to `cursor_task` (Helmor-internal namespace) and
+        // We rename it to `cursor_task` (Vexwing-internal namespace) and
         // pass the args through unchanged; the dedicated frontend
         // `<CursorSubagentToolCall>` renderer reads agentId/subagentType/
         // description/prompt/model/mode + result.

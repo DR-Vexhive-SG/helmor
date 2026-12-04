@@ -1,6 +1,6 @@
-/// Helmor companion device registry (Cloudflare Worker).
+/// Vexwing companion device registry (Cloudflare Worker).
 ///
-/// The only Helmor-operated service in the companion architecture. It writes a
+/// The only Vexwing-operated service in the companion architecture. It writes a
 /// single `remote-<random>.helmor.ai` CNAME per paired desktop, pointing at
 /// that desktop's Cloudflare Tunnel. It never sees the PAT or any user data —
 /// only a tunnel UUID and (rate-limited) the caller IP.

@@ -29,7 +29,7 @@ const HELMOR_SKILL_SOURCE: &str = "dohooo/helmor/.agents/skills/helmor-cli";
 //
 // Keys live in the generic KV settings table:
 //
-//   `app.last_update_check_version`  — last Helmor version we ran the
+//   `app.last_update_check_version`  — last Vexwing version we ran the
 //                                      startup check for. Cache key — when
 //                                      this matches the current app
 //                                      version we skip the check entirely.
@@ -109,14 +109,14 @@ pub struct CliStatus {
 
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct HelmorSkillsStatus {
+pub struct VexwingSkillsStatus {
     pub installed: bool,
     pub claude: bool,
     pub codex: bool,
     pub command: String,
 }
 
-/// Combined snapshot used by the Settings → General "Helmor components"
+/// Combined snapshot used by the Settings → General "Vexwing components"
 /// row. Pure read — never triggers an install. Pairs CLI + Skills status
 /// with whatever was cached by the last per-version startup check so the
 /// panel can render a single coherent state ("up to date", "needs
@@ -125,12 +125,12 @@ pub struct HelmorSkillsStatus {
 #[serde(rename_all = "camelCase")]
 pub struct ComponentsUpdateCheck {
     pub cli: CliStatus,
-    pub skills: HelmorSkillsStatus,
-    /// Helmor version (`CARGO_PKG_VERSION`) for which the silent startup
+    pub skills: VexwingSkillsStatus,
+    /// Vexwing version (`CARGO_PKG_VERSION`) for which the silent startup
     /// check last completed successfully. `None` means we've never
     /// finished a clean pass — the panel reads that as "first run".
     pub last_checked_version: Option<String>,
-    /// Current Helmor version. The panel compares this to
+    /// Current Vexwing version. The panel compares this to
     /// `last_checked_version` to decide whether to nudge the user that a
     /// re-check is pending.
     pub current_version: String,
@@ -142,7 +142,7 @@ pub struct ComponentsUpdateCheck {
     pub skills_error: Option<String>,
 }
 
-/// Where Helmor installs its managed CLI entrypoint. The OS-specific target
+/// Where Vexwing installs its managed CLI entrypoint. The OS-specific target
 /// path lives behind the `platform::cli_install` seam.
 fn cli_install_target() -> std::path::PathBuf {
     crate::platform::cli_install::install_target(crate::cli::installed_cli_name())
@@ -208,11 +208,11 @@ fn cli_status_for_paths(
 }
 
 /// Startup self-heal for the managed CLI launcher. If `/usr/local/bin/helmor`
-/// exists but resolves to a DIFFERENT Helmor install (pre-update app path,
+/// exists but resolves to a DIFFERENT Vexwing install (pre-update app path,
 /// moved bundle), re-link it to this app's CLI so the launcher always matches
 /// the running app version. Conservative on purpose:
 /// - `Missing` is left alone — the user never opted into the CLI.
-/// - A stale entry is only adopted when it already points at a Helmor CLI
+/// - A stale entry is only adopted when it already points at a Vexwing CLI
 ///   binary; a user's own same-named tool is never clobbered.
 /// - Never elevates: a permission failure logs and leaves Settings → CLI
 ///   install as the explicit (elevating) repair path.
@@ -397,7 +397,7 @@ fn build_elevated_install_script(
         target = applescript_shell_arg(install_path),
     );
     format!(
-        "do shell script \"{inner}\" with prompt \"Helmor wants to install the {name} command line tool to {display}.\" with administrator privileges",
+        "do shell script \"{inner}\" with prompt \"Vexwing wants to install the {name} command line tool to {display}.\" with administrator privileges",
         name = crate::cli::installed_cli_name(),
         display = install_path.display(),
     )
@@ -489,7 +489,7 @@ fn helmor_skills_install_command(agents: &[&str]) -> String {
         .join(" ")
 }
 
-fn helmor_skills_status() -> anyhow::Result<HelmorSkillsStatus> {
+fn helmor_skills_status() -> anyhow::Result<VexwingSkillsStatus> {
     Ok(helmor_skills_status_for_agents(&ready_skill_agents(
         &AgentLoginStatus {
             claude: claude_login_ready(),
@@ -497,7 +497,7 @@ fn helmor_skills_status() -> anyhow::Result<HelmorSkillsStatus> {
             cursor: cursor_login_ready(),
             // opencode readiness comes from the login-status path, not here.
             opencode: false,
-            // kimi has no Helmor-skills install path; irrelevant here.
+            // kimi has no Vexwing-skills install path; irrelevant here.
             kimi: false,
             codex_provider: None,
             codex_auth_method: None,
@@ -505,7 +505,7 @@ fn helmor_skills_status() -> anyhow::Result<HelmorSkillsStatus> {
     )))
 }
 
-fn helmor_skills_status_for_agents(agents: &[&str]) -> HelmorSkillsStatus {
+fn helmor_skills_status_for_agents(agents: &[&str]) -> VexwingSkillsStatus {
     let claude = skill_exists(&claude_skills_dir());
     let codex = skill_exists(&codex_skills_dir());
     let installed = if agents.is_empty() {
@@ -517,7 +517,7 @@ fn helmor_skills_status_for_agents(agents: &[&str]) -> HelmorSkillsStatus {
             _ => false,
         })
     };
-    HelmorSkillsStatus {
+    VexwingSkillsStatus {
         installed,
         claude,
         codex,
@@ -627,12 +627,12 @@ pub async fn install_cli() -> CmdResult<CliStatus> {
 }
 
 #[tauri::command]
-pub async fn get_helmor_skills_status() -> CmdResult<HelmorSkillsStatus> {
+pub async fn get_helmor_skills_status() -> CmdResult<VexwingSkillsStatus> {
     run_blocking(helmor_skills_status).await
 }
 
 #[tauri::command]
-pub async fn install_helmor_skills() -> CmdResult<HelmorSkillsStatus> {
+pub async fn install_helmor_skills() -> CmdResult<VexwingSkillsStatus> {
     run_blocking(|| {
         let login = AgentLoginStatus {
             claude: claude_login_ready(),
@@ -663,7 +663,7 @@ pub async fn install_helmor_skills() -> CmdResult<HelmorSkillsStatus> {
             let stdout = String::from_utf8_lossy(&output.stdout);
             let stderr = String::from_utf8_lossy(&output.stderr);
             anyhow::bail!(
-                "Helmor skills setup failed.\n{}\n{}\nFix the error, then run:\n  {}",
+                "Vexwing skills setup failed.\n{}\n{}\nFix the error, then run:\n  {}",
                 stdout.trim(),
                 stderr.trim(),
                 command
@@ -683,13 +683,13 @@ pub async fn install_helmor_skills() -> CmdResult<HelmorSkillsStatus> {
 // Per-version startup component update check
 // ---------------------------------------------------------------------------
 //
-// The Helmor app ships with two ancillary surfaces:
+// The Vexwing app ships with two ancillary surfaces:
 //
 //   1. The `helmor` CLI binary, installed as a symlink at /usr/local/bin/.
-//      Because it's a symlink to a binary inside `Helmor.app`, the CLI
+//      Because it's a symlink to a binary inside `Vexwing.app`, the CLI
 //      already auto-tracks app upgrades — but a user who upgraded across
 //      the pre-symlink era can still be stuck with a stale file copy at
-//      that path, and brand-new users who skipped the "Power up Helmor"
+//      that path, and brand-new users who skipped the "Power up Vexwing"
 //      onboarding step have nothing at all there.
 //
 //   2. The "helmor-cli" skill, copied from the dohooo/helmor repo into
@@ -697,7 +697,7 @@ pub async fn install_helmor_skills() -> CmdResult<HelmorSkillsStatus> {
 //      The `--copy` install snapshots the source files locally, so
 //      app upgrades **never** refresh the skill content.
 //
-// This check runs once per Helmor version after onboarding completes.
+// This check runs once per Vexwing version after onboarding completes.
 // Cache key is the app version string itself, so the work is exactly
 // "once per upgrade". Both halves are silent: CLI install only attempts
 // the unprivileged path (no sudo prompt at startup), and skills install
@@ -764,7 +764,7 @@ fn try_install_cli_silent_at(
         Ok(()) => Ok(()),
         Err(error) if is_permission_denied(&error) => {
             anyhow::bail!(
-                "Helmor needs administrator access to install the CLI at {}. Open Settings → General and click Retry to authorize.",
+                "Vexwing needs administrator access to install the CLI at {}. Open Settings → General and click Retry to authorize.",
                 install_path.display()
             )
         }
@@ -896,7 +896,7 @@ fn install_skills_silent(agents: &[&str]) -> anyhow::Result<()> {
         let stdout = String::from_utf8_lossy(&output.stdout);
         let stderr = String::from_utf8_lossy(&output.stderr);
         anyhow::bail!(
-            "Helmor skills setup failed.\n{}\n{}",
+            "Vexwing skills setup failed.\n{}\n{}",
             stdout.trim(),
             stderr.trim(),
         );
@@ -926,7 +926,7 @@ fn empty_components_check(current_version: String) -> ComponentsUpdateCheck {
             build_mode: crate::data_dir::data_mode_label().to_string(),
             install_state: CliInstallState::Missing,
         },
-        skills: HelmorSkillsStatus {
+        skills: VexwingSkillsStatus {
             installed: false,
             claude: false,
             codex: false,
@@ -1295,7 +1295,7 @@ fn kimi_login_ready() -> bool {
 
 /// Resolve the binary to spawn for an agent CLI subcommand.
 ///
-/// Prefers the bundled binary under `Helmor.app/Contents/Resources/vendor/`
+/// Prefers the bundled binary under `Vexwing.app/Contents/Resources/vendor/`
 /// so onboarding works on machines that don't have `claude` / `codex` on
 /// PATH. Falls back to the bare command name (PATH lookup) for dev builds
 /// and as a last resort.
@@ -1313,7 +1313,7 @@ fn resolve_agent_binary(provider: &str) -> PathBuf {
 
 // "Ready" means the user explicitly SIGNED IN (`<cli> auth login`), i.e. the
 // "Credentials" section of `<cli> auth list` is non-empty. Ambient env-var
-// providers and Helmor-configured custom providers (jsonc) still populate the
+// providers and Vexwing-configured custom providers (jsonc) still populate the
 // model list, but they are NOT a login — the Login entry must stay available
 // until the user signs in, so it can't be hidden behind a "Ready" badge.
 fn opencode_login_ready() -> bool {
@@ -1498,7 +1498,7 @@ fn agent_login_command(provider: &str) -> anyhow::Result<String> {
         "kimi" => "login",
         _ => anyhow::bail!("Unknown agent provider: {provider}"),
     };
-    // Quote the resolved binary path so spaces in `Helmor.app` survive
+    // Quote the resolved binary path so spaces in `Vexwing.app` survive
     // both the embedded PTY shell and AppleScript's `do shell script`.
     Ok(format!(
         "{} {}",
@@ -1927,9 +1927,9 @@ pub fn cleanup_before_exit(app: &tauri::AppHandle, force: bool) {
 
     // 3. Signal every Run-tab script and embedded-terminal PTY so dev
     //    servers, watch processes, and shell sessions don't outlive
-    //    Helmor as orphan process trees. Unconditional (not gated on
+    //    Vexwing as orphan process trees. Unconditional (not gated on
     //    `force`) — even a normal quit needs to clean up the processes
-    //    Helmor itself spawned. Each handle's owning `run_script` thread
+    //    Vexwing itself spawned. Each handle's owning `run_script` thread
     //    reaps its own `Child`, so we just need to deliver the signal.
     let scripts = app.state::<ScriptProcessManager>();
     let kill_attempts = scripts.kill_all();
@@ -2135,7 +2135,7 @@ mod tests {
     #[test]
     fn classify_cli_install_reports_missing_when_path_absent() {
         let tmp = tempdir().unwrap();
-        let bundled_cli = tmp.path().join("Helmor.app/Contents/MacOS/helmor-cli");
+        let bundled_cli = tmp.path().join("Vexwing.app/Contents/MacOS/helmor-cli");
         fs::create_dir_all(bundled_cli.parent().unwrap()).unwrap();
         fs::write(&bundled_cli, "#!/bin/sh\n").unwrap();
 
@@ -2150,7 +2150,7 @@ mod tests {
     #[test]
     fn classify_cli_install_reports_managed_for_matching_shim() {
         let tmp = tempdir().unwrap();
-        let bundled_cli = tmp.path().join("Helmor/helmor-cli.exe");
+        let bundled_cli = tmp.path().join("Vexwing/helmor-cli.exe");
         let install_path = tmp.path().join("bin/helmor.cmd");
         fs::create_dir_all(bundled_cli.parent().unwrap()).unwrap();
         fs::create_dir_all(install_path.parent().unwrap()).unwrap();
@@ -2171,7 +2171,7 @@ mod tests {
     #[test]
     fn classify_cli_install_reports_managed_for_matching_symlink() {
         let tmp = tempdir().unwrap();
-        let bundled_cli = tmp.path().join("Helmor.app/Contents/MacOS/helmor-cli");
+        let bundled_cli = tmp.path().join("Vexwing.app/Contents/MacOS/helmor-cli");
         let install_path = tmp.path().join("usr/local/bin/helmor");
         fs::create_dir_all(bundled_cli.parent().unwrap()).unwrap();
         fs::create_dir_all(install_path.parent().unwrap()).unwrap();
@@ -2187,7 +2187,7 @@ mod tests {
     #[test]
     fn classify_cli_install_reports_stale_for_regular_file_copy() {
         let tmp = tempdir().unwrap();
-        let bundled_cli = tmp.path().join("Helmor.app/Contents/MacOS/helmor-cli");
+        let bundled_cli = tmp.path().join("Vexwing.app/Contents/MacOS/helmor-cli");
         let install_path = tmp.path().join("usr/local/bin/helmor");
         fs::create_dir_all(bundled_cli.parent().unwrap()).unwrap();
         fs::create_dir_all(install_path.parent().unwrap()).unwrap();
@@ -2204,7 +2204,7 @@ mod tests {
     #[test]
     fn install_cli_symlink_replaces_stale_copy_with_managed_symlink() {
         let tmp = tempdir().unwrap();
-        let bundled_cli = tmp.path().join("Helmor.app/Contents/MacOS/helmor-cli");
+        let bundled_cli = tmp.path().join("Vexwing.app/Contents/MacOS/helmor-cli");
         let install_path = tmp.path().join("usr/local/bin/helmor");
         fs::create_dir_all(bundled_cli.parent().unwrap()).unwrap();
         fs::create_dir_all(install_path.parent().unwrap()).unwrap();
@@ -2223,7 +2223,7 @@ mod tests {
     #[test]
     fn check_and_heal_cli_symlink_repoints_a_stale_link() {
         let tmp = tempdir().unwrap();
-        let bundled_cli = tmp.path().join("Helmor.app/Contents/MacOS/helmor-cli");
+        let bundled_cli = tmp.path().join("Vexwing.app/Contents/MacOS/helmor-cli");
         let old_cli = tmp.path().join("old-worktree/helmor-cli");
         let install_path = tmp.path().join("usr/local/bin/helmor-dev");
         fs::create_dir_all(bundled_cli.parent().unwrap()).unwrap();
@@ -2256,13 +2256,13 @@ mod tests {
     #[test]
     fn cli_install_remediation_uses_force_replace_symlink_command() {
         let command = cli_install_remediation(
-            std::path::Path::new("/Applications/Helmor.app/Contents/MacOS/helmor-cli"),
+            std::path::Path::new("/Applications/Vexwing.app/Contents/MacOS/helmor-cli"),
             std::path::Path::new("/usr/local/bin/helmor-dev"),
         );
 
         assert_eq!(
             command,
-            "sudo ln -sfn '/Applications/Helmor.app/Contents/MacOS/helmor-cli' '/usr/local/bin/helmor-dev'"
+            "sudo ln -sfn '/Applications/Vexwing.app/Contents/MacOS/helmor-cli' '/usr/local/bin/helmor-dev'"
         );
     }
 
@@ -2316,13 +2316,13 @@ mod tests {
     #[test]
     fn build_elevated_install_script_produces_expected_osascript_payload() {
         let bundled_cli =
-            std::path::Path::new("/Applications/Helmor.app/Contents/MacOS/helmor-cli");
+            std::path::Path::new("/Applications/Vexwing.app/Contents/MacOS/helmor-cli");
         let install_path = std::path::Path::new("/usr/local/bin/helmor");
 
         let script = build_elevated_install_script(bundled_cli, install_path);
 
         let expected_inner = "/bin/mkdir -p '/usr/local/bin' && /bin/ln -sfn \
-                              '/Applications/Helmor.app/Contents/MacOS/helmor-cli' \
+                              '/Applications/Vexwing.app/Contents/MacOS/helmor-cli' \
                               '/usr/local/bin/helmor'";
         assert!(
             script.contains(expected_inner),
@@ -2343,7 +2343,7 @@ mod tests {
     #[test]
     fn try_install_cli_silent_at_creates_symlink_when_target_writable() {
         let tmp = tempdir().unwrap();
-        let bundled_cli = tmp.path().join("Helmor.app/Contents/MacOS/helmor-cli");
+        let bundled_cli = tmp.path().join("Vexwing.app/Contents/MacOS/helmor-cli");
         let install_path = tmp.path().join("usr/local/bin/helmor");
         fs::create_dir_all(bundled_cli.parent().unwrap()).unwrap();
         fs::write(&bundled_cli, "#!/bin/sh\n").unwrap();
@@ -2361,7 +2361,7 @@ mod tests {
     #[test]
     fn try_install_cli_silent_at_replaces_stale_copy_in_writable_dir() {
         let tmp = tempdir().unwrap();
-        let bundled_cli = tmp.path().join("Helmor.app/Contents/MacOS/helmor-cli");
+        let bundled_cli = tmp.path().join("Vexwing.app/Contents/MacOS/helmor-cli");
         let install_path = tmp.path().join("usr/local/bin/helmor");
         fs::create_dir_all(bundled_cli.parent().unwrap()).unwrap();
         fs::create_dir_all(install_path.parent().unwrap()).unwrap();
@@ -2379,7 +2379,7 @@ mod tests {
     #[test]
     fn try_install_cli_silent_at_bails_when_target_is_directory() {
         let tmp = tempdir().unwrap();
-        let bundled_cli = tmp.path().join("Helmor.app/Contents/MacOS/helmor-cli");
+        let bundled_cli = tmp.path().join("Vexwing.app/Contents/MacOS/helmor-cli");
         let install_path = tmp.path().join("usr/local/bin/helmor");
         fs::create_dir_all(bundled_cli.parent().unwrap()).unwrap();
         fs::create_dir_all(&install_path).unwrap();
@@ -2413,7 +2413,7 @@ mod tests {
         }
 
         let tmp = tempdir().unwrap();
-        let bundled_cli = tmp.path().join("Helmor.app/Contents/MacOS/helmor-cli");
+        let bundled_cli = tmp.path().join("Vexwing.app/Contents/MacOS/helmor-cli");
         fs::create_dir_all(bundled_cli.parent().unwrap()).unwrap();
         fs::write(&bundled_cli, "#!/bin/sh\n").unwrap();
 

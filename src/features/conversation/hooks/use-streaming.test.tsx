@@ -1713,14 +1713,14 @@ describe("useConversationStreaming", () => {
 			await result.current.handleUserInputResponse(
 				createFormUserInput(),
 				"submit",
-				{ content: { name: "Helmor" } },
+				{ content: { name: "Vexwing" } },
 			);
 		});
 
 		expect(apiMocks.respondToUserInput).toHaveBeenCalledWith(
 			"elicitation-1",
 			"submit",
-			{ name: "Helmor" },
+			{ name: "Vexwing" },
 			undefined,
 		);
 		expect(result.current.pendingUserInput).toBeNull();

@@ -21,7 +21,7 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { HelmorThinkingIndicator } from "@/components/helmor-thinking-indicator";
+import { VexwingThinkingIndicator } from "@/components/helmor-thinking-indicator";
 import { Button } from "@/components/ui/button";
 import {
 	ContextMenu,
@@ -362,7 +362,7 @@ export const WorkspaceRowItem = memo(
 				{(() => {
 					const branchIcon =
 						isSending && !isInteractionRequired ? (
-							<HelmorThinkingIndicator size={13} />
+							<VexwingThinkingIndicator size={13} />
 						) : row.mode === "local" ? (
 							<Laptop
 								className={cn(

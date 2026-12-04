@@ -6,7 +6,7 @@ pub(super) fn tool_catalog() -> Vec<Value> {
     vec![
         tool_def(
             "helmor_data_info",
-            "Show Helmor data directory, database path, and mode",
+            "Show Vexwing data directory, database path, and mode",
             add_response_options(json!({ "type": "object", "properties": {}, "required": [] })),
         ),
         tool_def(

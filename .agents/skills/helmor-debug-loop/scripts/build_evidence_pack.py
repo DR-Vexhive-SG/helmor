@@ -50,7 +50,7 @@ def render_artifact(label: str, path: Path, max_lines: int) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, help="Markdown output path.")
-    parser.add_argument("--title", default="Helmor Debug Evidence")
+    parser.add_argument("--title", default="Vexwing Debug Evidence")
     parser.add_argument("--status", default="inconclusive")
     parser.add_argument("--summary", default="")
     parser.add_argument(

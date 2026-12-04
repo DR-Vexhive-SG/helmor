@@ -1,6 +1,6 @@
 import { useReducer } from "react";
 
-import type { ExistingHelmorRepo } from "@/lib/api";
+import type { ExistingVexwingRepo } from "@/lib/api";
 
 /**
  * Feedback dialog state machine. Three meaningful steps:
@@ -31,7 +31,7 @@ export type FeedbackStep =
 			kind: "prompt";
 			input: string;
 			draftPrompt: string;
-			existing: ExistingHelmorRepo | null;
+			existing: ExistingVexwingRepo | null;
 			repoId: string | null;
 	  };
 
@@ -39,7 +39,7 @@ export type FeedbackAction =
 	| { type: "set-input"; input: string }
 	| {
 			type: "start-quick-fix";
-			existing: ExistingHelmorRepo | null;
+			existing: ExistingVexwingRepo | null;
 	  }
 	| { type: "clone-phase"; phase: "forking" | "picking" | "cloning" | "idle" }
 	| { type: "clone-fork-succeeded"; cloneUrl: string }

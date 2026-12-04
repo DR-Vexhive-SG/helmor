@@ -3,7 +3,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import type { ComponentProps } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { createHelmorQueryClient, helmorQueryKeys } from "@/lib/query-client";
+import { createVexwingQueryClient, helmorQueryKeys } from "@/lib/query-client";
 import { DEFAULT_SETTINGS, SettingsContext } from "@/lib/settings";
 
 const apiMockState = vi.hoisted(() => ({
@@ -297,7 +297,7 @@ describe("WorkspaceComposerContainer", () => {
 	});
 
 	it("does not remount the composer when switching displayed sessions", () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
@@ -361,7 +361,7 @@ describe("WorkspaceComposerContainer", () => {
 	});
 
 	it("uses the context-key model selection before a workspace exists", () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		const handleSelectModel = vi.fn();
 		queryClient.setQueryData(
 			helmorQueryKeys.agentModelSections,
@@ -413,7 +413,7 @@ describe("WorkspaceComposerContainer", () => {
 	});
 
 	it("uses context-key effort/plan/fast selections before a workspace exists", () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		const handleSelectEffort = vi.fn();
 		const handleChangePermissionMode = vi.fn();
 		const handleChangeFastMode = vi.fn();
@@ -475,7 +475,7 @@ describe("WorkspaceComposerContainer", () => {
 	});
 
 	it("forwards the start submit mode into the composer payload", () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		const handleSubmit = vi.fn();
 		queryClient.setQueryData(
 			helmorQueryKeys.agentModelSections,
@@ -529,7 +529,7 @@ describe("WorkspaceComposerContainer", () => {
 	});
 
 	it("persists the selected start submit mode in settings", () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		const updateSettings = vi.fn();
 		queryClient.setQueryData(
 			helmorQueryKeys.agentModelSections,
@@ -597,7 +597,7 @@ describe("WorkspaceComposerContainer", () => {
 	});
 
 	it("persists the start composer's terminal toggle in settings", () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		const updateSettings = vi.fn();
 		queryClient.setQueryData(
 			helmorQueryKeys.agentModelSections,
@@ -659,7 +659,7 @@ describe("WorkspaceComposerContainer", () => {
 	});
 
 	it("hides the terminal toggle on chat surfaces (no repo to spawn the PTY in)", () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
@@ -736,7 +736,7 @@ describe("WorkspaceComposerContainer", () => {
 	});
 
 	it("hides the terminal toggle for custom (BYOK) Claude models", () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		// Same official Claude option plus a custom (BYOK) one carrying a
 		// providerKey — the terminal CLI can't carry its base URL / auth.
 		const sections = [
@@ -820,7 +820,7 @@ describe("WorkspaceComposerContainer", () => {
 	});
 
 	it("auto-submits queued CLI prompts using the model + permission_mode pinned on the session row", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
@@ -889,7 +889,7 @@ describe("WorkspaceComposerContainer", () => {
 	});
 
 	it("loads slash commands when the composer mounts", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
@@ -939,7 +939,7 @@ describe("WorkspaceComposerContainer", () => {
 	});
 
 	it("uses the default fast mode setting for new sessions", () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
@@ -1019,7 +1019,7 @@ describe("WorkspaceComposerContainer", () => {
 	// window the editor + toolbar stay fully live and only the send action
 	// is blocked, so users can type-ahead without a visible 60% dim.
 	const renderContainerForState = (workspaceState: string) => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
@@ -1086,7 +1086,7 @@ describe("WorkspaceComposerContainer", () => {
 	});
 
 	it("renders queued follow-ups docked in flow directly above the composer", () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.agentModelSections,
 			MODEL_SECTIONS,
@@ -1176,7 +1176,7 @@ describe("WorkspaceComposerContainer", () => {
 			// so the background refetch (`staleTime: 0`) doesn't overwrite
 			// the seeded value with the default setup.ts mock.
 			apiMockState.listWorkspaceLinkedDirectories.mockResolvedValue(linked);
-			const queryClient = createHelmorQueryClient();
+			const queryClient = createVexwingQueryClient();
 			queryClient.setQueryData(
 				helmorQueryKeys.agentModelSections,
 				MODEL_SECTIONS,
@@ -1255,7 +1255,7 @@ describe("WorkspaceComposerContainer", () => {
 
 		it("suppresses the SDK-reported /compact command for Claude sessions", async () => {
 			// claude-code lists /compact among its slash commands, but the Agent
-			// SDK has no programmatic compaction path, so Helmor hides it for
+			// SDK has no programmatic compaction path, so Vexwing hides it for
 			// Claude (Codex/OpenCode keep their built-in /compact).
 			apiMockState.listSlashCommands.mockResolvedValue({
 				commands: [
@@ -1290,7 +1290,7 @@ describe("WorkspaceComposerContainer", () => {
 
 		it("suppresses the SDK-reported /clear command (no-op for every provider)", async () => {
 			// claude-code lists /clear, but sent through the SDK it never clears
-			// context (the next turn resumes the same session), so Helmor hides it.
+			// context (the next turn resumes the same session), so Vexwing hides it.
 			apiMockState.listSlashCommands.mockResolvedValue({
 				commands: [
 					{
@@ -1449,9 +1449,9 @@ describe("WorkspaceComposerContainer", () => {
 		}: {
 			seedCapabilities?: boolean;
 		} = {}): {
-			queryClient: ReturnType<typeof createHelmorQueryClient>;
+			queryClient: ReturnType<typeof createVexwingQueryClient>;
 		} {
-			const queryClient = createHelmorQueryClient();
+			const queryClient = createVexwingQueryClient();
 			queryClient.setQueryData(
 				helmorQueryKeys.agentModelSections,
 				MODEL_SECTIONS,
@@ -1495,7 +1495,7 @@ describe("WorkspaceComposerContainer", () => {
 		>["onSubmit"];
 
 		function renderCodexComposer(
-			queryClient: ReturnType<typeof createHelmorQueryClient>,
+			queryClient: ReturnType<typeof createVexwingQueryClient>,
 			onSubmit: ContainerOnSubmit,
 		) {
 			render(

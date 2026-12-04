@@ -1,4 +1,4 @@
-//! Clap argument definitions for every installed Helmor CLI subcommand.
+//! Clap argument definitions for every installed Vexwing CLI subcommand.
 //!
 //! Split out from `mod.rs` so dispatch logic and argument schema evolve
 //! independently — adding a new flag only touches this file plus the
@@ -11,13 +11,13 @@
 //! `EXAMPLES:` section underneath the standard `--help` output. These
 //! blocks are the single source of truth for "how do I use this
 //! command in practice" — both human users and AI agents working
-//! inside Helmor are pointed at them by the system prompt instead of
+//! inside Vexwing are pointed at them by the system prompt instead of
 //! getting a command cheat-sheet baked into every turn's preamble.
 //!
 //! Command strings in the examples use the literal name `helmor`.
 //! That's the right copy for release users (the binary on their PATH
 //! IS `helmor`). Dev users invoke the CLI through an absolute path
-//! handed to them by Helmor's system prompt, and the prompt's trust
+//! handed to them by Vexwing's system prompt, and the prompt's trust
 //! signal already tells the agent to call its path verbatim — so we
 //! intentionally don't try to runtime-rewrite `helmor` to the dev
 //! binary name inside these strings.
@@ -116,8 +116,8 @@ const EXAMPLES_SEND: &str =
 #[command(
     name = "helmor",
     version,
-    about = "Helmor workspace, session, and agent CLI",
-    long_about = "Remote-control Helmor from the terminal. Works against the same SQLite \
+    about = "Vexwing workspace, session, and agent CLI",
+    long_about = "Remote-control Vexwing from the terminal. Works against the same SQLite \
                   database the desktop app uses — run commands even while the app is \
                   running."
 )]
@@ -192,9 +192,9 @@ pub enum Commands {
         #[arg(value_enum)]
         shell: CompletionShell,
     },
-    /// Report whether the current Helmor CLI entrypoint is installed to PATH and which data mode it uses.
+    /// Report whether the current Vexwing CLI entrypoint is installed to PATH and which data mode it uses.
     CliStatus,
-    /// Ask a running Helmor app to quit (noop when it isn't running).
+    /// Ask a running Vexwing app to quit (noop when it isn't running).
     Quit,
     /// Run as an MCP (Model Context Protocol) server over stdio.
     Mcp,
@@ -259,7 +259,7 @@ pub enum RepoAction {
         #[arg(name = "ref")]
         repo_ref: String,
     },
-    /// Change the default branch saved in the Helmor DB.
+    /// Change the default branch saved in the Vexwing DB.
     DefaultBranch {
         #[arg(name = "ref")]
         repo_ref: String,

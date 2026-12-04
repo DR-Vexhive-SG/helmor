@@ -35,7 +35,7 @@ export function AppUpdateButton({ status, className }: AppUpdateButtonProps) {
 					type="button"
 					variant="default"
 					size="xs"
-					aria-label={f("miscUpdateHelmorToVersion", {
+					aria-label={f("miscUpdateVexwingToVersion", {
 						version: update.version,
 					})}
 					className={cn(

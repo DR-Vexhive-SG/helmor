@@ -157,7 +157,7 @@ fn select_send_model(
     })
 }
 
-/// Send a prompt to an AI agent. When the Helmor desktop app is running,
+/// Send a prompt to an AI agent. When the Vexwing desktop app is running,
 /// the message is queued as a pending CLI send so the app's shared sidecar
 /// handles it — this gives the frontend live streaming updates. When the
 /// app is not running, falls back to creating an independent sidecar.
@@ -329,7 +329,7 @@ pub fn send_message(
             crate::agents::lookup_workspace_linked_directories(Some(&session_id));
     }
 
-    // Prepend the same Helmor `<helmor_context>` preamble the in-app
+    // Prepend the same Vexwing `<helmor_context>` preamble the in-app
     // streaming path uses, so a CLI-launched agent self-locates and
     // sees the chat-vs-workspace framing. Persisted user message
     // (further down) still stores `params.prompt` only, matching the
@@ -709,7 +709,7 @@ pub fn drain_pending_cli_sends() -> Result<Vec<PendingCliSend>> {
     Ok(row.into_iter().collect())
 }
 
-/// Check if the Helmor App is running by testing the MCP bridge port.
+/// Check if the Vexwing App is running by testing the MCP bridge port.
 pub fn is_app_running() -> bool {
     crate::ui_sync::is_listener_running()
 }

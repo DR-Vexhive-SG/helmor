@@ -1,4 +1,4 @@
-/** SessionManager backed by @cursor/sdk. One Agent per Helmor session;
+/** SessionManager backed by @cursor/sdk. One Agent per Vexwing session;
  * stream events forwarded with `type` namespaced as `cursor/<original>`
  * so Rust dispatch doesn't collide with claude/codex event types. */
 
@@ -150,7 +150,7 @@ export class CursorCore {
 			const modelId = params.model ?? "composer-2";
 			const cwd = params.cwd ?? process.cwd();
 			// Cursor MCP servers (~/.cursor/mcp.json + project) aren't auto-loaded
-			// by the SDK without `settingSources`; inject them explicitly so Helmor
+			// by the SDK without `settingSources`; inject them explicitly so Vexwing
 			// agents get the same MCP tools as the Cursor IDE/CLI.
 			const mcpServers = loadCursorMcpServers(params.sourceRepoPath);
 			if (mcpServers) {

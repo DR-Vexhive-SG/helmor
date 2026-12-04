@@ -137,7 +137,7 @@ export function MobileCompanionPanel() {
 		<SettingsGroup>
 			<SettingsRow
 				title="mobileCompanion"
-				description="driveHelmorFromPhoneSBrowser"
+				description="driveVexwingFromPhoneSBrowser"
 			>
 				<div className="flex items-center gap-2">
 					{enableMutation.isPending ? (
@@ -172,7 +172,7 @@ export function MobileCompanionPanel() {
 							stableHost
 								? "phoneConnectsFixedAddressSurvivesDesktop"
 								: signedIn
-									? "allocatePermanentRemoteHelmorAiAddress"
+									? "allocatePermanentRemoteVexwingAiAddress"
 									: "quickLinkChangesWhenRestartSign"
 						}
 					>

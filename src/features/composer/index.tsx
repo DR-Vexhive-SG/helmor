@@ -204,7 +204,7 @@ type WorkspaceComposerProps = {
 	 *  When false (the default), the ring auto-reveals only after usage
 	 *  crosses the threshold defined inside the ring component. */
 	alwaysShowContextUsage?: boolean;
-	/** Helmor session id for the context-usage ring. */
+	/** Vexwing session id for the context-usage ring. */
 	sessionId?: string | null;
 	/** Provider's own session id (Claude Code UUID). Threaded into the
 	 *  context-usage ring for its hover-triggered live fetch. */

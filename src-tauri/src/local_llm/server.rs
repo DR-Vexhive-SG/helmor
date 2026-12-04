@@ -275,7 +275,7 @@ fn write_pid_file(path: &Path, pid: u32) {
     }
 }
 
-/// Reap an orphan llama-server left behind by a prior Helmor process
+/// Reap an orphan llama-server left behind by a prior Vexwing process
 /// that was force-quit / crashed / hot-reloaded without running `Drop`.
 /// Called from the app setup hook before the auto-start, so we never
 /// spawn alongside a stale one. Verifies the pid is still ours by

@@ -1,6 +1,6 @@
-# Helmor CLI & MCP Server
+# Vexwing CLI & MCP Server
 
-Helmor ships a companion CLI inside the desktop app bundle. Release builds
+Vexwing ships a companion CLI inside the desktop app bundle. Release builds
 install `helmor`; debug builds install `helmor-dev`. The terminal entrypoint
 always points at the currently installed desktop app so CLI and desktop
 versions stay aligned.
@@ -14,8 +14,8 @@ This installs a managed launcher to the app bundle's `helmor-cli`:
 
 - macOS release: `/usr/local/bin/helmor`
 - macOS debug: `/usr/local/bin/helmor-dev`
-- Windows release: `%LOCALAPPDATA%\Helmor\bin\helmor.cmd`
-- Windows debug: `%LOCALAPPDATA%\Helmor\bin\helmor-dev.cmd`
+- Windows release: `%LOCALAPPDATA%\Vexwing\bin\helmor.cmd`
+- Windows debug: `%LOCALAPPDATA%\Vexwing\bin\helmor-dev.cmd`
 
 On Windows, open a new terminal after installing so the updated user `PATH` is visible.
 
@@ -78,11 +78,11 @@ Run `helmor mcp` (or `helmor-dev mcp` in debug) to start a stdio MCP server impl
 
 ## Agent Commands
 
-Helmor agents understand special commands you can send through `helmor send` or directly in the UI:
+Vexwing agents understand special commands you can send through `helmor send` or directly in the UI:
 
 ### Stacked PR Workflow
 
-Helmor supports building a large change as a **stack of small, dependent PRs** — one workspace = one branch = one PR, linked by `parentWorkspaceId`. Each PR builds on the one below instead of all branching from `main`, keeping every PR small and reviewable while you keep moving.
+Vexwing supports building a large change as a **stack of small, dependent PRs** — one workspace = one branch = one PR, linked by `parentWorkspaceId`. Each PR builds on the one below instead of all branching from `main`, keeping every PR small and reviewable while you keep moving.
 
 The agent provides three commands for stacked PR workflows:
 
@@ -168,7 +168,7 @@ macOS: edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
 
 Windows: edit Claude Desktop's `claude_desktop_config.json` and use either `helmor`
 after restarting Claude Desktop, or the absolute `helmor.cmd` path under
-`%LOCALAPPDATA%\Helmor\bin`.
+`%LOCALAPPDATA%\Vexwing\bin`.
 
 Restart Claude Desktop after changing the config.
 
@@ -188,7 +188,7 @@ macOS: edit `~/.cursor/mcp.json`:
 ```
 
 Windows: use `helmor` after restarting Cursor, or the absolute `helmor.cmd`
-path under `%LOCALAPPDATA%\Helmor\bin`.
+path under `%LOCALAPPDATA%\Vexwing\bin`.
 
 ### Dev Mode
 

@@ -4,7 +4,7 @@ Some changes are too big for one PR but too interdependent for parallel
 workspaces. Stacking solves this: a chain of workspaces where each builds on
 the previous one, reviewed and merged as a sequence of small PRs.
 
-## How a stack works in Helmor
+## How a stack works in Vexwing
 
 When you create a **stacked workspace** from an existing workspace:
 
@@ -34,7 +34,7 @@ dependency chain.
   the parent).
 
 - **Merge bottom-up** — merge the root PR first. As lower layers merge,
-  retarget and sync the remaining children; Helmor keeps each child's PR
+  retarget and sync the remaining children; Vexwing keeps each child's PR
   pointed at its parent's branch and updates targets when a stack is
   restored or rearranged.
 

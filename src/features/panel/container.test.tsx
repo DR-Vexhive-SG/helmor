@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { useEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createHelmorQueryClient, helmorQueryKeys } from "@/lib/query-client";
+import { createVexwingQueryClient, helmorQueryKeys } from "@/lib/query-client";
 import { DEFAULT_SETTINGS, SettingsContext } from "@/lib/settings";
 import { renderWithProviders } from "@/test/render-with-providers";
 
@@ -279,7 +279,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	});
 
 	it("shows a cold session loader for the first open of an uncached session", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1"),
@@ -316,7 +316,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	});
 
 	it("renders cached session data immediately when revisiting a previously opened session", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1"),
@@ -364,7 +364,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 		// incoming workspace (with its own session guess) while the paint
 		// track still shows the old one. The old pane must stay mounted —
 		// the incoming session intent belongs to a different workspace.
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1"),
@@ -396,7 +396,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	});
 
 	it("derives the new-session tab provider from the default model setting", () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(helmorQueryKeys.agentModelSections, [
 			{
 				id: "claude",
@@ -508,7 +508,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	// resolves), but the container-level contract stays load-bearing for
 	// races/direct writes.
 	it("falls back to loading when revisiting a session after query cache eviction", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		const workspace1Sessions = createWorkspaceSessions("workspace-1", [
 			"session-1",
 			"session-2",
@@ -622,7 +622,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	});
 
 	it("renders only the active session pane when switching between sessions", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1", "session-2"),
@@ -677,7 +677,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	});
 
 	it("shows an empty session immediately without a prepare phase", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1", "session-2"),
@@ -727,7 +727,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	});
 
 	it("renders sessions in query order", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1", "idle"),
@@ -778,7 +778,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	});
 
 	it("uses the first visible session as the default displayed thread", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		const onResolveDisplayedSession = vi.fn();
 		const workspaceDetail = createWorkspaceDetail("workspace-1", null);
 		const workspaceSessions = [
@@ -830,7 +830,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	});
 
 	it("auto-creates a session when the selected workspace has none", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		let created = false;
 		const onResolveDisplayedSession = vi.fn();
 
@@ -904,7 +904,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	});
 
 	it("does not auto-create a duplicate session for a newly created workspace", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		const detailDeferred =
 			createDeferred<ReturnType<typeof createWorkspaceDetail>>();
 		const sessionsDeferred =
@@ -984,7 +984,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	});
 
 	it("does not auto-create when workspace detail already reports a session", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 
 		apiMocks.createSession.mockResolvedValue({
 			sessionId: "session-duplicate",
@@ -1024,7 +1024,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 		// The thread messages query's staleTime: Infinity (event-driven
 		// invalidation) keeps the seeded empty array fresh, so no backend
 		// fetch fires while Phase 2 is still materializing the worktree.
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		const workspaceId = crypto.randomUUID();
 		const sessionId = crypto.randomUUID();
 
@@ -1066,7 +1066,7 @@ describe("WorkspacePanelContainer loading semantics", () => {
 	});
 
 	it("renders plan-review messages from DB as read-only cards", async () => {
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setQueryData(
 			helmorQueryKeys.workspaceDetail("workspace-1"),
 			createWorkspaceDetail("workspace-1"),

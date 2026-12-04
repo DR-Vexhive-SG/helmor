@@ -29,7 +29,7 @@ function showDownloadedUpdateToast(
 ) {
 	toast(translateSource("miscUpdateReadyToInstall"), {
 		id: toastIdForUpdate(status) ?? undefined,
-		description: formatSource("miscHelmorVersionHasBeenDownloaded", {
+		description: formatSource("miscVexwingVersionHasBeenDownloaded", {
 			version: status.update.version,
 		}),
 		action: createElement(

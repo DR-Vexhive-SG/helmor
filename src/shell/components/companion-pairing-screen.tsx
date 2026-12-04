@@ -1,4 +1,4 @@
-import { HelmorLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
 import { I18nText } from "@/lib/i18n";
 
 /**
@@ -12,19 +12,19 @@ export function CompanionPairingScreen() {
 	return (
 		<div className="fixed inset-0 z-[9998] flex items-center justify-center bg-background p-6">
 			<div className="flex w-full max-w-sm flex-col items-center gap-6 text-center">
-				<HelmorLogoAnimated size={56} className="opacity-90" />
+				<VexwingLogoAnimated size={56} className="opacity-90" />
 				<div className="flex flex-col gap-2">
 					<h1 className="font-semibold text-foreground text-heading">
 						<I18nText source="pairBrowser" />
 					</h1>
 					<p className="text-muted-foreground text-body">
-						<I18nText source="browserIsnTConnectedHelmorDesktop" />
+						<I18nText source="browserIsnTConnectedVexwingDesktop" />
 					</p>
 				</div>
 				<ol className="flex w-full flex-col gap-3 text-left text-muted-foreground text-body">
 					<li>
 						<span className="font-medium text-foreground">1.</span>{" "}
-						<I18nText source="computerRunningHelmorOpen" />{" "}
+						<I18nText source="computerRunningVexwingOpen" />{" "}
 						<span className="font-medium text-foreground">
 							<I18nText source="settingsMobileCompanion" />
 						</span>

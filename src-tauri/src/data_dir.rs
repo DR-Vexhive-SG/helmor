@@ -1,4 +1,4 @@
-//! Resolves the Helmor data directory based on build profile and environment.
+//! Resolves the Vexwing data directory based on build profile and environment.
 //!
 //! - Debug builds: `~/helmor-dev/`
 //! - Release builds: `~/helmor/`
@@ -17,7 +17,7 @@ pub static TEST_ENV_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 /// Name of the database file inside the data directory.
 const DB_FILENAME: &str = "helmor.db";
 
-/// Default top-level directory name for Helmor app data.
+/// Default top-level directory name for Vexwing app data.
 const fn default_data_dir_name() -> &'static str {
     if cfg!(debug_assertions) {
         "helmor-dev"
@@ -31,8 +31,9 @@ pub fn data_dir() -> Result<PathBuf> {
     let dir = resolve_data_dir()?;
 
     if !dir.exists() {
-        fs::create_dir_all(&dir)
-            .with_context(|| format!("Failed to create Helmor data directory {}", dir.display()))?;
+        fs::create_dir_all(&dir).with_context(|| {
+            format!("Failed to create Vexwing data directory {}", dir.display())
+        })?;
     }
 
     Ok(dir)
@@ -125,7 +126,7 @@ pub fn query_cache_dir() -> Result<PathBuf> {
     cache_dir("query")
 }
 
-/// Returns the directory where Helmor-managed GGUF model files live.
+/// Returns the directory where Vexwing-managed GGUF model files live.
 ///
 /// Deliberately kept separate from `~/.cache/huggingface/hub/` — we
 /// don't share that cache with other local-LLM tools because (a) we

@@ -1498,7 +1498,7 @@ describe("ClaudeSessionManager.stopSession", () => {
 
 		manager.resolveUserInput("elicitation-1", {
 			action: "submit",
-			content: { name: "Helmor" },
+			content: { name: "Vexwing" },
 		});
 
 		await sendPromise;
@@ -1512,7 +1512,7 @@ describe("ClaudeSessionManager.stopSession", () => {
 				content: [
 					{
 						type: "text",
-						text: '{"action":"accept","content":{"name":"Helmor"}}',
+						text: '{"action":"accept","content":{"name":"Vexwing"}}',
 					},
 				],
 			},

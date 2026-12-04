@@ -3,7 +3,7 @@
 //! WKWebView (which Tauri uses for the webview) intercepts the
 //! `NSSystemDefined` events macOS posts when the user presses the
 //! transport keys on an Apple keyboard or Touch Bar (play/pause,
-//! next, previous, fast, rewind). Helmor doesn't handle them, so the
+//! next, previous, fast, rewind). Vexwing doesn't handle them, so the
 //! responder chain falls through to the default no-op which emits
 //! the "pop" NSBeep — and Spotify / Apple Music never see the press.
 //!
@@ -16,7 +16,7 @@
 //!
 //! We deliberately ignore mute / volume up / volume down — those
 //! have direct system behaviour and are not reported as being
-//! swallowed by Helmor. Re-introduce them only after verifying the
+//! swallowed by Vexwing. Re-introduce them only after verifying the
 //! same beep.
 
 use std::ptr;

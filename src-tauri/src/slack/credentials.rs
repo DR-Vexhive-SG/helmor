@@ -12,7 +12,7 @@
 //! One entry per Slack workspace, keyed by `team_id`. The token
 //! (`xoxc-…`) and the `d` cookie value (`xoxd-…`) travel as a single
 //! JSON blob so we never write half of a pair. The service identifier
-//! groups every Helmor Slack credential under one umbrella in
+//! groups every Vexwing Slack credential under one umbrella in
 //! Keychain Access so users can audit / revoke at a glance.
 
 use anyhow::{bail, Context, Result};

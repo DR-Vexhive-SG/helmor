@@ -1,5 +1,5 @@
 /**
- * Helmor Sidecar — Agent SDK bridge.
+ * Vexwing Sidecar — Agent SDK bridge.
  *
  * Bridges the Claude Agent SDK and Codex SDK behind a unified
  * stdin/stdout JSON Lines protocol. Requests come in via stdin, responses

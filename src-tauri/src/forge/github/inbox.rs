@@ -1817,10 +1817,10 @@ mod tests {
     fn exact_reference_repo_scope_is_case_insensitive() {
         assert!(!repo_filters_exact_reference(
             Some("dohooo/helmor"),
-            "Dohooo/Helmor",
+            "Dohooo/Vexwing",
         ));
         assert!(!repo_filters_exact_reference(
-            Some("Dohooo/Helmor"),
+            Some("Dohooo/Vexwing"),
             "dohooo/helmor",
         ));
         assert!(repo_filters_exact_reference(

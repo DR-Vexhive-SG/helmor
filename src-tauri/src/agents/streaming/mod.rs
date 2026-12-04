@@ -114,7 +114,7 @@ pub(super) fn stream_via_sidecar(
         .clone()
         .unwrap_or_else(|| Uuid::new_v4().to_string());
 
-    // Build Helmor's "you are inside Helmor" system-prompt preamble.
+    // Build Vexwing's "you are inside Vexwing" system-prompt preamble.
     // Pulled from the same `session_row` we already read so we don't
     // borrow the read pool again on the hot path. Re-rendered every
     // turn so even mid-conversation orchestration asks ("spawn me 3
@@ -1565,10 +1565,10 @@ fn build_exit_plan_review_message(
     }
 }
 
-/// Build the Helmor system-prompt prefix that gets prepended to the
+/// Build the Vexwing system-prompt prefix that gets prepended to the
 /// agent's wire payload. Returns `None` when we can't resolve enough
 /// context (missing workspace id, or the workspace row is gone) —
-/// callers fall through to "no Helmor prefix this turn" rather than
+/// callers fall through to "no Vexwing prefix this turn" rather than
 /// blocking the send.
 ///
 /// Exposed `pub(crate)` so both the in-app streaming path and the
@@ -1584,14 +1584,14 @@ pub(crate) fn build_helmor_system_prompt_for_workspace(
     working_directory: &std::path::Path,
 ) -> Option<String> {
     use crate::agents::system_prompt::{
-        build_helmor_chat_prompt, build_helmor_system_prompt, HelmorChatPromptContext,
-        HelmorSystemPromptContext,
+        build_helmor_chat_prompt, build_helmor_system_prompt, VexwingChatPromptContext,
+        VexwingSystemPromptContext,
     };
 
     let workspace_id = workspace_id?;
 
     // Skip the preamble entirely when we can't resolve the workspace
-    // row. The agent gets no Helmor framing this turn rather than a
+    // row. The agent gets no Vexwing framing this turn rather than a
     // degraded one with a UUID-as-workspace-label and a misleading
     // "target branch not configured" nag — matches the function's
     // doc-comment contract ("Returns `None` when ... no workspace row
@@ -1605,7 +1605,7 @@ pub(crate) fn build_helmor_system_prompt_for_workspace(
     // canonical `helmor` symlink on PATH; on dev it's the absolute
     // path of THIS process's sibling `helmor-cli`. The dev branch
     // deliberately avoids the bare `helmor-dev` name because under
-    // Helmor's worktree-based dev workflow every worktree compiles
+    // Vexwing's worktree-based dev workflow every worktree compiles
     // its own CLI binary, and a global `/usr/local/bin/helmor-dev`
     // symlink (if it exists) can only target one of them — the other
     // dev instances' agents would silently talk to the wrong build.
@@ -1620,7 +1620,7 @@ pub(crate) fn build_helmor_system_prompt_for_workspace(
     // a non-git directory). Route them through the smaller chat-only
     // template instead.
     if record.mode.is_chat() {
-        return Some(build_helmor_chat_prompt(&HelmorChatPromptContext {
+        return Some(build_helmor_chat_prompt(&VexwingChatPromptContext {
             cli_command_name,
         }));
     }
@@ -1658,7 +1658,7 @@ pub(crate) fn build_helmor_system_prompt_for_workspace(
             })
         });
 
-    let ctx = HelmorSystemPromptContext {
+    let ctx = VexwingSystemPromptContext {
         workspace_label,
         workspace_root_path: working_directory.display().to_string(),
         target_branch,

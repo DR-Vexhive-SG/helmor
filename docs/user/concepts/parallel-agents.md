@@ -1,6 +1,6 @@
 # Parallel agents
 
-Helmor's whole premise: agents are fast, you are the bottleneck. The fix is
+Vexwing's whole premise: agents are fast, you are the bottleneck. The fix is
 not a faster agent — it's running several and getting good at switching.
 
 ## The rhythm

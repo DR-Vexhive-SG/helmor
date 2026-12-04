@@ -5,15 +5,15 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
-import type { ExistingHelmorRepo } from "@/lib/api";
+import type { ExistingVexwingRepo } from "@/lib/api";
 import { I18nText, useI18n } from "@/lib/i18n";
 
 import { HELMOR_UPSTREAM_SLUG } from "./constants";
 
 type StepInputProps = {
 	input: string;
-	existing: ExistingHelmorRepo | null;
-	/** False until `findExistingHelmorRepo` has resolved. Gates Quick fix
+	existing: ExistingVexwingRepo | null;
+	/** False until `findExistingVexwingRepo` has resolved. Gates Quick fix
 	 *  so a fast user can't bypass the "reuse local repo" optimization. */
 	existingLoaded: boolean;
 	githubConnected: boolean;
@@ -74,7 +74,7 @@ export function StepInput({
 						<I18nText source="sendFeedback2" />
 					</>
 				) : existing && !confirming ? (
-					<I18nText source="willReuseLocalHelmorRepo" />
+					<I18nText source="willReuseLocalVexwingRepo" />
 				) : null}
 			</div>
 			<div className="mt-1 flex items-center justify-between gap-3">
@@ -124,7 +124,7 @@ export function StepInput({
 									</Button>
 								</TooltipTrigger>
 								<TooltipContent side="top" sideOffset={6}>
-									<I18nText source="contributeHelmorSuperEasy" />
+									<I18nText source="contributeVexwingSuperEasy" />
 								</TooltipContent>
 							</Tooltip>
 						</>

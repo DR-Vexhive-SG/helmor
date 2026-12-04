@@ -8,7 +8,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ThreadMessageLike } from "@/lib/api";
-import { createHelmorQueryClient } from "@/lib/query-client";
+import { createVexwingQueryClient } from "@/lib/query-client";
 import {
 	ActiveThreadViewport,
 	type PresentedSessionPane,
@@ -64,7 +64,7 @@ describe("ActiveThreadViewport", () => {
 		};
 
 		render(
-			<QueryClientProvider client={createHelmorQueryClient()}>
+			<QueryClientProvider client={createVexwingQueryClient()}>
 				<ActiveThreadViewport hasSession pane={pane} />
 			</QueryClientProvider>,
 		);
@@ -158,7 +158,7 @@ function assertSmallBottomTail(mounted: number[]) {
 }
 
 function renderPane(pane: PresentedSessionPane) {
-	const queryClient = createHelmorQueryClient();
+	const queryClient = createVexwingQueryClient();
 	const rendered = render(
 		<QueryClientProvider client={queryClient}>
 			<ActiveThreadViewport hasSession pane={pane} />

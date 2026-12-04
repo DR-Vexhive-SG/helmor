@@ -23,7 +23,7 @@ use crate::models::db;
 /// First port handed out to the first workspace that asks. Chosen high
 /// enough to clear common dev-server defaults (3000/5173/8080/etc.) so
 /// `HELMOR_PORT` is unlikely to collide with whatever the user is also
-/// running outside Helmor.
+/// running outside Vexwing.
 pub const DEFAULT_PORT_BASE: u16 = 55_100;
 
 /// Default size of a workspace's port block. Matches the

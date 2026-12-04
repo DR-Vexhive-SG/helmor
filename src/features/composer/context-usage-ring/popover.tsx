@@ -1,4 +1,4 @@
-import { HelmorThinkingIndicator } from "@/components/helmor-thinking-indicator";
+import { VexwingThinkingIndicator } from "@/components/helmor-thinking-indicator";
 import { I18nText } from "@/lib/i18n";
 import type { DisplayResolution } from "./parse";
 import {
@@ -56,7 +56,7 @@ export function ContextUsagePopoverContent({
 
 			{richLoading && !showCategories ? (
 				<div className="flex items-center gap-2 text-mini text-muted-foreground">
-					<HelmorThinkingIndicator size={12} />
+					<VexwingThinkingIndicator size={12} />
 					<span>
 						<I18nText source="loadingContextDetails" />
 					</span>

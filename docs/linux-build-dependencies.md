@@ -1,8 +1,8 @@
 # Linux build dependencies
 
 The `.github/workflows/publish.yml` Linux job builds on `ubuntu-24.04` and
-uploads `Helmor-<version>-x86_64.AppImage`, `Helmor_<version>_amd64.deb` and
-`Helmor-<version>-1.x86_64.rpm` plus `SHA256SUMS-linux-x86_64.txt`.
+uploads `Vexwing-<version>-x86_64.AppImage`, `Vexwing_<version>_amd64.deb` and
+`Vexwing-<version>-1.x86_64.rpm` plus `SHA256SUMS-linux-x86_64.txt`.
 
 ## What CI installs (Ubuntu 24.04)
 
@@ -15,7 +15,7 @@ sudo apt-get install -y --no-install-recommends \
 ```
 
 That is deliberately smaller than Tauri's full Ubuntu prerequisite list:
-`libwebkit2gtk-4.1-dev` already pulls `libsoup-3.0-dev`; Helmor's `tauri`
+`libwebkit2gtk-4.1-dev` already pulls `libsoup-3.0-dev`; Vexwing's `tauri`
 crate has no `tray-icon` feature, so `libayatana-appindicator3-dev` is never
 linked; no Rust crate in the tree uses OpenSSL (`openssl-sys` is not in
 `Cargo.lock`), so `libssl-dev` is not needed; and `file`, `curl` and `wget`
@@ -37,7 +37,7 @@ implementation differs.
 |---|---|---|---|
 | `webkit2gtk4.1-devel` | `libwebkit2gtk-4.1-dev` | `webkit2gtk-4.1` | Fedora keeps the `4.1` in the package name; pulling it also installs `javascriptcoregtk4.1-devel`. |
 | `gtk3-devel` | `libgtk-3-dev` | `gtk+-3.0` | Fedora's `gtk3-devel` does **not** pull `glib2-devel` or the font/cairo headers on a minimal install. Install `glib2-devel`, `cairo-devel`, `pango-devel`, `gdk-pixbuf2-devel`, `atk-devel`, `harfbuzz-devel` and `fontconfig-devel` explicitly. |
-| `libappindicator-gtk3-devel` | `libayatana-appindicator3-dev` | `ayatana-appindicator3-0.1` | Fedora ships the original libappindicator; Ubuntu ships the Ayatana fork. Both expose the same `pkg-config` name Tauri's tray feature looks up. Helmor does not enable that feature, so the CI jobs skip both; install it only when a tray lands. |
+| `libappindicator-gtk3-devel` | `libayatana-appindicator3-dev` | `ayatana-appindicator3-0.1` | Fedora ships the original libappindicator; Ubuntu ships the Ayatana fork. Both expose the same `pkg-config` name Tauri's tray feature looks up. Vexwing does not enable that feature, so the CI jobs skip both; install it only when a tray lands. |
 | `librsvg2-devel` | `librsvg2-dev` | `librsvg-2.0` | Same library, different package split. |
 | `patchelf` | `patchelf` | — | Same name, but Fedora's AppImage tooling also needs `file` and `xz`. |
 | `openssl-devel` | `libssl-dev` | `openssl` | Same library; Fedora names the development package after the library. |
@@ -73,7 +73,7 @@ headers. On Ubuntu the same set is five `-dev` packages plus `patchelf`.
 
 ## Fedora-only notes
 
-- Fedora 44 ships **no `libcrypt.so.1`**, but Helmor's `.deb` is unaffected:
+- Fedora 44 ships **no `libcrypt.so.1`**, but Vexwing's `.deb` is unaffected:
   Tauri builds it with the Rust `ar`/`tar` crates, and the `.deb` here was
   produced on Fedora 44 without `libxcrypt-compat`. The failure only hits
   Electron's Ruby `fpm` (for example Wink), which loads `libcrypt.so.1` at

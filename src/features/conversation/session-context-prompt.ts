@@ -20,7 +20,7 @@ function escapeText(value: string): string {
 }
 
 function buildCommand(command: string): string {
-	return `the exact Helmor CLI invocation shown in <helmor_context>, followed by \`${command}\``;
+	return `the exact Vexwing CLI invocation shown in <helmor_context>, followed by \`${command}\``;
 }
 
 export function buildSessionContextPrompt(
@@ -55,7 +55,7 @@ export function buildSessionContextPrompt(
 
 	return [
 		"<helmor-session-context>",
-		"The user explicitly selected prior Helmor sessions to inject as context for this new session. Their transcripts are not included in this prompt. Before giving a substantive answer for this turn, inspect the selected sessions with the Helmor CLI; do not answer from memory, the workspace preamble, or visible session titles alone.",
+		"The user explicitly selected prior Vexwing sessions to inject as context for this new session. Their transcripts are not included in this prompt. Before giving a substantive answer for this turn, inspect the selected sessions with the Vexwing CLI; do not answer from memory, the workspace preamble, or visible session titles alone.",
 		tags,
 		"<read-strategy>",
 		"For each selected session, read the minimum bounded slices needed to answer or continue the work. Start with the tail to recover current state, completed work, blockers, and next likely step. Read the head when you need the original goal or constraints. Continue with targeted slices until you can state the prior goal, important decisions, completed work, unresolved blockers, and next concrete action. Stop once you have enough context; do not dump entire transcripts by default. If selected sessions conflict or remain unclear after targeted reads, say what you could verify and ask the user what should carry over.",

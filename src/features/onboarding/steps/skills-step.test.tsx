@@ -10,9 +10,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const apiMocks = vi.hoisted(() => ({
 	getCliStatus: vi.fn(),
-	getHelmorSkillsStatus: vi.fn(),
+	getVexwingSkillsStatus: vi.fn(),
 	installCli: vi.fn(),
-	installHelmorSkills: vi.fn(),
+	installVexwingSkills: vi.fn(),
 }));
 
 vi.mock("@/lib/api", async (importOriginal) => {
@@ -20,9 +20,9 @@ vi.mock("@/lib/api", async (importOriginal) => {
 	return {
 		...actual,
 		getCliStatus: apiMocks.getCliStatus,
-		getHelmorSkillsStatus: apiMocks.getHelmorSkillsStatus,
+		getVexwingSkillsStatus: apiMocks.getVexwingSkillsStatus,
 		installCli: apiMocks.installCli,
-		installHelmorSkills: apiMocks.installHelmorSkills,
+		installVexwingSkills: apiMocks.installVexwingSkills,
 	};
 });
 
@@ -35,19 +35,19 @@ import { SkillsStep } from "./skills-step";
 describe("SkillsStep", () => {
 	beforeEach(() => {
 		apiMocks.getCliStatus.mockReset();
-		apiMocks.getHelmorSkillsStatus.mockReset();
+		apiMocks.getVexwingSkillsStatus.mockReset();
 		apiMocks.installCli.mockReset();
-		apiMocks.installHelmorSkills.mockReset();
+		apiMocks.installVexwingSkills.mockReset();
 		// Default: skills not installed yet, default install call succeeds.
 		// Individual tests override these per scenario.
-		apiMocks.getHelmorSkillsStatus.mockResolvedValue({
+		apiMocks.getVexwingSkillsStatus.mockResolvedValue({
 			installed: false,
 			claude: false,
 			codex: false,
 			command:
 				"npx --yes skills add dohooo/helmor/.agents/skills/helmor-cli -g -s helmor-cli -y --copy -a claude-code -a codex",
 		});
-		apiMocks.installHelmorSkills.mockResolvedValue({
+		apiMocks.installVexwingSkills.mockResolvedValue({
 			installed: true,
 			claude: true,
 			codex: true,
@@ -63,14 +63,14 @@ describe("SkillsStep", () => {
 
 	// --- already-installed paths --------------------------------------
 
-	it("shows Ready and skips install when the Helmor CLI is already installed", async () => {
+	it("shows Ready and skips install when the Vexwing CLI is already installed", async () => {
 		apiMocks.getCliStatus.mockResolvedValue({
 			installed: true,
 			installPath: "/usr/local/bin/helmor-dev",
 			buildMode: "development",
 			installState: "managed",
 		});
-		apiMocks.getHelmorSkillsStatus.mockResolvedValue({
+		apiMocks.getVexwingSkillsStatus.mockResolvedValue({
 			installed: true,
 			claude: true,
 			codex: true,
@@ -79,7 +79,7 @@ describe("SkillsStep", () => {
 
 		render(<SkillsStep step="skills" onBack={vi.fn()} onNext={vi.fn()} />);
 
-		const cliItem = screen.getByRole("group", { name: "Helmor CLI" });
+		const cliItem = screen.getByRole("group", { name: "Vexwing CLI" });
 
 		await waitFor(() => {
 			expect(within(cliItem).getByText("Ready")).toBeInTheDocument();
@@ -94,7 +94,7 @@ describe("SkillsStep", () => {
 
 	// --- silent-auto-install happy paths ------------------------------
 
-	it("auto-installs the Helmor CLI on mount when missing", async () => {
+	it("auto-installs the Vexwing CLI on mount when missing", async () => {
 		apiMocks.getCliStatus.mockResolvedValue({
 			installed: false,
 			installPath: null,
@@ -110,7 +110,7 @@ describe("SkillsStep", () => {
 
 		render(<SkillsStep step="skills" onBack={vi.fn()} onNext={vi.fn()} />);
 
-		const cliItem = screen.getByRole("group", { name: "Helmor CLI" });
+		const cliItem = screen.getByRole("group", { name: "Vexwing CLI" });
 
 		// Install fires WITHOUT any click — the auto-install effect
 		// kicks in once the status probe resolves.
@@ -125,7 +125,7 @@ describe("SkillsStep", () => {
 		).not.toBeInTheDocument();
 	});
 
-	it("auto-installs Helmor Skills on mount when missing", async () => {
+	it("auto-installs Vexwing Skills on mount when missing", async () => {
 		apiMocks.getCliStatus.mockResolvedValue({
 			installed: true,
 			installPath: "/usr/local/bin/helmor-dev",
@@ -136,11 +136,11 @@ describe("SkillsStep", () => {
 		render(<SkillsStep step="skills" onBack={vi.fn()} onNext={vi.fn()} />);
 
 		const skillsItem = screen.getByRole("group", {
-			name: "Helmor Skills (Beta)",
+			name: "Vexwing Skills (Beta)",
 		});
 
 		await waitFor(() => {
-			expect(apiMocks.installHelmorSkills).toHaveBeenCalledTimes(1);
+			expect(apiMocks.installVexwingSkills).toHaveBeenCalledTimes(1);
 		});
 		await waitFor(() => {
 			expect(within(skillsItem).getByText("Ready")).toBeInTheDocument();
@@ -158,9 +158,9 @@ describe("SkillsStep", () => {
 			installState: "managed",
 		});
 		// First call fails; the retry call succeeds.
-		apiMocks.installHelmorSkills
+		apiMocks.installVexwingSkills
 			.mockRejectedValueOnce(
-				new Error("Helmor skills setup failed with a long stack trace."),
+				new Error("Vexwing skills setup failed with a long stack trace."),
 			)
 			.mockResolvedValueOnce({
 				installed: true,
@@ -172,7 +172,7 @@ describe("SkillsStep", () => {
 		render(<SkillsStep step="skills" onBack={vi.fn()} onNext={vi.fn()} />);
 
 		const skillsItem = screen.getByRole("group", {
-			name: "Helmor Skills (Beta)",
+			name: "Vexwing Skills (Beta)",
 		});
 
 		// The auto-install fires once on mount and fails — the user-
@@ -194,7 +194,7 @@ describe("SkillsStep", () => {
 		await user.click(retryBtn);
 
 		await waitFor(() => {
-			expect(apiMocks.installHelmorSkills).toHaveBeenCalledTimes(2);
+			expect(apiMocks.installVexwingSkills).toHaveBeenCalledTimes(2);
 		});
 		await waitFor(() => {
 			expect(within(skillsItem).getByText("Ready")).toBeInTheDocument();

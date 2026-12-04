@@ -450,7 +450,7 @@ describe("App", () => {
 
 			expect(
 				await screen.findByRole("button", {
-					name: "Update Helmor to 1.1.0",
+					name: "Update Vexwing to 1.1.0",
 				}),
 			).toBeInTheDocument();
 
@@ -460,7 +460,7 @@ describe("App", () => {
 
 			expect(
 				await screen.findByRole("button", {
-					name: "Update Helmor to 1.1.0",
+					name: "Update Vexwing to 1.1.0",
 				}),
 			).toBeInTheDocument();
 		} finally {

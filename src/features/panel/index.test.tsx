@@ -10,7 +10,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { WorkspaceDetail, WorkspaceSessionSummary } from "@/lib/api";
-import { createHelmorQueryClient, helmorQueryKeys } from "@/lib/query-client";
+import { createVexwingQueryClient, helmorQueryKeys } from "@/lib/query-client";
 
 const apiMocks = vi.hoisted(() => ({
 	createSession: vi.fn(),
@@ -32,7 +32,7 @@ vi.mock("@/components/icons", () => ({
 }));
 
 vi.mock("@/components/helmor-thinking-indicator", () => ({
-	HelmorThinkingIndicator: () => (
+	VexwingThinkingIndicator: () => (
 		<span
 			aria-hidden="true"
 			data-slot="helmor-thinking-indicator"
@@ -121,7 +121,7 @@ describe("WorkspacePanel", () => {
 	it("shows a session tab loading indicator from persisted streaming status when live sending ids are empty", () => {
 		render(
 			<TooltipProvider delayDuration={0}>
-				<QueryClientProvider client={createHelmorQueryClient()}>
+				<QueryClientProvider client={createVexwingQueryClient()}>
 					<WorkspacePanel
 						workspace={{
 							...WORKSPACE,
@@ -150,7 +150,7 @@ describe("WorkspacePanel", () => {
 	it("keeps the selected session tab loading when panel sending is true and live sending ids are empty", () => {
 		render(
 			<TooltipProvider delayDuration={0}>
-				<QueryClientProvider client={createHelmorQueryClient()}>
+				<QueryClientProvider client={createVexwingQueryClient()}>
 					<WorkspacePanel
 						workspace={WORKSPACE}
 						sessions={SESSIONS}
@@ -170,7 +170,7 @@ describe("WorkspacePanel", () => {
 
 	it("optimistically seeds the new session before switching selection", async () => {
 		const user = userEvent.setup();
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		const onSelectSession = vi.fn();
 
 		render(
@@ -227,7 +227,7 @@ describe("WorkspacePanel", () => {
 
 	it("replaces the last visible session before closing it", async () => {
 		const user = userEvent.setup();
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		const onSelectSession = vi.fn();
 		const onSessionsChanged = vi.fn();
 
@@ -289,7 +289,7 @@ describe("WorkspacePanel", () => {
 	it("wraps the empty session state in a full-size centered container", () => {
 		const { container } = render(
 			<TooltipProvider delayDuration={0}>
-				<QueryClientProvider client={createHelmorQueryClient()}>
+				<QueryClientProvider client={createVexwingQueryClient()}>
 					<WorkspacePanel
 						workspace={WORKSPACE}
 						sessions={SESSIONS}
@@ -338,7 +338,7 @@ describe("WorkspacePanel", () => {
 
 		render(
 			<TooltipProvider delayDuration={0}>
-				<QueryClientProvider client={createHelmorQueryClient()}>
+				<QueryClientProvider client={createVexwingQueryClient()}>
 					<WorkspacePanel
 						workspace={{ ...WORKSPACE, directoryName: "himalia" }}
 						sessions={SESSIONS}
@@ -390,7 +390,7 @@ describe("WorkspacePanel", () => {
 	it("renders only the missing workspace script actions in the empty state", () => {
 		render(
 			<TooltipProvider delayDuration={0}>
-				<QueryClientProvider client={createHelmorQueryClient()}>
+				<QueryClientProvider client={createVexwingQueryClient()}>
 					<WorkspacePanel
 						workspace={WORKSPACE}
 						sessions={SESSIONS}
@@ -429,7 +429,7 @@ describe("WorkspacePanel", () => {
 
 		render(
 			<TooltipProvider delayDuration={0}>
-				<QueryClientProvider client={createHelmorQueryClient()}>
+				<QueryClientProvider client={createVexwingQueryClient()}>
 					<WorkspacePanel
 						workspace={WORKSPACE}
 						sessions={SESSIONS}
@@ -472,7 +472,7 @@ describe("WorkspacePanel", () => {
 
 		render(
 			<TooltipProvider delayDuration={0}>
-				<QueryClientProvider client={createHelmorQueryClient()}>
+				<QueryClientProvider client={createVexwingQueryClient()}>
 					<WorkspacePanel
 						workspace={WORKSPACE}
 						sessions={sessions}
@@ -495,7 +495,7 @@ describe("WorkspacePanel", () => {
 	it("keeps the yellow dot visible on the selected session while interaction is pending", () => {
 		render(
 			<TooltipProvider delayDuration={0}>
-				<QueryClientProvider client={createHelmorQueryClient()}>
+				<QueryClientProvider client={createVexwingQueryClient()}>
 					<WorkspacePanel
 						workspace={WORKSPACE}
 						sessions={SESSIONS}
@@ -516,10 +516,10 @@ describe("WorkspacePanel", () => {
 		).toBe(true);
 	});
 
-	it("shows the Helmor thinking indicator for the active sending session", () => {
+	it("shows the Vexwing thinking indicator for the active sending session", () => {
 		render(
 			<TooltipProvider delayDuration={0}>
-				<QueryClientProvider client={createHelmorQueryClient()}>
+				<QueryClientProvider client={createVexwingQueryClient()}>
 					<WorkspacePanel
 						workspace={WORKSPACE}
 						sessions={SESSIONS}
@@ -553,7 +553,7 @@ describe("WorkspacePanel", () => {
 
 		render(
 			<TooltipProvider delayDuration={0}>
-				<QueryClientProvider client={createHelmorQueryClient()}>
+				<QueryClientProvider client={createVexwingQueryClient()}>
 					<WorkspacePanel
 						workspace={WORKSPACE}
 						sessions={sessions}
@@ -594,7 +594,7 @@ describe("WorkspacePanel", () => {
 
 		render(
 			<TooltipProvider delayDuration={0}>
-				<QueryClientProvider client={createHelmorQueryClient()}>
+				<QueryClientProvider client={createVexwingQueryClient()}>
 					<WorkspacePanel
 						workspace={WORKSPACE}
 						sessions={sessions}

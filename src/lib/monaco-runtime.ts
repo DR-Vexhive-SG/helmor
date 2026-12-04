@@ -457,7 +457,7 @@ function installAppearanceObserver(monaco: MonacoModule) {
 	const syncAppearance = () => {
 		scheduled = 0;
 		const nextTheme = detectInitialTheme();
-		defineHelmorThemes(monaco);
+		defineVexwingThemes(monaco);
 		desiredTheme = nextTheme;
 		monaco.editor.setTheme(themeId(nextTheme));
 		updateActiveEditorFonts();
@@ -563,7 +563,7 @@ const SYNTAX_RULES_LIGHT = [
 const cssVarColor = (name: string, alphaOverride?: number) =>
 	resolveCssColor(`var(${name})`, alphaOverride);
 
-function buildHelmorTheme(isDark: boolean) {
+function buildVexwingTheme(isDark: boolean) {
 	const editorBg = cssVarColor("--editor-content-bg");
 	const editorFg = cssVarColor("--editor-content-fg");
 	const lineActive = cssVarColor("--editor-line-active-bg");
@@ -649,13 +649,13 @@ function buildHelmorTheme(isDark: boolean) {
 	};
 }
 
-function defineHelmorThemes(monaco: MonacoModule) {
-	monaco.editor.defineTheme("helmor-editor-dark", buildHelmorTheme(true));
-	monaco.editor.defineTheme("helmor-editor-light", buildHelmorTheme(false));
+function defineVexwingThemes(monaco: MonacoModule) {
+	monaco.editor.defineTheme("helmor-editor-dark", buildVexwingTheme(true));
+	monaco.editor.defineTheme("helmor-editor-light", buildVexwingTheme(false));
 }
 
 function installEditorTheme(monaco: MonacoModule) {
-	defineHelmorThemes(monaco);
+	defineVexwingThemes(monaco);
 	monaco.editor.setTheme(themeId(desiredTheme));
 }
 

@@ -1,6 +1,6 @@
 # @helmor/registry
 
-The only Helmor-operated service in the [mobile browser companion](../../docs/mobile-browser-companion-plan.md)
+The only Vexwing-operated service in the [mobile browser companion](../../docs/mobile-browser-companion-plan.md)
 architecture. A Cloudflare Worker that writes **one `remote-<random>.helmor.ai`
 CNAME per paired desktop**, pointing at that desktop's Cloudflare Tunnel.
 

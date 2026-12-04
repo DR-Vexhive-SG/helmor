@@ -60,7 +60,7 @@ import type {
 	WorkspaceDetail,
 	WorkspaceSessionSummary,
 } from "@/lib/api";
-import { createHelmorQueryClient } from "@/lib/query-client";
+import { createVexwingQueryClient } from "@/lib/query-client";
 import { countFixtureRows, replayFixture } from "./fixture-loader";
 
 vi.mock("@/lib/api", async (importOriginal) => {
@@ -200,7 +200,7 @@ describe("streaming replay perf", () => {
 		// same path that real users hit during streaming.
 		const history = makeStaticHistory(20);
 
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setDefaultOptions({
 			queries: {
 				...queryClient.getDefaultOptions().queries,

@@ -21,7 +21,7 @@ const slackCard: ContextCard = {
 	lastActivityAt: Date.now(),
 	meta: {
 		type: "slack_thread",
-		workspaceName: "Helmor",
+		workspaceName: "Vexwing",
 		channelName: "#eng-frontend",
 		rootAuthor: { name: "Michael" },
 	},

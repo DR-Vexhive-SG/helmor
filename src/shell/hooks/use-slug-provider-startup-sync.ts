@@ -8,7 +8,7 @@ import { useSettings } from "@/lib/settings";
 import { isQuickPanelWindow } from "@/lib/window-role";
 
 /** On app start, restart the provider's server once to re-read its global
- *  config, so config edits made while Helmor was closed land in the composer's
+ *  config, so config edits made while Vexwing was closed land in the composer's
  *  model list without opening Settings. Gated on prior use of the provider so
  *  a cold start that never touches it doesn't pay for spawning the server. */
 function useStartupSync(adapter: SlugProviderAdapter) {

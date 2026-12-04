@@ -678,7 +678,7 @@ pub struct ForgeBoundRepo {
 /// Repos with a non-NULL `forge_login` and a known forge provider.
 /// Companion to [`list_repos_needing_forge_binding`] for the second
 /// pass of the backfill — a binding can rot if the user runs
-/// `gh auth logout octocat` outside of Helmor; this query surfaces
+/// `gh auth logout octocat` outside of Vexwing; this query surfaces
 /// those rows so the sweep can re-evaluate them.
 pub fn list_forge_bound_repos() -> Result<Vec<ForgeBoundRepo>> {
     let connection = db::read_conn()?;
@@ -974,17 +974,17 @@ fn pick_script(project_value: Option<&str>, db_value: Option<String>) -> (Option
     }
 }
 
-struct HelmorJsonScripts {
+struct VexwingJsonScripts {
     setup: Option<String>,
     run: Vec<RunAction>,
     archive: Option<String>,
 }
 
-fn load_helmor_json_scripts(root_path: &Path, repo_id: &str) -> Option<HelmorJsonScripts> {
+fn load_helmor_json_scripts(root_path: &Path, repo_id: &str) -> Option<VexwingJsonScripts> {
     parse_project_config_scripts(&root_path.join("helmor.json"), repo_id)
 }
 
-fn parse_project_config_scripts(config_path: &Path, repo_id: &str) -> Option<HelmorJsonScripts> {
+fn parse_project_config_scripts(config_path: &Path, repo_id: &str) -> Option<VexwingJsonScripts> {
     if !config_path.is_file() {
         return None;
     }
@@ -1003,7 +1003,7 @@ fn parse_project_config_scripts(config_path: &Path, repo_id: &str) -> Option<Hel
         }
     };
     let scripts = json.get("scripts")?;
-    Some(HelmorJsonScripts {
+    Some(VexwingJsonScripts {
         setup: scripts
             .get("setup")
             .and_then(Value::as_str)

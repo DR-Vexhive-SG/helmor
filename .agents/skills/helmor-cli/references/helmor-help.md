@@ -1,9 +1,9 @@
-# Helmor CLI Top-Level Help
+# Vexwing CLI Top-Level Help
 
 Captured from `helmor --help`.
 
 ```text
-Remote-control Helmor from the terminal. Works against the same SQLite database the desktop app uses — run commands even while the app is running.
+Remote-control Vexwing from the terminal. Works against the same SQLite database the desktop app uses — run commands even while the app is running.
 
 Usage: helmor [OPTIONS] <COMMAND>
 
@@ -19,8 +19,8 @@ Commands:
   github       GitHub integration — auth, PR lookup, merge
   scripts      Inspect repo-level setup/run/archive scripts
   completions  Shell completion scripts
-  cli-status   Report whether the current Helmor CLI entrypoint is installed to PATH and which data mode it uses
-  quit         Ask a running Helmor app to quit (noop when it isn't running)
+  cli-status   Report whether the current Vexwing CLI entrypoint is installed to PATH and which data mode it uses
+  quit         Ask a running Vexwing app to quit (noop when it isn't running)
   mcp          Run as an MCP (Model Context Protocol) server over stdio
   help         Print this message or the help of the given subcommand(s)
 

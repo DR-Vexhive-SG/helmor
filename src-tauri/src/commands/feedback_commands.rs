@@ -16,6 +16,6 @@ pub async fn create_helmor_issue(
 }
 
 #[tauri::command]
-pub async fn find_existing_helmor_repo() -> CmdResult<Option<feedback::ExistingHelmorRepo>> {
+pub async fn find_existing_helmor_repo() -> CmdResult<Option<feedback::ExistingVexwingRepo>> {
     run_blocking(feedback::find_existing_helmor_repo).await
 }

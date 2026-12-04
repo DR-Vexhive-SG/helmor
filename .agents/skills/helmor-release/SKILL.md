@@ -1,11 +1,11 @@
 ---
 name: helmor-release
-description: Prepare Helmor releases by inspecting the current branch, drafting a concise user-facing Changesets entry first (bump + body — keep it as short as possible), creating any needed pending in-app release announcement under `.announcements/`, and then showing the user the result with a short menu of adjustments they can pick from. Use when the user wants to cut a release, write a changeset, decide patch/minor/major, draft GitHub release notes, create a release announcement, or summarize branch changes into release-ready language.
+description: Prepare Vexwing releases by inspecting the current branch, drafting a concise user-facing Changesets entry first (bump + body — keep it as short as possible), creating any needed pending in-app release announcement under `.announcements/`, and then showing the user the result with a short menu of adjustments they can pick from. Use when the user wants to cut a release, write a changeset, decide patch/minor/major, draft GitHub release notes, create a release announcement, or summarize branch changes into release-ready language.
 ---
 
-# Helmor Release
+# Vexwing Release
 
-Use this skill to turn a branch's real changes into release metadata for Helmor:
+Use this skill to turn a branch's real changes into release metadata for Vexwing:
 
 - a clean `.changeset/*.md` entry
 - a pending `.announcements/*.json` fragment when the change deserves an in-app "New in vX" toast
@@ -143,7 +143,7 @@ First line is a prose summary ending with `:`. Bullets start from the next line:
 Ship a round of release and auto-update improvements:
 - Add in-app update checks that download updates in the background and prompt once the update is ready to install.
 - Add a signed and notarized macOS release pipeline for GitHub Releases.
-- Add release planning automation so Helmor can publish user-facing release notes through Changesets.
+- Add release planning automation so Vexwing can publish user-facing release notes through Changesets.
 ```
 
 This renders cleanly as:
@@ -163,7 +163,7 @@ If the user wants credits, append a final bullet such as:
 
 ## GitHub Release Notes
 
-Helmor already uses `@changesets/changelog-github` in `.changeset/config.json`.
+Vexwing already uses `@changesets/changelog-github` in `.changeset/config.json`.
 
 That means:
 
@@ -254,9 +254,9 @@ Recommend:
 - `minor` for new user-visible features or workflows
 - `major` only when behavior changes incompatibly
 
-For Helmor's current early lifecycle, prefer `patch` or `minor`. Escalate to `major` only with a concrete breaking change.
+For Vexwing's current early lifecycle, prefer `patch` or `minor`. Escalate to `major` only with a concrete breaking change.
 
 ## Resources
 
 - Use `scripts/collect_release_context.py` to inspect the current branch before drafting the changeset.
-- Use `references/release-format.md` if you need the exact Helmor release flow or writing guidance.
+- Use `references/release-format.md` if you need the exact Vexwing release flow or writing guidance.

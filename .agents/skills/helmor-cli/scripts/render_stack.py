@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic renderer for the Helmor stacked-PR diagram (canonical style A).
+"""Deterministic renderer for the Vexwing stacked-PR diagram (canonical style A).
 
 The stacked-pr skill builds a JSON "stack spec" and pipes it through this
 script so the diagram is byte-for-byte identical every time — never hand-drawn

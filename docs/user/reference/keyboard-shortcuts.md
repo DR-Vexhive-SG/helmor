@@ -73,5 +73,5 @@ Defaults on macOS. On Windows, ⌘ maps to Ctrl. Every binding can be changed in
 | ⌘, | Settings |
 | ⇧⌥Space | Quick panel (floating window) |
 
-A global show/hide-Helmor hotkey is available but unbound by default — assign
+A global show/hide-Vexwing hotkey is available but unbound by default — assign
 one in Settings → Shortcuts.

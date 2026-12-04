@@ -1,6 +1,6 @@
 # Introduction
 
-Helmor is a desktop app for people who work *with* coding agents rather than
+Vexwing is a desktop app for people who work *with* coding agents rather than
 just chatting with one. It runs Claude Code, OpenAI Codex, Cursor, and
 OpenCode side by side, gives each task its own isolated git workspace, and
 keeps the whole loop — prompt, review, test, merge — in a single window.
@@ -11,7 +11,7 @@ A single agent in a single terminal is a queue: you wait, you review, you
 start the next thing. Agents are fast enough now that *you* become the
 bottleneck.
 
-Helmor turns that queue into a fleet:
+Vexwing turns that queue into a fleet:
 
 - **Each task gets its own workspace.** A workspace is a real git worktree
   with its own branch and directory. Five agents can work on five tasks in the
@@ -63,7 +63,7 @@ touch the code yourself, and a floating quick panel for drive-by tasks.
 
 ## Where to go next
 
-- [Install Helmor](install.md)
+- [Install Vexwing](install.md)
 - [Your first workspace](your-first-workspace.md) — a 10-minute walkthrough
 - [Configure your project](configure-your-project.md) — make workspaces
   self-sufficient with setup and run scripts

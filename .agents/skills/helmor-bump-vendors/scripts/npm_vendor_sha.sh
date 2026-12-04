@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compute the darwin arm64 + x64 npm-tarball SHA256s for a Helmor class-B staged binary,
+# Compute the darwin arm64 + x64 npm-tarball SHA256s for a Vexwing class-B staged binary,
 # ready to paste into the matching table in sidecar/scripts/vendor-platform.ts.
 #
 # Usage:   npm_vendor_sha.sh <claude-code|codex|opencode> <version>

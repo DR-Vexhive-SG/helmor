@@ -2,7 +2,7 @@
 
 Turn a large change into a **stack of small, dependent PRs** — each PR builds on the one below instead of all branching from `main`. This keeps every PR small and reviewable while you keep moving, without waiting for the previous one to merge.
 
-In Helmor a stack is a **chain of workspaces**: one workspace = one branch = one PR, linked by `parentWorkspaceId`. The sidebar groups a stack's workspaces together (tip on top, base at the bottom); `gh pr create --base` automatically targets the parent branch.
+In Vexwing a stack is a **chain of workspaces**: one workspace = one branch = one PR, linked by `parentWorkspaceId`. The sidebar groups a stack's workspaces together (tip on top, base at the bottom); `gh pr create --base` automatically targets the parent branch.
 
 ## Workflow
 

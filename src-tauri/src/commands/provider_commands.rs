@@ -53,7 +53,7 @@ pub async fn fetch_provider_models(
 // ── Keychain store terminal ────────────────────────────────────────────────
 // In-app terminal that runs `security add-generic-password … -U -w` so the
 // user types the Vertex gateway token straight into macOS Keychain — the
-// token never passes through Helmor. Mirrors the agent-login terminal
+// token never passes through Vexwing. Mirrors the agent-login terminal
 // plumbing (same ScriptProcessManager, per-instance script type).
 
 const KEYCHAIN_REPO_ID: &str = "__helmor_keychain__";

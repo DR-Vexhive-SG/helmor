@@ -1,8 +1,8 @@
 # CLI & MCP
 
-Helmor ships a companion CLI that works against the same local database as the
+Vexwing ships a companion CLI that works against the same local database as the
 desktop app — you can use both at the same time. It also runs as an MCP
-server, so other agents and tools can drive Helmor.
+server, so other agents and tools can drive Vexwing.
 
 ## Installing
 
@@ -75,7 +75,7 @@ Each has `--help` with examples.
 
 ## MCP server
 
-`helmor mcp` runs Helmor as an MCP (Model Context Protocol) server over stdio,
+`helmor mcp` runs Vexwing as an MCP (Model Context Protocol) server over stdio,
 exposing read-only tools for repositories, workspaces, sessions, and settings.
 Register it with any MCP client — for example, with Claude Code:
 
@@ -85,4 +85,4 @@ claude mcp add helmor -- helmor mcp
 
 Now an agent anywhere on your machine can list your workspaces, read session
 history, and check workspace status — useful for building your own
-orchestration on top of Helmor, or letting one agent supervise the others.
+orchestration on top of Vexwing, or letting one agent supervise the others.

@@ -1,5 +1,5 @@
 /**
- * Baseline tests for `readImageWithResize`. Helmor ships macOS-only so
+ * Baseline tests for `readImageWithResize`. Vexwing ships macOS-only so
  * the single resize path here is `sips`; the tests only need to confirm
  * graceful behavior (pass-through on small / unrecognized / tool-failure).
  */

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ $# -ne 1 ]]; then
-  echo "Usage: $0 <Helmor.app path>"
+  echo "Usage: $0 <Vexwing.app path>"
   exit 1
 fi
 

@@ -4,7 +4,7 @@ import logoLightSrc from "@/assets/helmor-logo-light.png";
 import { resolveTheme, useSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
-interface HelmorLogoAnimatedProps {
+interface VexwingLogoAnimatedProps {
 	/** CSS width/height */
 	size?: string | number;
 	loop?: boolean;
@@ -31,12 +31,12 @@ function usePrefersReducedMotion() {
 	return reducedMotion;
 }
 
-export function HelmorLogoAnimated({
+export function VexwingLogoAnimated({
 	size,
 	loop = true,
 	autoplay = true,
 	className,
-}: HelmorLogoAnimatedProps) {
+}: VexwingLogoAnimatedProps) {
 	const { settings } = useSettings();
 	const effectiveTheme = resolveTheme(settings.theme);
 	const reducedMotion = usePrefersReducedMotion();
@@ -44,7 +44,11 @@ export function HelmorLogoAnimated({
 
 	if (shouldAnimate) {
 		return (
-			<HelmorLogoCss size={size} className={className} theme={effectiveTheme} />
+			<VexwingLogoCss
+				size={size}
+				className={className}
+				theme={effectiveTheme}
+			/>
 		);
 	}
 
@@ -62,7 +66,7 @@ export function HelmorLogoAnimated({
 	);
 }
 
-function HelmorLogoCss({
+function VexwingLogoCss({
 	size,
 	className,
 	theme,

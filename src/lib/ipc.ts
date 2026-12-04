@@ -115,7 +115,7 @@ if (COMPANION && typeof window !== "undefined") {
  *
  * Forward-looking — the eventual native shell:
  *   This `#pair=<token>` URL is also the intended deep-link contract for a future
- *   native (React Native) Helmor app whose main content area is a single WebView.
+ *   native (React Native) Vexwing app whose main content area is a single WebView.
  *   The plan: scanning a code opens that app directly; the app hands the
  *   `#pair=` URL to its WebView, which pairs through exactly this code path. In
  *   a WebView there's only one storage context (no Safari-vs-standalone split),

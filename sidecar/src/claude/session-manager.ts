@@ -71,7 +71,7 @@ const CONTEXT_USAGE_TIMEOUT_MS = 30_000;
  * Upper bound after a turn's `completed` result has been deferred for pending
  * `run_in_background` tasks. Normal background tasks still report back through
  * `task_notification`; this only prevents a missing/never-settling task event
- * from leaving the Helmor session busy forever.
+ * from leaving the Vexwing session busy forever.
  */
 const BACKGROUND_TASK_DRAIN_TIMEOUT_MS = 20 * 60_000;
 const BACKGROUND_TASK_DRAIN_TIMEOUT_ENV = "HELMOR_CLAUDE_BG_DRAIN_TIMEOUT_MS";
@@ -174,7 +174,7 @@ export function mergeQueryEnv(
 // claude-agent-sdk v0.3.142 changed MCP servers to connect in the
 // BACKGROUND by default: the session starts immediately and a slow server
 // reports `status: "pending"` in the `init` event, so a turn-1 tool call can
-// race a not-yet-connected MCP. Helmor doesn't surface a "MCP loading" state,
+// race a not-yet-connected MCP. Vexwing doesn't surface a "MCP loading" state,
 // and the pre-0.3 behavior was to block until MCP servers were ready — so we
 // pin the env flag back to blocking to keep behavior identical across the
 // upgrade. Revisit if/when the UI renders pending-MCP status.
@@ -204,7 +204,7 @@ interface LiveSession {
 	readonly emitter: SidecarEmitter;
 }
 
-// Helmor models permission as a binary: `plan` (read-only) or full access.
+// Vexwing models permission as a binary: `plan` (read-only) or full access.
 const VALID_PERMISSION_MODES = ["plan", "bypassPermissions"] as const;
 type ClaudePermissionMode = (typeof VALID_PERMISSION_MODES)[number];
 

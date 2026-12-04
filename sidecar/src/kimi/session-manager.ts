@@ -1,7 +1,7 @@
 /**
  * SessionManager for Kimi Code CLI over ACP (`kimi acp`).
  *
- * One shared `kimi acp` child hosts every Helmor session (ACP multiplexes
+ * One shared `kimi acp` child hosts every Vexwing session (ACP multiplexes
  * sessions over a single connection — same shape as `OpencodeSessionManager`'s
  * shared server). Each `session/update` notification is demuxed by `sessionId`
  * and forwarded verbatim (namespaced `kimi/*`) for the Rust accumulator; the
@@ -85,7 +85,7 @@ export class KimiSessionManager implements SessionManager {
 	private readonly sessions = new Map<string, SessionCtx>();
 	private readonly byAcpId = new Map<string, SessionCtx>();
 	/** In-flight first-turn session creation, shared so two racing turns on
-	 *  the same Helmor session never create two ACP sessions. */
+	 *  the same Vexwing session never create two ACP sessions. */
 	private readonly sessionInit = new Map<string, Promise<SessionCtx>>();
 	private readonly turns = new ActiveTurnRegistry();
 	/** Binary tool approvals, answered via `resolvePermission`. */
@@ -382,7 +382,7 @@ export class KimiSessionManager implements SessionManager {
 	}
 
 	/** Kimi exposes thinking as a 2-value `thought_level` config option
-	 *  (`thinking` = `on`/`off`), not an effort gradient. Helmor has no UI for a
+	 *  (`thinking` = `on`/`off`), not an effort gradient. Vexwing has no UI for a
 	 *  toggle, so the chat path forces `on` and title generation forces `off`.
 	 *  A model without thinking support silently no-ops this (kimi accepts the
 	 *  call without validating); the try/catch only guards a dead connection. */

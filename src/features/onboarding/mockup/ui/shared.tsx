@@ -154,8 +154,8 @@ export function GroupIcon({ tone }: { tone: GroupTone }) {
 	}
 }
 
-// ─── Avatar (Helmor logo, mockup-private) ─────────────────────────────────
-// All mockup rows show the Helmor logo — this is a marketing/onboarding
+// ─── Avatar (Vexwing logo, mockup-private) ─────────────────────────────────
+// All mockup rows show the Vexwing logo — this is a marketing/onboarding
 // preview, not a real multi-repo workspace. The `repoInitials` / `repoName`
 // props are kept on the signature for shape parity with the production
 // `WorkspaceAvatarUI`, but only feed the fallback shown if the image fails

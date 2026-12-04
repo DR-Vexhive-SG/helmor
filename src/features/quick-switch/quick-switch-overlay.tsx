@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { GitBranch, MessageCircle } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
-import { HelmorThinkingIndicator } from "@/components/helmor-thinking-indicator";
+import { VexwingThinkingIndicator } from "@/components/helmor-thinking-indicator";
 import { WorkspaceAvatar } from "@/features/navigation/avatar";
 import { deriveWorkspaceDisplay } from "@/features/navigation/workspace-display";
 import { extractLiveActivity } from "@/features/navigation/workspace-hover-card";
@@ -150,7 +150,7 @@ function QuickSwitchCard({
 					{title}
 				</span>
 				{isStreaming ? (
-					<HelmorThinkingIndicator size={12} className="shrink-0" />
+					<VexwingThinkingIndicator size={12} className="shrink-0" />
 				) : null}
 				<span
 					aria-label={statusDot.label}

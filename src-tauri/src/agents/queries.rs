@@ -1637,7 +1637,7 @@ mod tests {
         setup_test_db(dir.path());
         // Insert a repo whose root_path points at a directory that doesn't
         // exist — guards the start-page case where the user deleted the
-        // working tree behind Helmor's back.
+        // working tree behind Vexwing's back.
         insert_repo("r1", "/nonexistent/path/for/test");
 
         let req = make_request(None, Some("r1"));

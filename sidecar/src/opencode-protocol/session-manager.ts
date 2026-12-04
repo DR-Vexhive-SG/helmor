@@ -269,7 +269,7 @@ export function buildPermissionRules(): PermissionRuleset {
 }
 
 // opencode pins permission rules on the session at creation. A session created
-// by an older Helmor (default/acceptEdits → ask rules) keeps them on resume, so
+// by an older Vexwing (default/acceptEdits → ask rules) keeps them on resume, so
 // full access wouldn't take effect. Reassert the current rules when reusing an
 // existing session. Best-effort — a failed update must not block the turn.
 export async function reapplySessionPermission(
@@ -507,7 +507,7 @@ export class OpencodeProtocolSessionManager implements SessionManager {
 				try {
 					const created = await client.session.create({
 						directory,
-						title: `Helmor ${params.sessionId}`,
+						title: `Vexwing ${params.sessionId}`,
 						permission: buildPermissionRules(),
 					});
 					openCodeSessionId = created.data?.id ?? null;
@@ -1044,7 +1044,7 @@ export class OpencodeProtocolSessionManager implements SessionManager {
 			client = handle.client;
 			const created = await client.session.create({
 				directory,
-				title: "Helmor title",
+				title: "Vexwing title",
 				permission: [{ permission: "*", pattern: "*", action: "allow" }],
 			});
 			sessionID = created.data?.id ?? null;

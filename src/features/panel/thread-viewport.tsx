@@ -13,10 +13,10 @@ import {
 	useState,
 } from "react";
 import { useStickToBottom } from "use-stick-to-bottom";
-import { HelmorLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
 import { Button } from "@/components/ui/button";
 import type { ThreadMessageLike } from "@/lib/api";
-import { HelmorProfiler } from "@/lib/dev-react-profiler";
+import { VexwingProfiler } from "@/lib/dev-react-profiler";
 import { useI18n } from "@/lib/i18n";
 import { estimateThreadRowHeights } from "@/lib/message-layout-estimator";
 import { measureSync } from "@/lib/perf-marks";
@@ -433,7 +433,7 @@ function ChatThread({
 	);
 
 	return (
-		<HelmorProfiler id="ChatThread">
+		<VexwingProfiler id="ChatThread">
 			<UserMessageExpansionProvider sessionId={sessionId}>
 				<ConversationViewport
 					contentRef={contentRef}
@@ -468,7 +468,7 @@ function ChatThread({
 					</Button>
 				</ConversationViewport>
 			</UserMessageExpansionProvider>
-		</HelmorProfiler>
+		</VexwingProfiler>
 	);
 }
 
@@ -1430,7 +1430,7 @@ function StreamingFooter({ startTime }: { startTime: number }) {
 			data-testid="streaming-footer"
 			className="flex items-center gap-1.5 px-5 py-3 text-small tabular-nums text-muted-foreground"
 		>
-			<HelmorLogoAnimated size={14} className="opacity-80" />
+			<VexwingLogoAnimated size={14} className="opacity-80" />
 			{display}
 		</div>
 	);

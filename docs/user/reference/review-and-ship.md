@@ -39,7 +39,7 @@ Notes:
 - *Merge* respects branch protection: if checks are still running or the PR
   is blocked, the button says so instead of failing.
 - PR state (open / merged / closed) and check results refresh automatically;
-  Helmor also background-fetches the remote so ahead/behind counts stay
+  Vexwing also background-fetches the remote so ahead/behind counts stay
   current.
 
 Works with **GitHub** and **GitLab**, via the accounts you connected during

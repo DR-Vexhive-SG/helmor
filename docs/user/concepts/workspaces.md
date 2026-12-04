@@ -1,14 +1,14 @@
 # Workspaces
 
-A workspace is Helmor's unit of work: one task, one directory, one branch, one
+A workspace is Vexwing's unit of work: one task, one directory, one branch, one
 (or more) agent conversations. Understanding workspaces is understanding
-Helmor.
+Vexwing.
 
 ## Isolation through git worktrees
 
 By default a workspace is a **git worktree** — a first-class git feature that
 gives a repository multiple working directories, each checked out to its own
-branch. Helmor creates them under:
+branch. Vexwing creates them under:
 
 ```
 ~/helmor/workspaces/<repo-name>/<workspace-name>/
@@ -45,8 +45,8 @@ of the panel. Stacked workspaces target their parent's branch instead
 
 **Sync** (*Pull Latest*, ⌘⇧L) merges the target branch into your workspace.
 Uncommitted work is stashed first and restored after; if the merge or the
-stash restore conflicts, Helmor tells you and you can dispatch the
-*Resolve Conflicts* action. Helmor also auto-fetches remotes in the background
+stash restore conflicts, Vexwing tells you and you can dispatch the
+*Resolve Conflicts* action. Vexwing also auto-fetches remotes in the background
 every couple of minutes, so ahead/behind counts in the inspector stay honest.
 
 ## Lifecycle
@@ -61,7 +61,7 @@ create ──► setup ──► ready ──► archived ──► (restored | 
   lane (*In Progress*, *Review*, *Done*, *Backlog*, *Canceled*) to organize
   the sidebar.
 - **Archive** — when the work ships. The worktree directory is removed; the
-  branch is deleted *only if Helmor auto-generated it* (branches you picked
+  branch is deleted *only if Vexwing auto-generated it* (branches you picked
   yourself are preserved). The conversation history, and the commit the
   workspace was at, are kept.
 - **Restore** — recreates the worktree from the recorded commit, with checks
@@ -76,7 +76,7 @@ project can run a cleanup script on archive
 ## Renaming and branches
 
 You can rename a workspace's branch at any time (branch picker → rename);
-Helmor updates git and its own records atomically. The branch picker also lets
+Vexwing updates git and its own records atomically. The branch picker also lets
 you switch the target branch and create branches from any start point.
 
 ## Disk usage

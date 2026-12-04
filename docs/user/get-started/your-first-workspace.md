@@ -10,7 +10,7 @@ You can either:
 - **Link a local clone** — pick any folder that is already a git repository.
 - **Clone from URL** — paste a git URL and choose where to clone it.
 
-Helmor detects the default branch and remotes, and binds the repository to the
+Vexwing detects the default branch and remotes, and binds the repository to the
 GitHub/GitLab account that has access to it. Requirements: the repository must
 have at least one remote (usually `origin`).
 
@@ -19,7 +19,7 @@ have at least one remote (usually `origin`).
 Press **⌘N** (or click **New Workspace**). Pick the repository, give the task
 a name, and go.
 
-Behind the scenes, Helmor:
+Behind the scenes, Vexwing:
 
 1. creates a **git worktree** under `~/helmor/workspaces/<repo>/<name>/` —
    a full working copy on its own branch, isolated from your clone;
@@ -72,7 +72,7 @@ The inspector's action button adapts to the workspace state:
 
 When the PR merges, archive the workspace (right-click → *Archive*, or enable
 *archive on merge* per repository). The worktree is removed, the branch is
-cleaned up if Helmor created it, and the conversation stays in your history —
+cleaned up if Vexwing created it, and the conversation stays in your history —
 restorable any time.
 
 ## Next

@@ -320,7 +320,7 @@ const VERTEX_AUTH_OPTIONS: StyleOption[] = [
 ];
 
 // Fixed Keychain item names (mirror of provider/claude.rs) — namespaced so
-// Helmor can never clobber a user's own `anthropic-auth-token` item, with
+// Vexwing can never clobber a user's own `anthropic-auth-token` item, with
 // the provider id as account for per-provider isolation. Not configurable.
 const VERTEX_KEYCHAIN_SERVICE = "helmor-anthropic-auth-token";
 

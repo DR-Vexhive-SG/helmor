@@ -186,7 +186,7 @@ mod unix {
     /// Strategy: start from the login shell's PATH (which contains
     /// Homebrew, nvm, bun, cargo, etc.), then *append* any entries from
     /// the current PATH that aren't already present (e.g. Claude plugin
-    /// directories that Helmor itself added).
+    /// directories that Vexwing itself added).
     fn merge_path(login_path: &str) {
         let current = std::env::var("PATH").unwrap_or_default();
 

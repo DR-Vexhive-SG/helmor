@@ -580,7 +580,7 @@ fn source_repo_branches_accessible_for_worktree_creation() {
             "-c",
             "commit.gpgsign=false",
             "-c",
-            "user.name=Helmor",
+            "user.name=Vexwing",
             "-c",
             "user.email=helmor@example.com",
             "commit",

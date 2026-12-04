@@ -8,4 +8,4 @@ export const HELMOR_UPSTREAM_HTML_URL = `https://github.com/${HELMOR_UPSTREAM_SL
 export const ISSUE_TITLE_MAX_CHARS = 30;
 
 /** Fallback title when the user's input is empty after trimming. */
-export const FALLBACK_ISSUE_TITLE = "Helmor feedback";
+export const FALLBACK_ISSUE_TITLE = "Vexwing feedback";

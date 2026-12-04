@@ -999,7 +999,7 @@ pub fn get_workspace_linked_directories(workspace_id: &str) -> Result<Vec<String
 
 /// One entry in the `/add-dir` picker's "known workspaces" list. Mirrors
 /// the sidebar row's display fields so the popup looks and reads the
-/// same as Helmor's workspace list (repo icon + humanized title +
+/// same as Vexwing's workspace list (repo icon + humanized title +
 /// branch). `absolute_path` is the only non-display field — it's what
 /// we persist into `linked_directory_paths` on selection.
 #[derive(Debug, Clone, Serialize)]

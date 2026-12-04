@@ -171,7 +171,7 @@ export class KimiAcpConnection {
 						fs: { readTextFile: true, writeTextFile: true },
 						terminal: false,
 					},
-					clientInfo: { name: "Helmor", version: helmorVersion() },
+					clientInfo: { name: "Vexwing", version: helmorVersion() },
 				},
 				INITIALIZE_TIMEOUT_MS,
 			);

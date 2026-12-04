@@ -229,7 +229,7 @@ pub async fn execute_repo_script(
             Ok(Some(false)) => {
                 let _ = channel.send(ScriptEvent::Error {
                     message: format!(
-                        "Cannot start {}; Helmor found a live process from a prior launch and could not stop it. Try Stop again.",
+                        "Cannot start {}; Vexwing found a live process from a prior launch and could not stop it. Try Stop again.",
                         action.name
                     ),
                 });
@@ -503,7 +503,7 @@ pub async fn execute_repo_stop_command(
         Ok(Some(false)) => {
             let _ = channel.send(ScriptEvent::Error {
                 message: format!(
-                    "Cannot clean up {}; Helmor found a live process from a prior launch and could not stop it. Try Stop again.",
+                    "Cannot clean up {}; Vexwing found a live process from a prior launch and could not stop it. Try Stop again.",
                     action.name
                 ),
             });

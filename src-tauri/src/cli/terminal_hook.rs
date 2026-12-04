@@ -3,12 +3,12 @@
 //! Registered as the hook command for Terminal-Mode agents (claude/codex).
 //! The agent runs it on lifecycle events with the hook payload
 //! on stdin; the owning terminal session id arrives via the
-//! `HELMOR_TERMINAL_SESSION_ID` env var (injected when Helmor spawns the PTY).
+//! `HELMOR_TERMINAL_SESSION_ID` env var (injected when Vexwing spawns the PTY).
 //!
 //! Its job for M4a: persist the agent's real session id into
 //! `sessions.provider_session_id` so a later relaunch can `--resume`. It is a
-//! strict no-op when not invoked from a Helmor terminal (env missing), so a
-//! user running the same agent outside Helmor is never affected. A hook must
+//! strict no-op when not invoked from a Vexwing terminal (env missing), so a
+//! user running the same agent outside Vexwing is never affected. A hook must
 //! never break the agent, so every failure is swallowed.
 
 use std::io::Read;

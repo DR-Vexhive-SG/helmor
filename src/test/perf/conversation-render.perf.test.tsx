@@ -76,7 +76,7 @@ import type {
 	WorkspaceDetail,
 	WorkspaceSessionSummary,
 } from "@/lib/api";
-import { createHelmorQueryClient } from "@/lib/query-client";
+import { createVexwingQueryClient } from "@/lib/query-client";
 
 // ---------------------------------------------------------------------------
 // Module mocks — keep heavy deps from blowing up jsdom and from doing real IPC.
@@ -268,7 +268,7 @@ describe("conversation render perf", () => {
 		// container never produces.
 		let streamingThread: ThreadMessageLike[] = initialThread.slice();
 
-		const queryClient = createHelmorQueryClient();
+		const queryClient = createVexwingQueryClient();
 		queryClient.setDefaultOptions({
 			queries: {
 				...queryClient.getDefaultOptions().queries,

@@ -1,5 +1,5 @@
 /**
- * React Profiler aggregator for Helmor.
+ * React Profiler aggregator for Vexwing.
  *
  * Wraps the per-render data that React's <Profiler> emits into a long-lived
  * in-memory summary keyed by Profiler `id`. The summary is the source of
@@ -14,13 +14,13 @@
  *
  * Usage:
  *
- *   import { HelmorProfiler } from "@/lib/dev-react-profiler";
+ *   import { VexwingProfiler } from "@/lib/dev-react-profiler";
  *
- *   <HelmorProfiler id="WorkspacePanel">
+ *   <VexwingProfiler id="WorkspacePanel">
  *     <WorkspacePanel ... />
- *   </HelmorProfiler>
+ *   </VexwingProfiler>
  *
- * When the flag is off, <HelmorProfiler> is a passthrough: it returns
+ * When the flag is off, <VexwingProfiler> is a passthrough: it returns
  * `children` directly with zero React.Profiler overhead.
  *
  * Programmatic readback:
@@ -128,7 +128,7 @@ if (typeof window !== "undefined" && isEnabled()) {
  * Conditional <Profiler> wrapper. When `?profile=1` is off this returns
  * `children` directly with zero overhead.
  */
-export function HelmorProfiler({
+export function VexwingProfiler({
 	id,
 	children,
 }: {

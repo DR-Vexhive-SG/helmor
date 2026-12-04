@@ -33,7 +33,7 @@ the base-most PR last.
 | `layers[].pr`    | PR number as a string. Empty/omitted = no PR opened yet (lazy growth) → renders as `—`. |
 | `layers[].title` | The PR / commit title. |
 | `layers[].state` | One of `merged` · `open` · `draft` · `closed` · `none`. |
-| `layers[].ws`    | The Helmor workspace (directory) name for this layer. |
+| `layers[].ws`    | The Vexwing workspace (directory) name for this layer. |
 
 The `base ◂` pointer for each layer is **derived**: it points at the PR of the
 layer immediately below, and the bottom layer points at `base`. The `← HEAD`
@@ -68,5 +68,5 @@ stack: dark-mode · helmor/uranus · 3 PRs
 
 Read it top-down: the tip (`#483`, newest) is on top and sorts into the
 sidebar normally; each lower PR is the base of the one above it; `main` is the
-stack's foundation at the bottom. This is the textual twin of how the Helmor
+stack's foundation at the bottom. This is the textual twin of how the Vexwing
 sidebar groups the stack's workspaces.

@@ -111,7 +111,7 @@ struct ProcessHandle {
     /// rerun / kill_others / kill_all paths) read this under lock and
     /// `killpg(SIGKILL)` it so the cleanup process doesn't outlive the
     /// user's intent — otherwise restarting a workspace or quitting
-    /// Helmor would leak the background sleep / docker compose down.
+    /// Vexwing would leak the background sleep / docker compose down.
     stop_pgid: Arc<Mutex<Option<Pid>>>,
 }
 
@@ -206,7 +206,7 @@ impl ScriptProcessManager {
 
     /// Signal every live script and terminal handle the manager currently
     /// owns. Used by the graceful-quit path so Run-tab scripts and
-    /// embedded-terminal PTY sessions don't outlive Helmor as orphan
+    /// embedded-terminal PTY sessions don't outlive Vexwing as orphan
     /// process trees. Returns one attempt per handle so callers can persist
     /// only the processes we actually proved gone.
     ///
@@ -443,7 +443,7 @@ pub fn run_configured_stop_command(
     let _ = event_tx.send(ScriptEvent::Stopping);
     let _ = event_tx.send(ScriptEvent::Stdout {
         data: format!(
-            "\r\n\x1b[2m[Helmor] Running stop.command: {}\x1b[0m\r\n",
+            "\r\n\x1b[2m[Vexwing] Running stop.command: {}\x1b[0m\r\n",
             command
         ),
     });
@@ -454,14 +454,14 @@ pub fn run_configured_stop_command(
     let success = matches!(outcome, StopOutcome::CleanExit);
     let footer = match outcome {
         StopOutcome::CleanExit => {
-            format!("\r\n\x1b[2m[Helmor] stop.command exited cleanly in {elapsed_ms}ms\x1b[0m\r\n")
+            format!("\r\n\x1b[2m[Vexwing] stop.command exited cleanly in {elapsed_ms}ms\x1b[0m\r\n")
         }
         StopOutcome::NonZeroExit(code) => format!(
-            "\r\n\x1b[33m[Helmor] stop.command exited with code {} after {elapsed_ms}ms\x1b[0m\r\n",
+            "\r\n\x1b[33m[Vexwing] stop.command exited with code {} after {elapsed_ms}ms\x1b[0m\r\n",
             code.map(|c| c.to_string()).unwrap_or_else(|| "?".to_string())
         ),
         StopOutcome::SpawnFailed(err) => format!(
-            "\r\n\x1b[33m[Helmor] stop.command failed to spawn ({err}) — proceeding with force-kill\x1b[0m\r\n"
+            "\r\n\x1b[33m[Vexwing] stop.command failed to spawn ({err}) — proceeding with force-kill\x1b[0m\r\n"
         ),
     };
     let _ = event_tx.send(ScriptEvent::Stdout { data: footer });
@@ -642,7 +642,7 @@ fn graceful_kill(handle: ProcessHandle) {
         let _ = stop.event_tx.send(ScriptEvent::Stopping);
         let _ = stop.event_tx.send(ScriptEvent::Stdout {
             data: format!(
-                "\r\n\x1b[2m[Helmor] Running stop.command: {}\x1b[0m\r\n",
+                "\r\n\x1b[2m[Vexwing] Running stop.command: {}\x1b[0m\r\n",
                 stop.command
             ),
         });
@@ -657,14 +657,14 @@ fn graceful_kill(handle: ProcessHandle) {
         let elapsed_ms = started.elapsed().as_millis();
         let footer = match outcome {
             StopOutcome::CleanExit => format!(
-                "\r\n\x1b[2m[Helmor] stop.command exited cleanly in {elapsed_ms}ms\x1b[0m\r\n"
+                "\r\n\x1b[2m[Vexwing] stop.command exited cleanly in {elapsed_ms}ms\x1b[0m\r\n"
             ),
             StopOutcome::NonZeroExit(code) => format!(
-                "\r\n\x1b[33m[Helmor] stop.command exited with code {} after {elapsed_ms}ms\x1b[0m\r\n",
+                "\r\n\x1b[33m[Vexwing] stop.command exited with code {} after {elapsed_ms}ms\x1b[0m\r\n",
                 code.map(|c| c.to_string()).unwrap_or_else(|| "?".to_string())
             ),
             StopOutcome::SpawnFailed(err) => format!(
-                "\r\n\x1b[33m[Helmor] stop.command failed to spawn ({err}) — proceeding with force-kill\x1b[0m\r\n"
+                "\r\n\x1b[33m[Vexwing] stop.command failed to spawn ({err}) — proceeding with force-kill\x1b[0m\r\n"
             ),
         };
         let _ = stop.event_tx.send(ScriptEvent::Stdout { data: footer });

@@ -480,7 +480,7 @@ export function resolveVendorTarget(options?: {
 
 	if (hostPlatform !== "darwin") {
 		throw new Error(
-			`[stage-vendor] Helmor only builds on macOS, Windows and Linux; host platform is ${hostPlatform}`,
+			`[stage-vendor] Vexwing only builds on macOS, Windows and Linux; host platform is ${hostPlatform}`,
 		);
 	}
 

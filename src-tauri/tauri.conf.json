@@ -1,8 +1,8 @@
 {
 	"$schema": "https://schema.tauri.app/config/2",
-	"productName": "Helmor",
+	"productName": "Vexwing",
 	"version": "0.46.0",
-	"identifier": "ai.helmor.desktop",
+	"identifier": "com.vexhive.vexwing",
 	"build": {
 		"beforeDevCommand": "bun x vite",
 		"devUrl": "http://localhost:1420",
@@ -18,7 +18,7 @@
 		"updater": {
 			"pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDM5QkE5MEUwRjc5N0EzQ0QKUldUTm81ZjM0SkM2T2RweXFnOTYvanRkSENTRW9Zc25sMXRmeFlxazN1MFNZdjZPb2crVWNISzMK",
 			"endpoints": [
-				"https://github.com/dohooo/helmor/releases/latest/download/latest.json"
+				"https://github.com/DR-Vexhive-SG/helmor/releases/latest/download/latest.json"
 			]
 		}
 	},
@@ -26,7 +26,7 @@
 		"macOSPrivateApi": true,
 		"windows": [
 			{
-				"title": "Helmor",
+				"title": "Vexwing",
 				"width": 1300,
 				"height": 810,
 				"minWidth": 900,
@@ -57,7 +57,9 @@
 		"targets": "all",
 		"externalBin": ["../sidecar/dist/helmor-sidecar"],
 		"resources": {
-			"../sidecar/dist/vendor/": "vendor"
+			"../sidecar/dist/vendor/": "vendor",
+			"../NOTICE": "NOTICE",
+			"../LICENSE": "LICENSE"
 		},
 		"icon": [
 			"icons/32x32.png",

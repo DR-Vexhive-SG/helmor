@@ -1,4 +1,4 @@
-// Minimum set of IPC command responses needed to boot the Helmor React shell
+// Minimum set of IPC command responses needed to boot the Vexwing React shell
 // in a browser without a Rust backend.
 //
 // Mirrors the switch in src/test/setup.ts — keep them in sync when the boot

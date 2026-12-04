@@ -227,7 +227,7 @@ pub async fn list_all_agent_model_sections() -> CmdResult<Vec<AgentModelSection>
     Ok(queries::fetch_all_agent_model_sections())
 }
 
-/// Return the provider-capability table for every provider Helmor
+/// Return the provider-capability table for every provider Vexwing
 /// ships today. Static — no DB hit, no IPC fan-out — so callers are
 /// expected to cache the result for the lifetime of the app. Drives
 /// the composer's feature-flag branches (active-goal interception,

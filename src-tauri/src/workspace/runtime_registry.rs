@@ -1,5 +1,5 @@
 //! Runtime process registry — tracks every PTY-backed script /
-//! terminal Helmor spawns so a crash recovery sweep can identify
+//! terminal Vexwing spawns so a crash recovery sweep can identify
 //! stale processes on the next launch.
 //!
 //! Design goals (conservative-on-purpose):
@@ -117,7 +117,7 @@ pub fn record_ended(id: &str) -> Result<()> {
     Ok(())
 }
 
-/// Stamp only the runtime rows that match process identities Helmor just
+/// Stamp only the runtime rows that match process identities Vexwing just
 /// proved gone, leaving prior maybe-alive stale rows open so the next
 /// startup can keep reporting them.
 pub fn record_processes_ended(processes: &[RuntimeProcessIdentity]) -> Result<usize> {

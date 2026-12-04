@@ -30,9 +30,9 @@ vi.mock("@/lib/api", async () => {
 	const actual = await vi.importActual<typeof api>("@/lib/api");
 	return {
 		...actual,
-		findExistingHelmorRepo: vi.fn(),
-		createHelmorIssue: vi.fn(),
-		forkHelmorUpstream: vi.fn(),
+		findExistingVexwingRepo: vi.fn(),
+		createVexwingIssue: vi.fn(),
+		forkVexwingUpstream: vi.fn(),
 		cloneRepositoryFromUrl: vi.fn(),
 		prepareWorkspaceFromRepo: vi.fn(),
 		finalizeWorkspaceFromRepo: vi.fn(),
@@ -96,7 +96,7 @@ afterEach(() => {
 beforeEach(() => {
 	vi.resetAllMocks();
 	setGithubConnected(true);
-	mockedApi.findExistingHelmorRepo.mockResolvedValue(null);
+	mockedApi.findExistingVexwingRepo.mockResolvedValue(null);
 });
 
 describe("FeedbackDialog — input step", () => {
@@ -142,7 +142,7 @@ describe("FeedbackDialog — input step", () => {
 
 describe("FeedbackDialog — create issue flow", () => {
 	it("requires a second click to confirm, then sends via API and shows a toast", async () => {
-		mockedApi.createHelmorIssue.mockResolvedValue({
+		mockedApi.createVexwingIssue.mockResolvedValue({
 			url: "https://github.com/dohooo/helmor/issues/7",
 			number: 7,
 		});
@@ -156,14 +156,14 @@ describe("FeedbackDialog — create issue flow", () => {
 
 		// First click arms the confirmation UI but doesn't send.
 		await user.click(createIssue);
-		expect(mockedApi.createHelmorIssue).not.toHaveBeenCalled();
+		expect(mockedApi.createVexwingIssue).not.toHaveBeenCalled();
 		expect(await screen.findByText(/confirm\?/i)).toBeInTheDocument();
 
 		// Second click actually sends.
 		await user.click(screen.getByRole("button", { name: /confirm send/i }));
 
 		await waitFor(() =>
-			expect(mockedApi.createHelmorIssue).toHaveBeenCalledWith(
+			expect(mockedApi.createVexwingIssue).toHaveBeenCalledWith(
 				"Dark mode plz",
 				"",
 			),
@@ -199,7 +199,7 @@ describe("FeedbackDialog — create issue flow", () => {
 	});
 
 	it("surfaces API failure via an error toast and leaves the input intact", async () => {
-		mockedApi.createHelmorIssue.mockRejectedValue(new Error("rate limited"));
+		mockedApi.createVexwingIssue.mockRejectedValue(new Error("rate limited"));
 
 		const { user } = renderDialog();
 
@@ -224,7 +224,7 @@ describe("FeedbackDialog — create issue flow", () => {
 
 describe("FeedbackDialog — quick fix flow", () => {
 	it("skips fork + clone when a local helmor repo already exists", async () => {
-		mockedApi.findExistingHelmorRepo.mockResolvedValue({
+		mockedApi.findExistingVexwingRepo.mockResolvedValue({
 			repoId: "repo-1",
 			repoName: "helmor",
 		});
@@ -232,7 +232,7 @@ describe("FeedbackDialog — quick fix flow", () => {
 		const { user } = renderDialog();
 
 		await waitFor(() =>
-			expect(mockedApi.findExistingHelmorRepo).toHaveBeenCalled(),
+			expect(mockedApi.findExistingVexwingRepo).toHaveBeenCalled(),
 		);
 
 		await user.type(
@@ -246,11 +246,11 @@ describe("FeedbackDialog — quick fix flow", () => {
 		expect(
 			await screen.findByRole("button", { name: /send to agent/i }),
 		).toBeInTheDocument();
-		expect(mockedApi.forkHelmorUpstream).not.toHaveBeenCalled();
+		expect(mockedApi.forkVexwingUpstream).not.toHaveBeenCalled();
 	});
 
 	it("Send to agent invokes onSubmitPrompt with the draft and closes the dialog", async () => {
-		mockedApi.findExistingHelmorRepo.mockResolvedValue({
+		mockedApi.findExistingVexwingRepo.mockResolvedValue({
 			repoId: "repo-9",
 			repoName: "helmor",
 		});

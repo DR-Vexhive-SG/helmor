@@ -1,8 +1,8 @@
 # Agents & models
 
-Helmor is agent-agnostic: it orchestrates the agents you already use, with
+Vexwing is agent-agnostic: it orchestrates the agents you already use, with
 the accounts you already have. All agent CLIs are bundled inside the app —
-there is nothing to install, and Helmor never proxies your traffic through its
+there is nothing to install, and Vexwing never proxies your traffic through its
 own servers.
 
 ## Supported agents
@@ -14,7 +14,7 @@ own servers.
 | **Cursor** | Cursor API key (Settings → Models) | Cursor's agent models; the section appears once a key is set |
 | **OpenCode** | Providers from your `~/.config/opencode/opencode.jsonc` | Bring any OpenCode-compatible provider/model |
 
-If you are already signed in to Claude Code or Codex on this machine, Helmor
+If you are already signed in to Claude Code or Codex on this machine, Vexwing
 picks the login up automatically. Otherwise, onboarding (or Settings) walks
 you through signing in.
 
@@ -34,7 +34,7 @@ models, even within one workspace. A default model for new sessions is set in
 Most models expose an **effort** dropdown next to the model picker: `low`,
 `medium`, `high`, `xhigh`, up to `max` depending on the model. Higher effort
 means deeper reasoning and longer runs; lower effort is snappier for mechanical
-tasks. Helmor remembers your choice per session.
+tasks. Vexwing remembers your choice per session.
 
 ## Modes
 
@@ -67,18 +67,18 @@ Claude Code sessions load the MCP servers you have configured for the project
 (and your user-scope servers), exactly as they would in the terminal. Tools
 that ask questions or request input pop a form right in the conversation.
 
-Helmor itself can also *be* an MCP server for other tools — see
+Vexwing itself can also *be* an MCP server for other tools — see
 [CLI & MCP](../reference/cli-and-mcp.md).
 
 ## Local models
 
-Helmor bundles a llama.cpp runtime used for small on-device features (like
+Vexwing bundles a llama.cpp runtime used for small on-device features (like
 automatic session titles), with models managed under **Settings → Local LLM**.
 Your prompts to coding agents always go to the provider you selected — never
 to a third party.
 
 ## Network and proxies
 
-Agent processes inherit your proxy configuration: Helmor can follow the macOS
+Agent processes inherit your proxy configuration: Vexwing can follow the macOS
 system proxy or use a custom HTTP/SOCKS5 proxy (**Settings**). This applies to
 Claude Code, Codex, and Cursor traffic alike.

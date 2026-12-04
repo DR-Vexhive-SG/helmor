@@ -26,7 +26,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { CodexGoalState } from "@/lib/api";
-import { createHelmorQueryClient, helmorQueryKeys } from "@/lib/query-client";
+import { createVexwingQueryClient, helmorQueryKeys } from "@/lib/query-client";
 
 const apiMockState = vi.hoisted(() => ({
 	mutateCodexGoal: vi.fn(),
@@ -60,7 +60,7 @@ function pausedGoal(): CodexGoalState {
 }
 
 function renderWithGoal(goal: CodexGoalState | null, onResume?: () => void) {
-	const queryClient = createHelmorQueryClient();
+	const queryClient = createVexwingQueryClient();
 	queryClient.setQueryData(helmorQueryKeys.sessionCodexGoal("session-1"), goal);
 	return render(
 		<QueryClientProvider client={queryClient}>

@@ -1,5 +1,5 @@
 /**
- * Pure helpers translating ACP wire shapes ↔ Helmor's namespaced `kimi/*`
+ * Pure helpers translating ACP wire shapes ↔ Vexwing's namespaced `kimi/*`
  * passthrough events + prompt content blocks. Keeping this side-effect-free
  * makes the manager thin and these mappings unit-testable in isolation.
  *
@@ -160,7 +160,7 @@ export interface TranslatedUpdate {
 
 /**
  * Map one ACP `session/update` to a namespaced passthrough event and/or a
- * side-channel action. Returns `{}` for updates Helmor ignores (e.g. the
+ * side-channel action. Returns `{}` for updates Vexwing ignores (e.g. the
  * user-message echo, mode/config/session-info updates).
  */
 export function translateSessionUpdate(

@@ -1,5 +1,5 @@
 {
-  description = "Helmor - Local-first desktop app development environment";
+  description = "Vexwing - Local-first desktop app development environment";
 
   inputs = {
     # Use 24.11 stable - last known release with working Darwin SDK
@@ -100,13 +100,13 @@
             export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath linuxInputs}:$LD_LIBRARY_PATH"
           '' else ""}
 
-          # Helmor data directory (optional override)
+          # Vexwing data directory (optional override)
           # export HELMOR_DATA_DIR="$HOME/helmor-dev"
 
-          # Helmor logging (optional override)
+          # Vexwing logging (optional override)
           # export HELMOR_LOG=debug
 
-          echo "🚀 Helmor development environment loaded!"
+          echo "🚀 Vexwing development environment loaded!"
           echo ""
           echo "📦 Available tools:"
           echo "  - bun $(bun --version)"

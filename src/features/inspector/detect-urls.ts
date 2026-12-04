@@ -31,7 +31,7 @@ const ANSI_RE = new RegExp(
 const LOCAL_URL_RE =
 	/\bhttps?:\/\/(?:localhost|127\.0\.0\.1|0\.0\.0\.0)(?::\d+)?(?:\/[^\s"'`<>)\]]*)?/gi;
 
-// Marker a run script prints to declare the URL Helmor should offer in the
+// Marker a run script prints to declare the URL Vexwing should offer in the
 // Open menu. Anchored to the start of a line (leading whitespace allowed) so
 // it can't be triggered by a URL appearing mid-prose. The host part is
 // deliberately unrestricted — unlike LOCAL_URL_RE this must accept named

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize Helmor terminal/run-script logs for debugging evidence."""
+"""Summarize Vexwing terminal/run-script logs for debugging evidence."""
 
 from __future__ import annotations
 

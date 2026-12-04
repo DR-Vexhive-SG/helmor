@@ -92,10 +92,10 @@ pub fn completions(shell: CompletionShell) -> Result<()> {
 pub fn quit() -> Result<()> {
     if service::is_app_running() {
         anyhow::bail!(
-            "Helmor is running but the CLI cannot stop it remotely yet. \
-             Close the app from the menu bar (Helmor → Quit) or press ⌘Q."
+            "Vexwing is running but the CLI cannot stop it remotely yet. \
+             Close the app from the menu bar (Vexwing → Quit) or press ⌘Q."
         );
     }
-    println!("Helmor is not running.");
+    println!("Vexwing is not running.");
     Ok(())
 }

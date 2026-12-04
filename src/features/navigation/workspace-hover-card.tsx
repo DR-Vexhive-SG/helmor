@@ -17,7 +17,7 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { HelmorThinkingIndicator } from "@/components/helmor-thinking-indicator";
+import { VexwingThinkingIndicator } from "@/components/helmor-thinking-indicator";
 import {
 	LazyStreamdown,
 	preloadStreamdown,
@@ -296,7 +296,7 @@ export function formatElapsed(ms: number): string {
 	return remMin > 0 ? `${hr}h ${remMin}m` : `${hr}h`;
 }
 
-/** "Running for X" timer next to the Helmor logo. Start time = last user
+/** "Running for X" timer next to the Vexwing logo. Start time = last user
  *  message's optimistic createdAt (in thread cache the moment Send is hit). */
 function StreamingElapsed({
 	workspaceId,
@@ -697,10 +697,10 @@ export function WorkspaceHoverCard({
 						) : null}
 					</div>
 
-					{/* Title row + Helmor logo + elapsed timer (when streaming). */}
+					{/* Title row + Vexwing logo + elapsed timer (when streaming). */}
 					<div className="flex items-start gap-2">
 						{isSending ? (
-							<HelmorThinkingIndicator size={14} className="mt-0.5 shrink-0" />
+							<VexwingThinkingIndicator size={14} className="mt-0.5 shrink-0" />
 						) : null}
 						<div className="min-w-0 flex-1 text-body font-semibold leading-snug text-foreground line-clamp-2">
 							{title}

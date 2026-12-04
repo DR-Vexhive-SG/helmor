@@ -96,7 +96,7 @@ pub struct BundledAgentPaths {
 /// onboarding so login-status checks + login terminals don't depend on
 /// the user having the CLIs on PATH.
 ///
-/// Dev intentionally returns empty so callers fall back to PATH — Helmor
+/// Dev intentionally returns empty so callers fall back to PATH — Vexwing
 /// should not silently prefer one of the sidecar's `node_modules`
 /// binaries over whatever the developer has installed.
 pub fn resolve_bundled_agent_paths() -> BundledAgentPaths {
@@ -718,12 +718,12 @@ fn resolve_sidecar_path() -> Result<PathBuf> {
 
     // 3. Production: compiled binary placed by Tauri externalBin.
     //    Tauri puts external binaries next to the main executable
-    //    (e.g. Helmor.app/Contents/MacOS/helmor-sidecar on macOS,
-    //     C:\Program Files\Helmor\helmor-sidecar.exe on Windows).
+    //    (e.g. Vexwing.app/Contents/MacOS/helmor-sidecar on macOS,
+    //     C:\Program Files\Vexwing\helmor-sidecar.exe on Windows).
     if let Ok(exe) = std::env::current_exe() {
         if let Some(exe_dir) = exe.parent() {
             // Windows: Tauri CLI emits externalBins with the same .exe suffix
-            // as the parent Helmor binary. On Unix, no extension.
+            // as the parent Vexwing binary. On Unix, no extension.
             let binary_name = if cfg!(windows) {
                 "helmor-sidecar.exe"
             } else {
@@ -932,8 +932,8 @@ mod tests {
         };
 
         let root = tempfile::tempdir().unwrap();
-        let exe = root.path().join("Helmor.app/Contents/MacOS/Helmor");
-        let resources = root.path().join("Helmor.app/Contents/Resources/vendor");
+        let exe = root.path().join("Vexwing.app/Contents/MacOS/Vexwing");
+        let resources = root.path().join("Vexwing.app/Contents/Resources/vendor");
         std::fs::create_dir_all(resources.join("claude-code")).unwrap();
         std::fs::create_dir_all(resources.join("codex")).unwrap();
         std::fs::create_dir_all(resources.join("opencode")).unwrap();

@@ -160,8 +160,8 @@ mod tests {
     #[test]
     fn resolve_finds_binaries_under_resources_vendor() {
         let root = tempfile::tempdir().unwrap();
-        let exe = root.path().join("Helmor.app/Contents/MacOS/Helmor");
-        let vendor = root.path().join("Helmor.app/Contents/Resources/vendor");
+        let exe = root.path().join("Vexwing.app/Contents/MacOS/Vexwing");
+        let vendor = root.path().join("Vexwing.app/Contents/Resources/vendor");
         write_vendor_binaries(&vendor);
 
         let paths = resolve_for_exe(&exe).unwrap();
@@ -174,8 +174,8 @@ mod tests {
     fn resolve_finds_binaries_next_to_exe() {
         // Windows (NSIS/MSI) layout: resources installed beside the exe.
         let root = tempfile::tempdir().unwrap();
-        let exe = root.path().join("Helmor/helmor.exe");
-        let vendor = root.path().join("Helmor/vendor");
+        let exe = root.path().join("Vexwing/helmor.exe");
+        let vendor = root.path().join("Vexwing/vendor");
         write_vendor_binaries(&vendor);
 
         let paths = resolve_for_exe(&exe).unwrap();
@@ -187,7 +187,7 @@ mod tests {
     #[test]
     fn resolve_returns_none_when_binaries_missing() {
         let root = tempfile::tempdir().unwrap();
-        let exe = root.path().join("Helmor.app/Contents/MacOS/Helmor");
+        let exe = root.path().join("Vexwing.app/Contents/MacOS/Vexwing");
         let paths = resolve_for_exe(&exe).unwrap();
         assert!(paths.gh.is_none());
         assert!(paths.glab.is_none());
@@ -210,8 +210,8 @@ mod tests {
     #[test]
     fn app_bundle_paths_win_over_debug_vendor() {
         let root = tempfile::tempdir().unwrap();
-        let exe = root.path().join("Helmor.app/Contents/MacOS/Helmor");
-        let app_vendor = root.path().join("Helmor.app/Contents/Resources/vendor");
+        let exe = root.path().join("Vexwing.app/Contents/MacOS/Vexwing");
+        let app_vendor = root.path().join("Vexwing.app/Contents/Resources/vendor");
         let dev_vendor = root.path().join("sidecar/dist/vendor");
         write_vendor_binaries(&app_vendor);
         write_vendor_binaries(&dev_vendor);

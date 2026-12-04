@@ -25,7 +25,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import type { PendingPermission } from "@/features/conversation/hooks/use-streaming";
 import type { PendingUserInput } from "@/features/conversation/pending-user-input";
 import type { AgentModelSection } from "@/lib/api";
-import { createHelmorQueryClient } from "@/lib/query-client";
+import { createVexwingQueryClient } from "@/lib/query-client";
 import { WorkspaceComposer } from "./index";
 
 // ── Mock fixtures ─────────────────────────────────────────────────────
@@ -207,7 +207,7 @@ function baseComposerProps(contextKey: string): ComposerProps {
 let sharedQueryClient: QueryClient | null = null;
 function getQueryClient(): QueryClient {
 	if (sharedQueryClient == null) {
-		sharedQueryClient = createHelmorQueryClient();
+		sharedQueryClient = createVexwingQueryClient();
 	}
 	return sharedQueryClient;
 }

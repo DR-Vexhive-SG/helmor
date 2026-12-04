@@ -5,7 +5,7 @@
 //!
 //! ## Tool catalog (Phase B)
 //!
-//! This MCP surface exposes Helmor's domain operations that don't
+//! This MCP surface exposes Vexwing's domain operations that don't
 //! require Tauri runtime state (no `AppHandle`, no `ScriptProcessManager`,
 //! no `ActiveStreams`).
 //!

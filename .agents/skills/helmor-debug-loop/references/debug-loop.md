@@ -1,4 +1,4 @@
-# Helmor Debug Loop Reference
+# Vexwing Debug Loop Reference
 
 Use this reference after loading `SKILL.md` when a bug needs iterative local verification.
 

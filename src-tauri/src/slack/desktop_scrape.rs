@@ -489,7 +489,7 @@ fn read_d_cookie(cookies_path: &Path, data_dir: &Path) -> Result<String> {
 /// the `keyring` crate / Security Framework directly: the item's ACL
 /// is restricted to binaries Slack signed, so a direct SF call returns
 /// "no matching entry"; spawning `security` causes macOS to show a
-/// one-time "Allow Helmor to access 'Slack Safe Storage'?" prompt and
+/// one-time "Allow Vexwing to access 'Slack Safe Storage'?" prompt and
 /// remember the approval. That tradeoff is fine — the user just
 /// clicked "Import from Slack desktop".
 ///

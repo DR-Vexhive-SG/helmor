@@ -71,7 +71,7 @@ export function QuickPanelActions({
 			</ActionButton>
 			{selectedWorkspaceId ? (
 				<ActionButton
-					label="openHelmor"
+					label="openVexwing"
 					onClick={() =>
 						void revealWorkspaceInMainWindow(
 							selectedWorkspaceId,

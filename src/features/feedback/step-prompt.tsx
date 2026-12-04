@@ -2,7 +2,7 @@ import { Send } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import type { ExistingHelmorRepo } from "@/lib/api";
+import type { ExistingVexwingRepo } from "@/lib/api";
 import { I18nText } from "@/lib/i18n";
 
 import { buildPromptTemplate } from "./helpers";
@@ -10,7 +10,7 @@ import { buildPromptTemplate } from "./helpers";
 type StepPromptProps = {
 	input: string;
 	draftPrompt: string;
-	existing: ExistingHelmorRepo | null;
+	existing: ExistingVexwingRepo | null;
 	onEditPrompt: (prompt: string) => void;
 	onSubmit: () => void;
 };
@@ -43,7 +43,7 @@ export function StepPrompt({
 				{existing ? (
 					<>
 						{" "}
-						<I18nText source="reusingLocalHelmorRepo" />
+						<I18nText source="reusingLocalVexwingRepo" />
 					</>
 				) : null}
 			</p>

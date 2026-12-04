@@ -15,7 +15,7 @@ type Options = {
 	processPendingCliSends: () => Promise<void> | void;
 	reloadSettings: () => Promise<void> | void;
 	/**
-	 * "Open in Helmor" from the quick panel. Wired in the MAIN window only —
+	 * "Open in Vexwing" from the quick panel. Wired in the MAIN window only —
 	 * the event broadcasts to every webview, and the quick panel must not
 	 * navigate itself.
 	 */

@@ -814,7 +814,7 @@ export const WorkspaceComposerContainer = memo(
 		const slashCommandsResponse = slashCommandsQuery.data;
 		const agentSlashCommands =
 			slashCommandsResponse?.commands ?? EMPTY_SLASH_COMMANDS;
-		// Prepend Helmor's host-app commands (e.g. /add-dir) so they always
+		// Prepend Vexwing's host-app commands (e.g. /add-dir) so they always
 		// show at the top of the popup, even before the agent-supplied list
 		// has loaded.
 		const slashCommands = useMemo<readonly SlashCommandEntry[]>(() => {

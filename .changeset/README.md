@@ -9,7 +9,7 @@ The skill creates the Changesets entry and, when the PR deserves an in-app
 
 Changesets still owns release notes and version syncing for `package.json`,
 `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json`; the release skill is
-the project wrapper that keeps those files and Helmor's in-app announcement
+the project wrapper that keeps those files and Vexwing's in-app announcement
 flow aligned.
 
 Only bypass the skill when you intentionally want a raw changeset with no

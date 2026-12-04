@@ -1,6 +1,6 @@
 {
 	"name": "@helmor/sidecar",
-	"description": "Helmor's agent-orchestration sidecar process (Claude Agent SDK + Codex CLI).",
+	"description": "Vexwing's agent-orchestration sidecar process (Claude Agent SDK + Codex CLI).",
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",

@@ -68,7 +68,7 @@ describe("vendor platform boundary", () => {
 				hostArch: "x64",
 				env: {},
 			}),
-		).toThrow("Helmor only builds on macOS");
+		).toThrow("Vexwing only builds on macOS");
 		expect(() =>
 			resolveVendorTarget({
 				hostPlatform: "darwin",

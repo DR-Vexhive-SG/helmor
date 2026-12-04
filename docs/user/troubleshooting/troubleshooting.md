@@ -2,7 +2,7 @@
 
 ## First stop: the logs
 
-Helmor writes structured JSONL logs to `~/helmor/logs/`. When something
+Vexwing writes structured JSONL logs to `~/helmor/logs/`. When something
 misbehaves, the most recent file there usually says why. Attach the relevant
 lines when reporting a bug.
 
@@ -18,7 +18,7 @@ Symptoms: PR status missing, *Create PR* / *Merge* failing with auth errors.
 
 ## Workspace creation fails
 
-- **"Repository has no remote"** — Helmor needs at least one git remote
+- **"Repository has no remote"** — Vexwing needs at least one git remote
   (usually `origin`) to create worktree workspaces. Add one:
   `git remote add origin <url>`.
 - **Branch name collisions** — if a branch with the generated name already
@@ -38,7 +38,7 @@ see [Configure your project](../get-started/configure-your-project.md).
 *Pull Latest* stashes your uncommitted work, merges the target branch, and
 restores the stash. Two things can conflict:
 
-- **The merge itself** — Helmor aborts cleanly and offers
+- **The merge itself** — Vexwing aborts cleanly and offers
   **Resolve Conflicts**, which dispatches an agent at the conflict markers.
   You can also resolve by hand in the editor or a terminal.
 - **The stash restore** — your uncommitted changes overlap the merged ones.
@@ -77,6 +77,6 @@ menu and `helmor workspace archive` both work.
 ## Still stuck?
 
 - [Discord](https://discord.gg/ukyyuNfnDp) — fastest answers
-- The feedback button at the bottom of Helmor's sidebar (can attach
+- The feedback button at the bottom of Vexwing's sidebar (can attach
   screenshots)
 - [GitHub issues](https://github.com/dohooo/helmor/issues)

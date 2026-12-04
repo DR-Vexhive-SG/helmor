@@ -113,7 +113,7 @@ describe("QuickSwitchOverlay", () => {
 	});
 
 	it("prefers session title over branch-derived row.title (no duplication)", () => {
-		// Mirrors a real Helmor row where `row.title` is itself derived from
+		// Mirrors a real Vexwing row where `row.title` is itself derived from
 		// the branch — without the shared title chain we'd render
 		// "Cmd Tab Switcher" twice (once as title, once as subtitle).
 		const rows = new Map([

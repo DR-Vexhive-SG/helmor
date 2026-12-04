@@ -1,8 +1,8 @@
-//! Client for the Helmor companion registry Worker (`apps/registry`).
+//! Client for the Vexwing companion registry Worker (`apps/registry`).
 //!
 //! Called exactly twice per stable-URL lifecycle: once to allocate a
 //! `remote-<random>.helmor.ai` hostname for this desktop's tunnel, and once to
-//! tear it down. The Worker writes the CNAME; Helmor never sees user traffic.
+//! tear it down. The Worker writes the CNAME; Vexwing never sees user traffic.
 
 use anyhow::{anyhow, Result};
 use serde::Deserialize;

@@ -210,7 +210,7 @@ export type AgentModelSection = {
 	options: AgentModelOption[];
 };
 
-/** Wire strings the sidecars accept for permission mode. Helmor models
+/** Wire strings the sidecars accept for permission mode. Vexwing models
  *  permission as a binary: `plan` (read-only) or full access. */
 export type PermissionModeLiteral = "plan" | "bypassPermissions";
 
@@ -827,19 +827,19 @@ export async function getCliStatus(): Promise<CliStatus> {
 	return await invoke<CliStatus>("get_cli_status");
 }
 
-export type HelmorSkillsStatus = {
+export type VexwingSkillsStatus = {
 	installed: boolean;
 	claude: boolean;
 	codex: boolean;
 	command: string;
 };
 
-export async function getHelmorSkillsStatus(): Promise<HelmorSkillsStatus> {
+export async function getVexwingSkillsStatus(): Promise<VexwingSkillsStatus> {
 	try {
-		return await invoke<HelmorSkillsStatus>("get_helmor_skills_status");
+		return await invoke<VexwingSkillsStatus>("get_helmor_skills_status");
 	} catch (error) {
 		throw new Error(
-			describeInvokeError(error, "Unable to load Helmor skills status."),
+			describeInvokeError(error, "Unable to load Vexwing skills status."),
 		);
 	}
 }
@@ -901,40 +901,42 @@ export async function installCli(): Promise<CliStatus> {
 	return await invoke<CliStatus>("install_cli");
 }
 
-export async function installHelmorSkills(): Promise<HelmorSkillsStatus> {
+export async function installVexwingSkills(): Promise<VexwingSkillsStatus> {
 	try {
-		return await invoke<HelmorSkillsStatus>("install_helmor_skills");
+		return await invoke<VexwingSkillsStatus>("install_helmor_skills");
 	} catch (error) {
 		throw new Error(
-			describeInvokeError(error, "Unable to install Helmor skills."),
+			describeInvokeError(error, "Unable to install Vexwing skills."),
 		);
 	}
 }
 
 /**
- * Combined snapshot for the Settings → General "Helmor components"
+ * Combined snapshot for the Settings → General "Vexwing components"
  * row. Pairs the live CLI / Skills status with whatever the per-version
  * silent startup check cached. `lastCheckedVersion === currentVersion`
  * means the silent pass finished cleanly for this build; mismatch (or
  * null) means it never completed and the panel should surface a nudge.
  */
-export type HelmorComponentsUpdateCheck = {
+export type VexwingComponentsUpdateCheck = {
 	cli: CliStatus;
-	skills: HelmorSkillsStatus;
+	skills: VexwingSkillsStatus;
 	lastCheckedVersion: string | null;
 	currentVersion: string;
 	cliError: string | null;
 	skillsError: string | null;
 };
 
-export async function getHelmorComponentsUpdateCheck(): Promise<HelmorComponentsUpdateCheck> {
-	return await invoke<HelmorComponentsUpdateCheck>(
+export async function getVexwingComponentsUpdateCheck(): Promise<VexwingComponentsUpdateCheck> {
+	return await invoke<VexwingComponentsUpdateCheck>(
 		"get_helmor_components_update_check",
 	);
 }
 
-export async function recheckHelmorComponents(): Promise<HelmorComponentsUpdateCheck> {
-	return await invoke<HelmorComponentsUpdateCheck>("recheck_helmor_components");
+export async function recheckVexwingComponents(): Promise<VexwingComponentsUpdateCheck> {
+	return await invoke<VexwingComponentsUpdateCheck>(
+		"recheck_helmor_components",
+	);
 }
 
 export async function enterOnboardingWindowMode(): Promise<void> {
@@ -4693,12 +4695,12 @@ export type ForkResult = {
 	htmlUrl: string;
 };
 
-export type ExistingHelmorRepo = {
+export type ExistingVexwingRepo = {
 	repoId: string;
 	repoName: string;
 };
 
-export async function forkHelmorUpstream(): Promise<ForkResult> {
+export async function forkVexwingUpstream(): Promise<ForkResult> {
 	return invoke<ForkResult>("fork_helmor_upstream");
 }
 
@@ -4707,15 +4709,15 @@ export type IssueResult = {
 	number: number;
 };
 
-export async function createHelmorIssue(
+export async function createVexwingIssue(
 	title: string,
 	body: string,
 ): Promise<IssueResult> {
 	return invoke<IssueResult>("create_helmor_issue", { title, body });
 }
 
-export async function findExistingHelmorRepo(): Promise<ExistingHelmorRepo | null> {
-	return invoke<ExistingHelmorRepo | null>("find_existing_helmor_repo");
+export async function findExistingVexwingRepo(): Promise<ExistingVexwingRepo | null> {
+	return invoke<ExistingVexwingRepo | null>("find_existing_helmor_repo");
 }
 
 function describeInvokeError(error: unknown, fallback: string): string {

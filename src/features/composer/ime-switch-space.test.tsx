@@ -14,7 +14,7 @@
  *   - W3C UI Events says nothing normative about IME-switch interruption.
  *   - Chromium typically fires `compositionend` with `event.data` = the raw
  *     buffer (including the IME's segmentation spaces).
- *   - WebKit (Helmor's Tauri target) sometimes does not fire `compositionend`
+ *   - WebKit (Vexwing's Tauri target) sometimes does not fire `compositionend`
  *     at all and lets the text arrive only through `input` events
  *     (WebKit bug 164369).
  *   - Firefox sometimes leaves the widget stuck in composing mode forever
@@ -59,7 +59,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { AgentModelSection } from "@/lib/api";
-import { createHelmorQueryClient } from "@/lib/query-client";
+import { createVexwingQueryClient } from "@/lib/query-client";
 
 vi.mock("@tauri-apps/api/core", () => ({
 	invoke: vi.fn(),
@@ -135,7 +135,7 @@ const MODEL_SECTIONS = [
 ] satisfies AgentModelSection[];
 
 function renderComposer() {
-	const queryClient = createHelmorQueryClient();
+	const queryClient = createVexwingQueryClient();
 	return render(
 		<QueryClientProvider client={queryClient}>
 			<WorkspaceComposer

@@ -183,7 +183,7 @@ fn ensure_agent_hooks_file(
 /// Surgically merge our hook into the user's global `~/.codex/hooks.json`
 /// (Codex has no per-run `--settings`). Only adds our own command to each event
 /// group, preserving any hooks the user already configured. The hook is a no-op
-/// outside Helmor terminals (it checks HELMOR_TERMINAL_SESSION_ID), so a global
+/// outside Vexwing terminals (it checks HELMOR_TERMINAL_SESSION_ID), so a global
 /// install never interferes with the user's own codex runs.
 fn ensure_codex_hooks(cli_path: &str) -> anyhow::Result<()> {
     let home = std::env::var("HOME").map_err(|_| anyhow::anyhow!("HOME not set"))?;

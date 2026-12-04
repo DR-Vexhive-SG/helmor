@@ -1,4 +1,4 @@
-//! CLI launcher install seam — *where* and *how* Helmor installs its managed
+//! CLI launcher install seam — *where* and *how* Vexwing installs its managed
 //! `helmor` CLI launcher for the current OS.
 //!
 //! The macOS/Unix implementation is the reference behavior: a symlink at
@@ -130,14 +130,14 @@ mod windows_impl {
         shim_dir().join(format!("{cli_name}.cmd"))
     }
 
-    /// `%LOCALAPPDATA%\Helmor\bin` — beside the NSIS per-user install root, so a
-    /// user-scope uninstall that clears `%LOCALAPPDATA%\Helmor` removes it too.
+    /// `%LOCALAPPDATA%\Vexwing\bin` — beside the NSIS per-user install root, so a
+    /// user-scope uninstall that clears `%LOCALAPPDATA%\Vexwing` removes it too.
     fn shim_dir() -> PathBuf {
         std::env::var_os("LOCALAPPDATA")
             .map(PathBuf::from)
             .or_else(crate::platform::paths::home_dir)
             .unwrap_or_else(|| PathBuf::from("."))
-            .join("Helmor")
+            .join("Vexwing")
             .join("bin")
     }
 
@@ -167,7 +167,7 @@ mod windows_impl {
         Ok(())
     }
 
-    /// Extract the forwarding target from a Helmor `.cmd` shim, if it is one.
+    /// Extract the forwarding target from a Vexwing `.cmd` shim, if it is one.
     fn read_shim_target(install_path: &Path) -> Option<PathBuf> {
         let content = std::fs::read_to_string(install_path).ok()?;
         for line in content.lines() {

@@ -230,7 +230,7 @@ export function MarketingShell({ data }: { data: RepoData }) {
 						alt=""
 						aria-hidden="true"
 					/>
-					Helmor
+					Vexwing
 				</a>
 				<span className="version">{data.version}</span>
 				<div className="links">
@@ -306,7 +306,7 @@ export function MarketingShell({ data }: { data: RepoData }) {
 					<h1 className="hero">
 						<span className="line2">AI made coding faster.</span>
 						<span className="and" />
-						Helmor is about finishing the rest of the loop.
+						Vexwing is about finishing the rest of the loop.
 					</h1>
 
 					<p className="sub">
@@ -338,14 +338,14 @@ export function MarketingShell({ data }: { data: RepoData }) {
 				<div className="mock-wrap" ref={wrapRef}>
 					<div
 						className="mock-stage"
-						aria-label="Helmor product preview"
+						aria-label="Vexwing product preview"
 						ref={stageRef}
 					>
 						<div className="shot dark-layer">
 							{/* eslint-disable-next-line @next/next/no-img-element */}
 							<img
 								src="/helmor-screenshot-dark.png"
-								alt="Helmor (dark)"
+								alt="Vexwing (dark)"
 								draggable={false}
 							/>
 						</div>
@@ -353,7 +353,7 @@ export function MarketingShell({ data }: { data: RepoData }) {
 							{/* eslint-disable-next-line @next/next/no-img-element */}
 							<img
 								src="/helmor-screenshot-light.png"
-								alt="Helmor (light)"
+								alt="Vexwing (light)"
 								draggable={false}
 							/>
 						</div>

@@ -1,7 +1,7 @@
 // In-app terminal dialog that stores the Vertex gateway token in macOS
 // Keychain. On open it spawns `security add-generic-password -s … -a … -U -w`
 // pre-typed in an embedded PTY; the user pastes the token at the prompt and
-// the secret goes straight into Keychain without passing through Helmor.
+// the secret goes straight into Keychain without passing through Vexwing.
 // Modeled on `forge-connect-dialog` (same Dialog + TerminalOutput shell).
 
 import { X } from "lucide-react";

@@ -1,6 +1,6 @@
 import { test as base, type Page } from "@playwright/test";
 
-// Shared Playwright fixture that boots the Helmor shell past its first-run
+// Shared Playwright fixture that boots the Vexwing shell past its first-run
 // gates so specs start from the main workspace surface:
 //   - stubs `get_app_settings` to mark onboarding completed so the overlay
 //     never appears
@@ -15,11 +15,11 @@ declare global {
 	}
 }
 
-type HelmorFixtures = {
+type VexwingFixtures = {
 	app: Page;
 };
 
-export const test = base.extend<HelmorFixtures>({
+export const test = base.extend<VexwingFixtures>({
 	app: async ({ page }, use) => {
 		await page.addInitScript(() => {
 			window.__HELMOR_E2E__ = {

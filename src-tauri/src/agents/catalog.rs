@@ -809,7 +809,7 @@ fn codex_model(id: &str, label: &str, effort_levels: &[&str]) -> AgentModelOptio
 }
 
 // `alias` is the bare Kimi model alias (what `session/set_model` accepts). The
-// Helmor picker `id` is namespaced `kimi:<alias>` so it can't collide with a
+// Vexwing picker `id` is namespaced `kimi:<alias>` so it can't collide with a
 // claude/codex/cursor id (a custom provider's alias may be e.g. `gpt-4o`);
 // `cli_model` keeps the bare alias for the send round-trip. No effort tiers /
 // fast mode / context ring in v1 (see `provider_capabilities`).
@@ -846,7 +846,7 @@ fn slug_model(
 }
 
 /// Build a Cursor option. Cursor wire ids collide with claude/codex
-/// (e.g. `default` = Claude Opus), so Helmor `id` is namespaced
+/// (e.g. `default` = Claude Opus), so Vexwing `id` is namespaced
 /// `cursor-<wire>`; `cli_model` keeps the bare wire id for `agent.send`.
 fn cursor_model(
     wire_id: &str,
@@ -923,7 +923,7 @@ impl ResolvedModel {
     }
 }
 
-/// Resolve a Helmor model id to provider + cli_model. `provider_hint`
+/// Resolve a Vexwing model id to provider + cli_model. `provider_hint`
 /// is the inbound request's provider field (tie-breaker for ambiguous
 /// ids); falls back to prefix inference (`cursor-`/`composer-` →
 /// cursor, `gpt-` → codex, else claude). For cursor, strips the
@@ -1665,7 +1665,7 @@ mod tests {
     fn cursor_namespaced_id_strips_to_wire_for_cli_model() {
         let _env = crate::testkit::TestEnv::new("cursor-namespaced-id-strips-to-wire-for-");
         // Composer's selected model id from the picker is `cursor-default`
-        // (Helmor namespace). Resolver must emit `cli_model = "default"`
+        // (Vexwing namespace). Resolver must emit `cli_model = "default"`
         // so the SDK's `Cursor.models.list` token survives the round-trip.
         let m = resolve_model("cursor-default", Some("cursor"));
         assert_eq!(m.provider, "cursor");

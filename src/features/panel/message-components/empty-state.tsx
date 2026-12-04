@@ -7,7 +7,7 @@ import {
 	Orbit,
 	Play,
 } from "lucide-react";
-import { HelmorLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
 import {
 	Empty,
 	EmptyContent,
@@ -75,7 +75,7 @@ export function EmptyState({
 				{showEmptyStateMedia ? (
 					<EmptyMedia className="mb-1 text-muted-foreground [&_svg:not([class*='size-'])]:size-7">
 						{isCreatingWorkspace ? (
-							<HelmorLogoAnimated size={28} className="opacity-85" />
+							<VexwingLogoAnimated size={28} className="opacity-85" />
 						) : (
 							<MessageSquareText strokeWidth={1.7} />
 						)}

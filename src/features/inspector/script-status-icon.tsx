@@ -4,7 +4,7 @@ import {
 	CircleQuestionMark,
 	CircleX,
 } from "lucide-react";
-import { HelmorLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
 import { cn } from "@/lib/utils";
 import type { ScriptIconState } from "./hooks/use-script-status";
 
@@ -22,13 +22,13 @@ type ScriptStatusIconProps = {
  * Success / failure reuse the Git-actions PR accent tokens (open-accent
  * green, closed-accent red) so status semantics stay consistent across
  * the inspector. `no-script` and `idle` stay muted — they're neutral
- * states, not alerts. `running` uses the Helmor H logo animation.
+ * states, not alerts. `running` uses the Vexwing H logo animation.
  */
 export function ScriptStatusIcon({ state, className }: ScriptStatusIconProps) {
 	switch (state) {
 		case "running":
 			return (
-				<HelmorLogoAnimated
+				<VexwingLogoAnimated
 					size={11}
 					className={cn("shrink-0 opacity-85", className)}
 				/>

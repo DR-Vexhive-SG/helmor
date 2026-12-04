@@ -79,7 +79,7 @@ export function resolveBinPath(config: ProtocolServerConfig): string {
 // Session DB MUST be isolated from the user's global install: its schema
 // migrates forward and a newer-written DB is unwritable by our bundled binary.
 // (auth.json + the provider's jsonc config stay shared.) Parent of
-// HELMOR_LOG_DIR is the Helmor data dir; fall back to home for
+// HELMOR_LOG_DIR is the Vexwing data dir; fall back to home for
 // standalone/test runs.
 function resolveDbPath(id: string): string {
 	const logDir = process.env.HELMOR_LOG_DIR;
@@ -116,10 +116,10 @@ export function parseServerUrl(
 // `<bin> serve` can re-exec out of the process group we spawn it in, so
 // `process.kill(-pid)` alone sometimes misses the real server. A `ps`-scan
 // catches it. Two matchers, each with a discriminator that CANNOT hit a serve
-// Helmor didn't start (so we never kill the user's own install):
+// Vexwing didn't start (so we never kill the user's own install):
 //   • teardown: the exact ephemeral `--port` we just bound (unique system-wide)
 //   • startup:  our full binary path AND ppid==1 (orphaned → parent already dead,
-//               so never a live sibling Helmor's server)
+//               so never a live sibling Vexwing's server)
 
 interface ServeProcess {
 	readonly pid: number;
@@ -175,7 +175,7 @@ export function matchesServeOnPort(input: {
 
 /** An ORPHANED serve (ppid==1) launched from OUR exact binary path. Full path
  *  rules out a user's separate install; ppid==1 rules out a live sibling
- *  Helmor (whose server still has a live sidecar parent). Returns false for a
+ *  Vexwing (whose server still has a live sidecar parent). Returns false for a
  *  bare (path-less) binary, where we can't tell ours apart — caller skips. */
 export function matchesOrphanedServe(input: {
 	command: string;
@@ -449,9 +449,9 @@ export class OpencodeProtocolServer {
 	}
 
 	/** One-shot at first spawn: SIGTERM/SIGKILL serve processes orphaned by a
-	 *  prior Helmor that died without a clean shutdown (dev rebuild, crash,
+	 *  prior Vexwing that died without a clean shutdown (dev rebuild, crash,
 	 *  force-quit). Matches only our binary path + ppid==1, so it never hits a
-	 *  user's own install or a live sibling Helmor's server. */
+	 *  user's own install or a live sibling Vexwing's server. */
 	private async reapOrphans(): Promise<void> {
 		if (this.orphanReapDone || process.platform === "win32") return;
 		this.orphanReapDone = true;

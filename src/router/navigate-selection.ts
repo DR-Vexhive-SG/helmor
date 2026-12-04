@@ -15,7 +15,7 @@ import {
 	selectionToPath,
 } from "./location-mapping";
 
-// Push/replace the selection into the router. Always `replace` — Helmor has no
+// Push/replace the selection into the router. Always `replace` — Vexwing has no
 // browser back/forward affordance and the memory history stack should not grow
 // (matches the Stage 1 mirror). The discriminated `to` union forces per-arm
 // dispatch so TanStack's `NavigateOptions` gets the matching `params`/`search`.

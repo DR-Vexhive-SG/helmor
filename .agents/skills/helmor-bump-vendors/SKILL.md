@@ -1,12 +1,12 @@
 ---
 name: helmor-bump-vendors
-description: Bump or upgrade the pinned versions of Helmor's bundled agent CLIs, SDKs, and supporting binaries — Claude Code + claude-agent-sdk (lockstep), Codex, Cursor SDK, OpenCode, Kimi, Pi, and gh / glab / cloudflared / llama.cpp / Node. Encodes exactly which files to edit (`sidecar/package.json`, `sidecar/scripts/vendor-platform.ts`), how to source each version and compute its SHA256, the Claude SDK↔CLI lockstep rule, npm dist-tags caveats (latest vs next vs stable), the cross-arch (arm64+x64) SHA requirement, and the mandatory verification gates. Use whenever the user wants to upgrade / bump / update / refresh a bundled agent CLI or SDK version, check whether a vendor is behind latest, or run a dependency version sweep in the Helmor repo.
+description: Bump or upgrade the pinned versions of Vexwing's bundled agent CLIs, SDKs, and supporting binaries — Claude Code + claude-agent-sdk (lockstep), Codex, Cursor SDK, OpenCode, Kimi, Pi, and gh / glab / cloudflared / llama.cpp / Node. Encodes exactly which files to edit (`sidecar/package.json`, `sidecar/scripts/vendor-platform.ts`), how to source each version and compute its SHA256, the Claude SDK↔CLI lockstep rule, npm dist-tags caveats (latest vs next vs stable), the cross-arch (arm64+x64) SHA requirement, and the mandatory verification gates. Use whenever the user wants to upgrade / bump / update / refresh a bundled agent CLI or SDK version, check whether a vendor is behind latest, or run a dependency version sweep in the Vexwing repo.
 ---
 
-# Helmor Bump Vendors
+# Vexwing Bump Vendors
 
 Standardized procedure for upgrading the third-party agent CLIs, SDKs, and helper binaries
-that Helmor pins and bundles. Goal: a correct, verified bump with no guesswork about *where*
+that Vexwing pins and bundles. Goal: a correct, verified bump with no guesswork about *where*
 versions live, *how* to source each SHA256, or *what* to run before declaring it done.
 
 ## The pin sites
@@ -40,7 +40,7 @@ read the relevant section before editing.
    - npm: `bun -e 'console.log((await (await fetch("https://registry.npmjs.org/<pkg>")).json())["dist-tags"])'`
      Target `latest` (the stable channel). `next` is a prerelease — do **not** pin it unless the
      user explicitly asks. claude-code also publishes a conservative `stable` tag that *lags*
-     (e.g. `2.1.179`); Helmor tracks `latest`, not `stable`.
+     (e.g. `2.1.179`); Vexwing tracks `latest`, not `stable`.
    - GitHub-release vendors: check the repo's Releases (or `https://api.github.com/repos/<owner>/<repo>/releases`).
 3. **Edit the pins** (`package.json` and/or the `_VERSION` const). Apply the **Claude lockstep rule**
    and any per-vendor gotcha from the reference.
@@ -99,9 +99,9 @@ What each gate proves:
 ## Breaking-change diligence
 
 Before pinning, read the upstream changelog/release notes across the current→target window. Most
-agent-CLI patch bumps are additive; the risks that matter for Helmor are (a) SDK export/type changes
+agent-CLI patch bumps are additive; the risks that matter for Vexwing are (a) SDK export/type changes
 (typecheck catches these) and (b) stdout event-shape changes (the Rust pipeline contract). Tag each
-notable change *affects Helmor* or *no impact* with reasoning, and surface it before bumping.
+notable change *affects Vexwing* or *no impact* with reasoning, and surface it before bumping.
 
 ## Tools in this skill
 

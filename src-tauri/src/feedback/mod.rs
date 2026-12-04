@@ -18,9 +18,9 @@ use crate::{forge::remote::parse_remote, models::db};
 
 pub mod github_rest;
 
-/// GitHub login (owner) of the Helmor upstream repository.
+/// GitHub login (owner) of the Vexwing upstream repository.
 pub const HELMOR_UPSTREAM_OWNER: &str = "dohooo";
-/// Repository name of the Helmor upstream.
+/// Repository name of the Vexwing upstream.
 pub const HELMOR_UPSTREAM_REPO: &str = "helmor";
 
 /// A local repository already pointing at the helmor source (upstream or a
@@ -31,7 +31,7 @@ pub const HELMOR_UPSTREAM_REPO: &str = "helmor";
 /// fresh workspace on that repo.
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ExistingHelmorRepo {
+pub struct ExistingVexwingRepo {
     pub repo_id: String,
     pub repo_name: String,
 }
@@ -67,11 +67,11 @@ pub(crate) fn matches_helmor_package_json(root_path: &str) -> bool {
         .is_some_and(|n| n.eq_ignore_ascii_case(HELMOR_UPSTREAM_REPO))
 }
 
-/// Find a local Helmor repository registered in Helmor (regardless of whether
+/// Find a local Vexwing repository registered in Vexwing (regardless of whether
 /// it currently has any workspaces). A repo qualifies if EITHER its git
 /// remote points at `github.com/*/helmor` OR its `package.json` `name` is
 /// "helmor".
-pub fn find_existing_helmor_repo() -> Result<Option<ExistingHelmorRepo>> {
+pub fn find_existing_helmor_repo() -> Result<Option<ExistingVexwingRepo>> {
     let conn = db::read_conn()?;
     let mut stmt = conn
         .prepare(
@@ -100,7 +100,7 @@ pub fn find_existing_helmor_repo() -> Result<Option<ExistingHelmorRepo>> {
                 .as_deref()
                 .is_some_and(matches_helmor_package_json);
         if remote_match || pkg_match {
-            return Ok(Some(ExistingHelmorRepo {
+            return Ok(Some(ExistingVexwingRepo {
                 repo_id: id,
                 repo_name: name,
             }));
@@ -135,7 +135,7 @@ mod tests {
 
     #[test]
     fn matches_case_insensitive_repo_name() {
-        assert!(matches_helmor_remote("https://github.com/Fork/Helmor.git"));
+        assert!(matches_helmor_remote("https://github.com/Fork/Vexwing.git"));
         assert!(matches_helmor_remote("https://github.com/Fork/HELMOR"));
     }
 
@@ -167,7 +167,7 @@ mod tests {
         assert!(matches_helmor_package_json(dir.path().to_str().unwrap()));
 
         let dir2 = tempfile::tempdir().unwrap();
-        write_pkg(dir2.path(), r#"{"name": "Helmor", "version": "1.0.0"}"#);
+        write_pkg(dir2.path(), r#"{"name": "Vexwing", "version": "1.0.0"}"#);
         assert!(matches_helmor_package_json(dir2.path().to_str().unwrap()));
     }
 

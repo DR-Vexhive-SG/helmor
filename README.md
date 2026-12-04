@@ -1,15 +1,20 @@
 <p align="center">
-  <img src="src/assets/helmor-logo-light.png" alt="Helmor logo" width="120" />
+  <img src="src/assets/helmor-logo-light.png" alt="Vexwing logo" width="120" />
 </p>
 
-<h1 align="center">Helmor</h1>
+<h1 align="center">Vexwing</h1>
 
 <p align="center">
   The local-first workbench for orchestrating coding agents.
 </p>
 
 <p align="center">
-  <a href="https://github.com/dohooo/helmor/releases"><img src="https://img.shields.io/github/v/release/dohooo/helmor?style=flat&label=Release&color=0A7CFF" alt="Latest release" /></a>
+  Vexwing is Vexhive's Linux-focused distribution of Helmor, by Caspian Zhao and
+  Nathan Lian. See <a href="./NOTICE">NOTICE</a>.
+</p>
+
+<p align="center">
+  <a href="https://github.com/DR-Vexhive-SG/helmor/releases"><img src="https://img.shields.io/github/v/release/DR-Vexhive-SG/helmor?style=flat&label=Release&color=0A7CFF" alt="Latest release" /></a>
   <a href="https://discord.gg/ukyyuNfnDp"><img src="https://img.shields.io/discord/1499667625267957920?style=flat&logo=discord&label=Discord&color=5865F2" alt="Discord" /></a>
   <a href="https://docs.helmor.ai"><img src="https://app.dosu.dev/api/images/badge?h=20&message=Docs" alt="Docs" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-3DA639" alt="License: Apache 2.0" /></a>
@@ -17,15 +22,15 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="src/assets/helmor-screenshot-dark.png" />
-  <img src="src/assets/helmor-screenshot-light.png" alt="Helmor screenshot" width="100%" />
+  <img src="src/assets/helmor-screenshot-light.png" alt="Vexwing screenshot" width="100%" />
 </picture>
 
 > AI made coding faster.
 >
-> Helmor is about finishing the rest of the loop —
+> Vexwing is about finishing the rest of the loop —
 > orchestrating, reviewing, testing, merging, and actually shipping software.
 
-Helmor runs many coding agents in parallel, each in its own isolated git
+Vexwing runs many coding agents in parallel, each in its own isolated git
 workspace — conversation, diffs, editor, terminals, and one-click PR actions
 in one window. Everything lives locally under `~/helmor/`.
 
@@ -37,8 +42,8 @@ in one window. Everything lives locally under `~/helmor/`.
 - **Ship from one button** — create PR/MR, merge, fix CI, resolve conflicts, stacked PRs; GitHub and GitLab.
 - **Terminal Mode** — run prompts in the agent's native TUI, or resume a GUI chat in the terminal.
 - **Quick panel** — ⇧⌥Space opens a floating window to start a workspace and chat from anywhere.
-- **Scriptable** — `helmor` CLI and MCP server; your terminal or another agent can drive Helmor.
-- **Skills** — install from onboarding or **Settings → Helmor Components**; browse with `/` in the composer.
+- **Scriptable** — `helmor` CLI and MCP server; your terminal or another agent can drive Vexwing.
+- **Skills** — install from onboarding or **Settings → Vexwing Components**; browse with `/` in the composer.
 - **Mobile companion** *(experimental)* — Cloudflare tunnel to your desktop; start tasks from your phone's browser.
 
 *More on the way — Slack & GitHub context, plan mode, and agent-driven orchestration.*
@@ -60,7 +65,7 @@ flowchart LR
 
 ## Get started
 
-[**Download Helmor →**](https://github.com/dohooo/helmor/releases)
+[**Download Vexwing →**](https://github.com/DR-Vexhive-SG/helmor/releases)
 
 macOS (Apple Silicon & Intel) · Windows (x64) · Linux (x64)
 
@@ -103,17 +108,17 @@ To get started locally: `bun install && bun run dev`.
 
 Or —
 
-Open Helmor, Import Helmor, Ask Helmor:
+Open Vexwing, Import Vexwing, Ask Vexwing:
 
-> _"How do I contribute to Helmor?"_
+> _"How do I contribute to Vexwing?"_
 
 That's the guide.
 
 ## Community
 
 - [Discord](https://discord.gg/ukyyuNfnDp) — questions, feedback, release chat
-- [GitHub Issues](https://github.com/dohooo/helmor/issues) — bugs and feature requests
-- Or use the feedback button at the bottom of Helmor's sidebar
+- [GitHub Issues](https://github.com/DR-Vexhive-SG/helmor/issues) — bugs and feature requests
+- Or use the feedback button at the bottom of Vexwing's sidebar
 
 ## License
 

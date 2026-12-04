@@ -1182,7 +1182,7 @@ describe("App global navigation shortcuts", () => {
 		try {
 			apiMocks.requestQuit.mockReset();
 			render(<App />);
-			await screen.findByLabelText("Helmor onboarding");
+			await screen.findByLabelText("Vexwing onboarding");
 
 			await waitForTauriEventListener("helmor://quit-requested");
 			emitTauriEvent("helmor://quit-requested");

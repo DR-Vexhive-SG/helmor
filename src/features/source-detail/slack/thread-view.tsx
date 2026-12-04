@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Clock3, ExternalLink } from "lucide-react";
 import { AppendContextButton } from "@/components/append-context-button";
-import { HelmorLogoAnimated } from "@/components/helmor-logo-animated";
+import { VexwingLogoAnimated } from "@/components/helmor-logo-animated";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -148,7 +148,7 @@ export function SlackThreadView({
 			<div className="min-h-0 flex-1 py-2">
 				{detailQuery.isLoading ? (
 					<div className="flex h-full items-center justify-center">
-						<HelmorLogoAnimated size={42} className="opacity-30" />
+						<VexwingLogoAnimated size={42} className="opacity-30" />
 					</div>
 				) : detailQuery.error ? (
 					<div className="flex h-full items-center justify-center text-ui text-muted-foreground">

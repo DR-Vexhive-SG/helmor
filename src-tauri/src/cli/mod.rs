@@ -1,4 +1,4 @@
-//! Command-line interface for Helmor.
+//! Command-line interface for Vexwing.
 //!
 //! The binary at `src/bin/helmor-cli.rs` is a thin dispatcher — every
 //! command body lives here so it can reach crate-private domain logic
@@ -46,7 +46,7 @@ use crate::ui_sync::UiMutationEvent;
 /// `target/debug/helmor-cli`, but `/usr/local/bin/helmor-dev` (if it
 /// exists at all) can only point at one of them. Callers that need a
 /// *reliable* dev invocation — in particular code that hands a
-/// command string to an agent running inside this Helmor instance —
+/// command string to an agent running inside this Vexwing instance —
 /// should use [`agent_invocation_path`] instead, which returns the
 /// absolute path of THIS process's sibling `helmor-cli`.
 ///
@@ -63,19 +63,19 @@ pub(crate) fn installed_cli_name() -> &'static str {
     }
 }
 
-/// The CLI invocation an agent running inside this Helmor instance
+/// The CLI invocation an agent running inside this Vexwing instance
 /// should use.
 ///
 /// - Release: returns `helmor` (the on-PATH symlink is stable).
 /// - Dev: returns the absolute path of the `helmor-cli` binary sitting
-///   next to the currently-running Helmor executable. This is the
+///   next to the currently-running Vexwing executable. This is the
 ///   *only* reliable invocation under the worktree-based dev workflow,
-///   where multiple Helmor dev instances coexist and a shared
+///   where multiple Vexwing dev instances coexist and a shared
 ///   `/usr/local/bin/helmor-dev` symlink (if any) can only target one
 ///   worktree's binary.
 ///
 /// Falls back to `helmor-cli` (bare name, relying on PATH) only if
-/// `current_exe()` itself fails — which would already imply Helmor is
+/// `current_exe()` itself fails — which would already imply Vexwing is
 /// in a broken state. The fallback exists so prompt assembly never
 /// returns an empty / nonsense string.
 pub(crate) fn agent_invocation_path() -> String {

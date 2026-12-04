@@ -178,7 +178,7 @@ export function ScriptsSection({
 					placeholder="eGNpmInstall"
 					value={setupScript}
 					locked={setupLocked}
-					lockedMessage="setByWorkspaceSHelmorJson"
+					lockedMessage="setByWorkspaceSVexwingJson"
 					onChange={handleSetupChange}
 					headerRight={
 						<div className="flex items-center gap-1.5">
@@ -223,7 +223,7 @@ export function ScriptsSection({
 					placeholder="eGDockerComposeDown"
 					value={archiveScript}
 					locked={archiveLocked}
-					lockedMessage="setByWorkspaceSHelmorJson"
+					lockedMessage="setByWorkspaceSVexwingJson"
 					onChange={handleArchiveChange}
 				/>
 			</div>
@@ -328,7 +328,7 @@ function RunScriptsSection({
 			{actions.length === 0 ? (
 				locked ? (
 					<div className="mt-2 text-mini text-muted-foreground/70">
-						<I18nText source="setByWorkspaceSHelmorJson" />
+						<I18nText source="setByWorkspaceSVexwingJson" />
 					</div>
 				) : (
 					// Empty state: dashed placeholder explaining what run
@@ -851,7 +851,7 @@ function RunScriptRow({
 						</div>
 					) : (
 						<div className="mt-2 flex h-7 items-center justify-end text-mini text-muted-foreground/70">
-							<I18nText source="managedByHelmorJsonEditFile" />
+							<I18nText source="managedByVexwingJsonEditFile" />
 						</div>
 					)}
 				</div>

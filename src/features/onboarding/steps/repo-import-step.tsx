@@ -101,7 +101,7 @@ export function RepoImportStep({
 							<I18nText source="importFromGithub" />
 						</div>
 						<p className="mt-1 text-small leading-5 text-muted-foreground">
-							<I18nText source="cloneRemoteProjectIntoHelmor" />
+							<I18nText source="cloneRemoteProjectIntoVexwing" />
 						</p>
 						{githubImportProgress !== null ? (
 							<div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-muted">

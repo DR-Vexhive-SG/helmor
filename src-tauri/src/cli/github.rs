@@ -1,5 +1,5 @@
 //! `helmor github pr` — workspace-scoped PR operations. Auth lives in the
-//! bundled `gh` CLI auth state; Helmor binds the right account
+//! bundled `gh` CLI auth state; Vexwing binds the right account
 //! per-repo automatically.
 
 use anyhow::Result;

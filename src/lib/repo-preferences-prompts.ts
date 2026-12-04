@@ -15,7 +15,7 @@ export type RepoPreferenceKey =
 	| "general";
 
 /** Which conflict path is being prompted. `mergeConflict` is the default
- *  (target ↔ HEAD conflict). `stashPopConflict` fires only when Helmor
+ *  (target ↔ HEAD conflict). `stashPopConflict` fires only when Vexwing
  *  successfully merged but couldn't restore the user's stashed work cleanly. */
 export type ResolveConflictsKind = "mergeConflict" | "stashPopConflict";
 
@@ -227,7 +227,7 @@ export const REPO_PREFERENCE_DESCRIPTIONS: Record<RepoPreferenceKey, string> = {
 	review: "addCustomInstructionsSentAgentWhen",
 	fixErrors: "addCustomInstructionsSentAgentWhen3",
 	resolveConflicts: "addCustomInstructionsSentAgentWhen4",
-	branchRename: "addCustomInstructionsUsedWhenHelmor",
+	branchRename: "addCustomInstructionsUsedWhenVexwing",
 	general: "addCustomInstructionsSentAgentStart",
 };
 

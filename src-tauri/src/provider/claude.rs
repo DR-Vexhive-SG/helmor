@@ -25,7 +25,7 @@ pub enum ClaudeVertexAuth {
     /// Plaintext gateway token → `ANTHROPIC_AUTH_TOKEN`.
     Token(String),
     /// macOS Keychain item, read by the CLI itself via `apiKeyHelper`
-    /// (`security find-generic-password`) — the token never enters Helmor.
+    /// (`security find-generic-password`) — the token never enters Vexwing.
     Keychain { service: String, account: String },
 }
 

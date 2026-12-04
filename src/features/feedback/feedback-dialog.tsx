@@ -7,9 +7,9 @@ import {
 	DialogTitle,
 } from "@/components/ui/dialog";
 import {
-	createHelmorIssue,
-	type ExistingHelmorRepo,
-	findExistingHelmorRepo,
+	createVexwingIssue,
+	type ExistingVexwingRepo,
+	findExistingVexwingRepo,
 } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { openUrl } from "@/lib/platform-bridge";
@@ -44,7 +44,7 @@ export function FeedbackDialog({
 	// re-fetch on every open is fine. GitHub connection state comes from
 	// the shared `useForgeAccountsAll` cache so we don't pay the
 	// `gh api /user` round-trip every time the dialog opens.
-	const [existing, setExisting] = useState<ExistingHelmorRepo | null>(null);
+	const [existing, setExisting] = useState<ExistingVexwingRepo | null>(null);
 	// `existingLoaded` gates Quick fix: clicking it before the lookup
 	// settles would force the fork+clone path even when a local helmor
 	// repo already exists. The lookup hits local SQLite + package.json,
@@ -63,7 +63,7 @@ export function FeedbackDialog({
 	useEffect(() => {
 		let cancelled = false;
 		void (async () => {
-			const e = await findExistingHelmorRepo().catch(() => null);
+			const e = await findExistingVexwingRepo().catch(() => null);
 			if (cancelled) return;
 			setExisting(e);
 			setExistingLoaded(true);
@@ -83,7 +83,7 @@ export function FeedbackDialog({
 		const { title, body } = splitIssueTitleAndBody(state.step.input);
 		setSending(true);
 		try {
-			const result = await createHelmorIssue(title, body);
+			const result = await createVexwingIssue(title, body);
 			dispatch({ type: "reset" });
 			setConfirming(false);
 			toast.success(f("feedbackIssueCreated", { number: result.number }), {
@@ -139,7 +139,7 @@ export function FeedbackDialog({
 					<DialogTitle className="text-ui font-medium tracking-[-0.01em]">
 						{state.step.kind === "input"
 							? t("sendFeedback")
-							: t("feedbackContributeHelmor")}
+							: t("feedbackContributeVexwing")}
 					</DialogTitle>
 				</DialogHeader>
 

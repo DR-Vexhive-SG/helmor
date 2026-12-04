@@ -1,5 +1,5 @@
 {
-	// Helmor companion device registry. Deploy with `bun run deploy`.
+	// Vexwing companion device registry. Deploy with `bun run deploy`.
 	//
 	// Non-secret IDs (KV id, zone id) are intentionally left as placeholders so
 	// the repo stays fork-friendly — fill them in locally (they are identifiers,

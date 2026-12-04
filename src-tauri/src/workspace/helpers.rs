@@ -160,7 +160,7 @@ pub fn sidebar_sort_rank(record: &WorkspaceRecord) -> usize {
 // ---- Repo icon helpers ----
 
 const REPO_ICON_CANDIDATES: &[&str] = &[
-    // Explicit Helmor override — always wins. Drop a file here in monorepos
+    // Explicit Vexwing override — always wins. Drop a file here in monorepos
     // (or any repo where automatic detection picks the wrong icon).
     ".helmor/icon.svg",
     ".helmor/icon.png",
@@ -1119,7 +1119,7 @@ mod tests {
                 "-c",
                 "commit.gpgsign=false",
                 "-c",
-                "user.name=Helmor",
+                "user.name=Vexwing",
                 "-c",
                 "user.email=h@example.com",
                 "commit",
@@ -1156,7 +1156,7 @@ mod tests {
                 "-c",
                 "commit.gpgsign=false",
                 "-c",
-                "user.name=Helmor",
+                "user.name=Vexwing",
                 "-c",
                 "user.email=h@example.com",
                 "commit",
@@ -1270,7 +1270,7 @@ mod tests {
         fs::create_dir_all(root.join("public")).unwrap();
         fs::write(root.join("public/favicon.svg"), b"<svg/>").unwrap();
 
-        // Higher-priority Helmor override.
+        // Higher-priority Vexwing override.
         fs::create_dir_all(root.join(".helmor")).unwrap();
         fs::write(root.join(".helmor/icon.svg"), b"<svg id=\"override\"/>").unwrap();
 

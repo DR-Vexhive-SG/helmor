@@ -198,7 +198,7 @@ export const useStreamingStore = create<StreamingStore>((set) => ({
 		}),
 
 	// -------------------------------------------------------------------
-	// activeTasksBySession — live background-task snapshot per Helmor session
+	// activeTasksBySession — live background-task snapshot per Vexwing session
 	// -------------------------------------------------------------------
 	setActiveTasks: (sessionId, tasks) =>
 		set((state) => {

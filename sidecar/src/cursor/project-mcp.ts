@@ -1,7 +1,7 @@
 /**
  * MCP server discovery for Cursor.
  *
- * Helmor runs `@cursor/sdk` without `settingSources`, so the SDK never
+ * Vexwing runs `@cursor/sdk` without `settingSources`, so the SDK never
  * auto-loads `~/.cursor/mcp.json` (user) or `<repo>/.cursor/mcp.json`
  * (project). We read them here and inject via `mcpServers` — the same
  * approach as Claude's `project-mcp`. User scope is the common case

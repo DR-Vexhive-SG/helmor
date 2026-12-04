@@ -182,7 +182,7 @@ pub(super) struct TurnContext {
     pub permission_mode: Option<String>,
     pub fast_mode: bool,
 
-    /// Helmor's session id (the DB primary key), if the request had one.
+    /// Vexwing's session id (the DB primary key), if the request had one.
     /// `None` for transient turns that don't persist (e.g., title gen).
     pub helmor_session_id: Option<String>,
 

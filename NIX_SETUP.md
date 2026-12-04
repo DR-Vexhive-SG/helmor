@@ -43,7 +43,7 @@ cd /path/to/helmor/calypso
 direnv allow
 
 # Environment automatically loads when you cd into the directory!
-# You should see: "🚀 Helmor development environment loaded!"
+# You should see: "🚀 Vexwing development environment loaded!"
 ```
 
 Now you can run commands directly:
@@ -212,7 +212,7 @@ Stable Rust from rust-overlay with extensions:
 
 ## Alternative: Docker (not recommended)
 
-While a Dockerfile could provide similar isolation, Nix is preferred for Helmor because:
+While a Dockerfile could provide similar isolation, Nix is preferred for Vexwing because:
 - Lower overhead (no container runtime)
 - Native macOS support (important for Tauri)
 - Better IDE integration

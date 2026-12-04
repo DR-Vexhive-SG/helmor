@@ -126,7 +126,7 @@ impl WorkspaceMode {
     }
 
     /// True when the working directory is the repo's own `root_path`
-    /// (shared, never created or deleted by Helmor). Both `Local` and
+    /// (shared, never created or deleted by Vexwing). Both `Local` and
     /// `NonGit` operate in place on the user's directory.
     pub const fn uses_repo_root(&self) -> bool {
         matches!(self, Self::Local | Self::NonGit)

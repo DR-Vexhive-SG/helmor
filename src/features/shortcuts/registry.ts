@@ -207,7 +207,7 @@ export const SHORTCUT_DEFINITIONS: ShortcutDefinition[] = [
 	{
 		id: "global.hotkey",
 		title: "globalHotkey",
-		description: "showHideHelmorFromAnywhere",
+		description: "showHideVexwingFromAnywhere",
 		group: "system",
 		defaultHotkey: null,
 		scopes: ["app"],

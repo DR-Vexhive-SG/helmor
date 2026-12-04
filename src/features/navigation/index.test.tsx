@@ -94,7 +94,7 @@ afterEach(() => {
 });
 
 describe("WorkspacesSidebar", () => {
-	it("shows the Helmor thinking indicator when a workspace enters sending state", () => {
+	it("shows the Vexwing thinking indicator when a workspace enters sending state", () => {
 		const { rerender } = render(
 			<TooltipProvider delayDuration={0}>
 				<WorkspacesSidebar

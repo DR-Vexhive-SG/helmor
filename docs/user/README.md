@@ -1,6 +1,6 @@
-# Helmor User Guide
+# Vexwing User Guide
 
-Helmor is a local-first desktop app for running many coding agents in
+Vexwing is a local-first desktop app for running many coding agents in
 parallel, each in its own isolated git workspace — with everything you need to
 review, test, and ship their work in one window.
 
@@ -11,7 +11,7 @@ follow [Your first workspace](get-started/your-first-workspace.md).
 
 | Page | What it covers |
 | --- | --- |
-| [Introduction](get-started/introduction.md) | What Helmor is, the core ideas, and a tour of the window |
+| [Introduction](get-started/introduction.md) | What Vexwing is, the core ideas, and a tour of the window |
 | [Install](get-started/install.md) | Download, first-launch setup, updates, and the CLI |
 | [Your first workspace](get-started/your-first-workspace.md) | From adding a repository to merging your first agent-written PR |
 | [Configure your project](get-started/configure-your-project.md) | `helmor.json`: setup, run, and archive scripts; repository settings |
@@ -35,7 +35,7 @@ follow [Your first workspace](get-started/your-first-workspace.md).
 | [Editor](reference/editor.md) | The built-in Monaco file editor |
 | [Settings](reference/settings.md) | Every settings panel, explained |
 | [Keyboard shortcuts](reference/keyboard-shortcuts.md) | The full shortcut map |
-| [CLI & MCP](reference/cli-and-mcp.md) | Driving Helmor from the terminal or from other agents |
+| [CLI & MCP](reference/cli-and-mcp.md) | Driving Vexwing from the terminal or from other agents |
 
 ## Security
 

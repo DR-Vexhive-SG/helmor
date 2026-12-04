@@ -24,7 +24,7 @@ pub(crate) struct ActiveStreamHandle {
     pub request_id: String,
     pub sidecar_session_id: String,
     pub provider: String,
-    /// Helmor session this stream belongs to. Drives the per-session
+    /// Vexwing session this stream belongs to. Drives the per-session
     /// dedup in `try_register_for_session`. `Option<_>` is defensive —
     /// today every registered handle comes from `stream_via_sidecar`
     /// and carries a Some, but the type leaves room for an anonymous

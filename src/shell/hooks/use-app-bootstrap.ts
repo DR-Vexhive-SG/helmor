@@ -4,7 +4,7 @@ import { hydrateDraftCache } from "@/features/composer/draft-storage";
 import type { ContextProviderTab, SettingsSection } from "@/features/settings";
 import { exitOnboardingWindowMode } from "@/lib/api";
 import { setCurrentLanguage } from "@/lib/i18n";
-import { createHelmorQueryClient } from "@/lib/query-client";
+import { createVexwingQueryClient } from "@/lib/query-client";
 import {
 	type AppSettings,
 	DEFAULT_SETTINGS,
@@ -55,7 +55,7 @@ export function useAppBootstrap(): AppBootstrap {
 		useState<SettingsSection>();
 	const [settingsInitialInboxProvider, setSettingsInitialInboxProvider] =
 		useState<ContextProviderTab | undefined>();
-	const [queryClient] = useState(() => createHelmorQueryClient());
+	const [queryClient] = useState(() => createVexwingQueryClient());
 	const preloadSettings = useMemo<AppSettings>(
 		() => getPreloadedSettings(),
 		[],

@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { cloneRepositoryFromUrl, forkHelmorUpstream } from "@/lib/api";
+import { cloneRepositoryFromUrl, forkVexwingUpstream } from "@/lib/api";
 import { I18nText, useI18n } from "@/lib/i18n";
 import { describeUnknownError } from "@/lib/workspace-helpers";
 
@@ -46,13 +46,13 @@ export function StepClone({
 		let cancelled = false;
 		void (async () => {
 			try {
-				const fork = await forkHelmorUpstream();
+				const fork = await forkVexwingUpstream();
 				if (!cancelled) {
 					onForkSucceeded(fork.cloneUrl);
 				}
 			} catch (error) {
 				if (!cancelled) {
-					onFailed(describeUnknownError(error, t("feedbackFailedForkHelmor")));
+					onFailed(describeUnknownError(error, t("feedbackFailedForkVexwing")));
 				}
 			}
 		})();
@@ -117,7 +117,7 @@ export function StepClone({
 					</span>
 				) : (
 					<span className="text-muted-foreground">
-						<I18nText source="weLlForkUpstreamHelmorRepo" />
+						<I18nText source="weLlForkUpstreamVexwingRepo" />
 					</span>
 				)}
 			</div>

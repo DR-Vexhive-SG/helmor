@@ -1,6 +1,6 @@
-//! Database schema initialization for Helmor.
+//! Database schema initialization for Vexwing.
 //!
-//! Creates all required tables if they don't exist, matching Helmor's
+//! Creates all required tables if they don't exist, matching Vexwing's
 //! current schema.
 
 use anyhow::{Context, Result};
@@ -859,7 +859,7 @@ fn run_migrations(connection: &Connection) -> Result<()> {
     }
 
     // Runtime process registry. Tracks every PTY-backed script /
-    // terminal Helmor spawns so a crash recovery sweep on next launch
+    // terminal Vexwing spawns so a crash recovery sweep on next launch
     // can detect rows whose process is still alive and report them.
     // `ended_at` IS NULL while a process is live; the post-exit code
     // path in `workspace::scripts::run_script_with_shell` stamps it

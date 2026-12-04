@@ -1,16 +1,16 @@
 # Verified Tauri MCP Recipes
 
-Use these recipes after loading `SKILL.md`. Each recipe below was exercised against the local Helmor debug build through Tauri MCP and passed three consecutive verification attempts unless marked otherwise.
+Use these recipes after loading `SKILL.md`. Each recipe below was exercised against the local Vexwing debug build through Tauri MCP and passed three consecutive verification attempts unless marked otherwise.
 
 ## Global Notes
 
 - Use `windowId: "main"` and the connected app default unless multiple apps are attached.
 - Prefer real UI input. Use `webview_execute_js` only for read-only rect/state inspection, selector repair, or the documented Lexical composer fallback.
-- When a recipe needs a Helmor app command, use `SKILL.md`'s **Call App Commands** helper. The Tauri MCP `ipc_execute_command` tool currently cannot invoke ordinary Helmor commands and returns `Unsupported Tauri command`; any `ipc_execute_command` examples should be treated as logical shorthand, not the literal MCP tool call.
+- When a recipe needs a Vexwing app command, use `SKILL.md`'s **Call App Commands** helper. The Tauri MCP `ipc_execute_command` tool currently cannot invoke ordinary Vexwing commands and returns `Unsupported Tauri command`; any `ipc_execute_command` examples should be treated as logical shorthand, not the literal MCP tool call.
 - For Radix triggers, `click` is not always sufficient. The most stable pattern is `webview_interact focus` followed by `webview_keyboard Enter` or `ArrowDown`.
 - Closed Radix popovers may remain in the DOM with `data-state="closed"`. Verify open state with `data-state !== "closed"` instead of raw element count.
 - If Settings gets stuck visible with `data-state="closed"`, press `Cmd+,` to reopen it, then press `Escape`. Verify no `[role="dialog"]` remains and `main[aria-hidden]` is absent.
-- If `webview_execute_js` and `read_logs source=console` begin timing out while screenshots and `driver_session status` still work, restart only the MCP driver session. Use `driver_session { "action": "stop", "appIdentifier": 9223 }`, then `driver_session { "action": "start", "port": 9223 }`. This restored JS execution without restarting the Helmor dev build.
+- If `webview_execute_js` and `read_logs source=console` begin timing out while screenshots and `driver_session status` still work, restart only the MCP driver session. Use `driver_session { "action": "stop", "appIdentifier": 9223 }`, then `driver_session { "action": "start", "port": 9223 }`. This restored JS execution without restarting the Vexwing dev build.
 
 ## Workspace
 

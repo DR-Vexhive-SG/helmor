@@ -53,7 +53,7 @@ export function QuitConfirmDialog({
 		<ConfirmDialog
 			open={open}
 			onOpenChange={setOpen}
-			title="quitHelmor"
+			title="quitVexwing"
 			description={
 				count === 1
 					? "there1TaskProgressQuittingNow"

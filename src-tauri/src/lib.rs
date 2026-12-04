@@ -173,7 +173,7 @@ pub fn run() {
             tracing::info!(
                 mode = data_dir::data_mode_label(),
                 data = %db_path.display(),
-                "Helmor started"
+                "Vexwing started"
             );
 
             // Sweep `.trash-*` dirs left over from a prior run (worker killed
@@ -224,7 +224,7 @@ pub fn run() {
 
             // Keep the managed `helmor` launcher pointing at THIS app after
             // updates / moves (release-only; never elevates, never adopts a
-            // non-Helmor file). Without this the CLI silently lags the app.
+            // non-Vexwing file). Without this the CLI silently lags the app.
             commands::system_commands::ensure_cli_install_current();
 
             // Repair `.agent-contexts/` provisioning for existing worktree
@@ -308,8 +308,8 @@ pub fn run() {
             updater::spawn_startup_check(app.handle().clone());
             updater::spawn_interval_worker(app.handle().clone());
 
-            // Per-version silent re-check of the Helmor CLI symlink and
-            // the Helmor Skills package. Runs once per app version
+            // Per-version silent re-check of the Vexwing CLI symlink and
+            // the Vexwing Skills package. Runs once per app version
             // (cached by version string in app_settings); a clean pass
             // updates the cache, a failure leaves it untouched so the
             // next launch retries. Gated on onboarding_completed inside
@@ -321,7 +321,7 @@ pub fn run() {
 
             agents::prewarm_slash_command_cache(app.handle());
 
-            // Reap any orphan llama-server from a prior Helmor process
+            // Reap any orphan llama-server from a prior Vexwing process
             // that was force-quit / crashed / hot-reloaded — its
             // `local_llm::Manager::drop` never ran. Doing this BEFORE the
             // auto-start guarantees we don't accumulate duplicates
@@ -841,16 +841,16 @@ fn install_macos_menu(app: &tauri::AppHandle) -> tauri::Result<()> {
             .checked(false)
             .build(app)?;
 
-    let quit_item = MenuItemBuilder::with_id(HELMOR_QUIT_MENU_ID, "Quit Helmor")
+    let quit_item = MenuItemBuilder::with_id(HELMOR_QUIT_MENU_ID, "Quit Vexwing")
         .accelerator("Cmd+Q")
         .build(app)?;
 
     let about_metadata = AboutMetadataBuilder::new()
-        .name(Some("Helmor"))
+        .name(Some("Vexwing"))
         .version(Some(env!("CARGO_PKG_VERSION")))
         .build();
 
-    let app_submenu = SubmenuBuilder::new(app, "Helmor")
+    let app_submenu = SubmenuBuilder::new(app, "Vexwing")
         .about(Some(about_metadata))
         .separator()
         .services()

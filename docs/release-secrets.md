@@ -22,7 +22,7 @@ Configure these GitHub repository secrets before running the macOS release workf
     - `https://github.com/dohooo/helmor/releases/latest/download/latest.json`
 
 macOS release publication uses the official `tauri-action`. It uploads the signed
-updater bundle and generates the `latest.json` manifest consumed by Helmor's updater.
+updater bundle and generates the `latest.json` manifest consumed by Vexwing's updater.
 
 ## Required for macOS signing and notarization
 
